@@ -1,0 +1,122 @@
+[
+  {
+    "id": "decree_audit_bureau",
+    "name": "锦衣卫清查太仓诏",
+    "category": "secret",
+    "cost": { "authority": 2, "budget": 0 },
+    "immediateEffects": {
+      "corruption": -12,
+      "factions": { "eunuch": 12, "donglin": -12 },
+      "compass": { "central": 2 },
+      "auditKeys": ["budget", "henan_famine", "liaodong_troops"],
+      "addFlags": ["decree_audited_all"]
+    },
+    "perTurnEffects": {},
+    "backlashWarning": "厂卫借旨稽查六部，东林清流痛斥「厂卫干政」。",
+    "desc": "命锦衣卫与东厂联合封查太仓、兵部与地方灾情底账。立即揭开所有信息迷雾，并大幅压低 12% 官僚贪墨损耗。"
+  },
+  {
+    "id": "decree_land_survey",
+    "name": "清丈田亩诏",
+    "category": "economy",
+    "cost": { "authority": 3, "budget": 0 },
+    "immediateEffects": {
+      "factions": { "donglin": -20, "clan": -20 },
+      "compass": { "central": 2, "pragmatic": 1 },
+      "addFlags": ["bill_land_active"],
+      "scheduleTriggers": [{ "triggerId": "trig_land_survey_revolt", "delayTurns": 2 }]
+    },
+    "perTurnEffects": { "budget": 2 },
+    "backlashWarning": "直刺江南士绅与藩王隐田命门，2 回合后恐遭联手反扑。",
+    "desc": "效张居正旧法，派御史清丈天下豪强与宗室隐匿田亩。每回合稳定增加国库收入，但将极大激怒既得利益集团。"
+  },
+  {
+    "id": "decree_sea_trade",
+    "name": "开海通商诏",
+    "category": "economy",
+    "cost": { "authority": 2, "budget": 0 },
+    "immediateEffects": {
+      "factions": { "donglin": -8 },
+      "compass": { "pragmatic": 2 },
+      "addFlags": ["decree_sea_trade_active"]
+    },
+    "perTurnEffects": { "budget": 2 },
+    "backlashWarning": "守旧礼法派斥责「违背祖制海禁、与民争利」。",
+    "desc": "开放闽粤海港抽分市舶银，改堵为疏以充军饷。每回合稳定增加国库，显著提升务实倾向。"
+  },
+  {
+    "id": "decree_clan_loan",
+    "name": "强制宗室借贷诏",
+    "category": "economy",
+    "cost": { "authority": 2, "budget": 0 },
+    "immediateEffects": {
+      "budget": 3,
+      "factions": { "clan": -25 },
+      "compass": { "central": 1, "pragmatic": 1 },
+      "addFlags": ["forced_clan_loan"]
+    },
+    "perTurnEffects": {},
+    "backlashWarning": "京师勋戚与宗室藩王怨声载道，内宫离心。",
+    "desc": "以社稷存亡为名，责令京师外戚与诸王按品级强行认购「助饷国债」。立刻充盈国库，但令皇室宗亲离心。"
+  },
+  {
+    "id": "decree_reform_salt",
+    "name": "整顿两淮盐政诏",
+    "category": "economy",
+    "cost": { "authority": 3, "budget": 0 },
+    "immediateEffects": {
+      "corruption": -10,
+      "factions": { "donglin": -15 },
+      "compass": { "pragmatic": 1, "central": 1 },
+      "addFlags": ["salt_reformed"]
+    },
+    "perTurnEffects": { "budget": 1 },
+    "backlashWarning": "斩断江南盐商与官场输送链，文官集团暗中掣肘。",
+    "desc": "废除积弊已久的纲盐旧例，改为现银票盐。永久降低 10% 官僚贪墨率，并每回合增加国库余银。"
+  },
+  {
+    "id": "decree_new_army",
+    "name": "京营火器整编诏",
+    "category": "military",
+    "cost": { "authority": 2, "budget": 2 },
+    "immediateEffects": {
+      "military": 2,
+      "factions": { "military": 10 },
+      "compass": { "pragmatic": 1 },
+      "addFlags": ["new_army_active"]
+    },
+    "perTurnEffects": { "liaodong": 6, "zhongyuan": 6 },
+    "backlashWarning": "初期耗费现银甚巨，若国库吃紧易引发欠饷。",
+    "desc": "聘西人铸造红夷大炮与鸟铳，整编勇卫营。大幅提升军备战力，并每回合稳固辽东与中原双线防务。"
+  },
+  {
+    "id": "decree_amnesty_rebels",
+    "name": "招抚流民屯田诏",
+    "category": "court",
+    "cost": { "authority": 2, "budget": 1 },
+    "immediateEffects": {
+      "stability": 2,
+      "factions": { "military": -8, "donglin": 6 },
+      "compass": { "pragmatic": 1, "central": -1 },
+      "addFlags": ["amnesty_active"]
+    },
+    "perTurnEffects": { "zhongyuan": 8 },
+    "backlashWarning": "边镇主战武将认为朝廷「姑息乱贼」。",
+    "desc": "发官仓耕牛种子，许胁从流民归农免赋三年，釜底抽薪瓦解流寇兵源。每回合强力稳固中原战线。"
+  },
+  {
+    "id": "decree_imperial_guard",
+    "name": "天子亲兵宿卫诏",
+    "category": "court",
+    "cost": { "authority": 0, "budget": 2 },
+    "immediateEffects": {
+      "authority": 2,
+      "factions": { "eunuch": 8, "donglin": -6 },
+      "compass": { "central": 2 },
+      "addFlags": ["imperial_guard_active"]
+    },
+    "perTurnEffects": {},
+    "backlashWarning": "耗费太仓现银，清流讥讽天子「以兵威慑百官」。",
+    "desc": "自内廷抽调精锐组建御前宿卫，震慑京师宵小。迅速恢复皇家权威，避免跌入权臣架空红线。"
+  }
+]

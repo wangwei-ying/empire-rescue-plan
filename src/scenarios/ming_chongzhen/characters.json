@@ -1,0 +1,58 @@
+[
+  {
+    "id": "zhou_yanru",
+    "name": "周延儒",
+    "title": "内阁首辅 · 建极殿大学士",
+    "faction": "donglin",
+    "portraitKey": "zhou_yanru",
+    "bio": "再度拜相的江南名臣，八面玲珑，深谙朝堂推诿之道，背后盘根错节着江南士绅与银号利益。"
+  },
+  {
+    "id": "wang_chengen",
+    "name": "王承恩",
+    "title": "司礼监秉笔太监 · 提督东厂",
+    "faction": "eunuch",
+    "portraitKey": "wang_chengen",
+    "bio": "深宫侍奉多年的忠直老内侍，掌东厂密探耳目，对陛下忠心耿耿，但厂卫扩权亦令百官切齿。"
+  },
+  {
+    "id": "sun_chuanting",
+    "name": "孙传庭",
+    "title": "兵部侍郎 · 督师陕西七省军务",
+    "faction": "military",
+    "portraitKey": "sun_chuanting",
+    "bio": "大明硕果仅存的铁血儒将，刚自狱中起复，正倾尽心血整练秦兵，只恨朝廷催战太急、粮饷难继。"
+  },
+  {
+    "id": "wu_sangui",
+    "name": "吴三桂",
+    "title": "辽东总兵 · 宁远团练总兵官",
+    "faction": "military",
+    "portraitKey": "wu_sangui",
+    "bio": "手握关宁精锐的边镇枭雄，年少得志而心思莫测。大明无他则山海不守，用他则尾大不掉。"
+  },
+  {
+    "id": "zhou_kui",
+    "name": "周奎",
+    "title": "嘉定伯 · 皇亲国戚",
+    "faction": "clan",
+    "portraitKey": "zhou_kui",
+    "bio": "周皇后之父、京师首屈一指的外戚豪富，府中窖银如山，逢朝廷劝捐却最善哭穷装傻。"
+  },
+  {
+    "id": "ni_yuanlu",
+    "name": "倪元璐",
+    "title": "礼部左侍郎 · 清流名臣",
+    "faction": "donglin",
+    "portraitKey": "donglin_scholar",
+    "bio": "江南清流中的硬骨实干派，虽维护士林颜面，却亦忧心国本动摇，是大殿之上敢言直谏之人。"
+  },
+  {
+    "id": "refugee_elder",
+    "name": "河南逃荒老翁",
+    "title": "正阳门粥棚流民",
+    "faction": "civilian",
+    "portraitKey": "refugee_elder",
+    "bio": "自开封府一路乞讨北上的老农，身上带着地方官府催逼剿饷的血字票据，道出奏折之外的惨状。"
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "id": "ming_chongzhen",
+  "title": "大明 · 崇祯",
+  "emperorName": "朱由检（思宗）",
+  "eraName": "崇祯十五年冬",
+  "subtitle": "辽东清兵压境，中原闯贼势大，太仓账目迷雾重重。三季之内，能否劈开必死之局？",
+  "maxTurns": 3,
+  "turnDates": ["崇祯十五年 · 冬", "崇祯十六年 · 春", "崇祯十六年 · 夏"],
+  "turnTitles": ["太仓迷雾", "潼关催战", "国运定调"],
+  "baseTaxIncome": 2,
+  "baseUpkeepCost": 2,
+  "initialState": {
+    "resources": {
+      "budget": 1,
+      "authority": 4,
+      "stability": 3,
+      "military": 4,
+      "sanity": 80,
+      "actionPoints": 3,
+      "maxActionPoints": 3
+    },
+    "factions": {
+      "donglin": 45,
+      "eunuch": 65,
+      "military": 40,
+      "clan": 55
+    },
+    "corruption": 35,
+    "frontlines": {
+      "liaodong": 42,
+      "zhongyuan": 35
+    },
+    "compass": {
+      "central": 0,
+      "pragmatic": 0
+    },
+    "auditedKeys": [],
+    "fogReports": {
+      "budget": {
+        "reportedDisplay": "约 -2",
+        "source": "户部太仓月报（未核实）",
+        "discrepancyHint": "户部宣称太仓告罄、亏空严重，然账册语焉不详。需通过东厂密呈或清查诏书核实真账。"
+      },
+      "henan_famine": {
+        "reportedDisplay": "地方报：灾情已缓",
+        "source": "河南巡抚文书（未核实）",
+        "discrepancyHint": "河南官府称流民渐散，然京师城南涌入大批操中原口音的逃荒百姓。"
+      },
+      "liaodong_troops": {
+        "reportedDisplay": "兵部报：关宁忠勇",
+        "source": "兵部军机档（未核实）",
+        "discrepancyHint": "关宁铁骑连月索饷，却屡称粮尽不出，关外似有暗流。"
+      }
+    },
+    "flags": [],
+    "activeDecrees": []
+  }
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "ending_mutiny",
+    "title": "九边兵变 · 财政崩盘",
+    "subtitle": "太仓彻底枯竭，天下勤王之师反戈一击",
+    "tier": "tragedy",
+    "triggerOnRedLine": true,
+    "priority": 1,
+    "condition": { "maxResources": { "budget": -5 } },
+    "epilogue": "太仓再无一两现银可发，九边军士断饷半年，终于焚营哗变。流寇与清兵趁势合围，京师外无援兵、内无粮草，大明二百七十六年国祚在财政崩盘的轰鸣中骤然终结。"
+  },
+  {
+    "id": "ending_puppet",
+    "title": "深宫傀儡 · 权臣架空",
+    "subtitle": "皇权归零，朱批再难出紫禁城半步",
+    "tier": "tragedy",
+    "triggerOnRedLine": true,
+    "priority": 2,
+    "condition": { "maxResources": { "authority": 0 } },
+    "epilogue": "圣旨出宫却无一衙门奉行，内阁与边将各怀鬼胎。百官借「清君侧」之名迫陛下退居乾清宫，天子形同虚设，帝国在党争与割据中分崩离析。"
+  },
+  {
+    "id": "ending_uprising",
+    "title": "京师民变 · 社稷倾覆",
+    "subtitle": "民心尽失，未待敌至，九门已自内破",
+    "tier": "tragedy",
+    "triggerOnRedLine": true,
+    "priority": 3,
+    "condition": { "maxResources": { "stability": 0 } },
+    "epilogue": "饥荒、酷税与物价飞涨彻底击碎了京畿百姓的最后忍耐。夜半时分，城内饥民与倒戈兵丁齐开正阳门，熊熊火光映红紫禁城琉璃瓦。"
+  },
+  {
+    "id": "ending_meishan",
+    "title": "煤山悲歌 · 天子死社稷",
+    "subtitle": "辽东或中原防线彻底失守，大势已去",
+    "tier": "tragedy",
+    "triggerOnRedLine": true,
+    "priority": 4,
+    "condition": { "maxFrontlines": { "zhongyuan": 0 } },
+    "epilogue": "中原防线彻底洞穿，闯军铁骑长驱直入京畿。钟鼓楼急敲却无一臣工赴难，陛下独登万岁山，遗诏书「任贼分裂朕尸，勿伤百姓一人」，千古悲歌就此定格。"
+  },
+  {
+    "id": "ending_meishan_liaodong",
+    "title": "山海失守 · 煤山悲歌",
+    "subtitle": "关宁防线彻底崩坏，八旗铁骑直逼京师",
+    "tier": "tragedy",
+    "triggerOnRedLine": true,
+    "priority": 5,
+    "condition": { "maxFrontlines": { "liaodong": 0 } },
+    "epilogue": "宁锦与山海关相继陷落，八旗铁骑长驱入关，京师陷入绝境。虽天子力竭图存，然积重难返，大明社稷终覆于朔风铁蹄之下。"
+  },
+  {
+    "id": "ending_zhongxing",
+    "title": "铁血中兴 · 初见曙光",
+    "subtitle": "崇祯十六年夏阶段清算 · 破局成功",
+    "tier": "triumph",
+    "triggerOnRedLine": false,
+    "priority": 10,
+    "condition": {
+      "minResources": { "budget": 0, "authority": 4, "stability": 3 },
+      "minFrontlines": { "liaodong": 35, "zhongyuan": 35 }
+    },
+    "epilogue": "三季惊雷之后，你竟硬生生将大明从必死绝壁拉回半步！太仓有了真账与活水，秦军与关宁未曾溃散，百官在震慑与权衡之间重新听命。虽辽东与中原仍需数年苦战，但「崇祯中兴」的火种，已由你亲手点燃。"
+  },
+  {
+    "id": "ending_southern_ming",
+    "title": "衣冠南渡 · 偏安之局",
+    "subtitle": "崇祯十六年夏阶段清算 · 留得江南半壁",
+    "tier": "survival",
+    "triggerOnRedLine": false,
+    "priority": 20,
+    "condition": { "requiredFlags": ["prince_sent_south"] },
+    "epilogue": "你力排礼法清议，提前密遣太子南下南京监国，将江南财赋与宗庙火种保全在长江以南。即便北地烽烟四起，大明仍保有东晋南宋式的翻盘资本。"
+  },
+  {
+    "id": "ending_warlords",
+    "title": "藩镇割据 · 外重内轻",
+    "subtitle": "崇祯十六年夏阶段清算 · 社稷犹存而兵权旁落",
+    "tier": "survival",
+    "triggerOnRedLine": false,
+    "priority": 30,
+    "condition": { "maxFactions": { "military": 30 } },
+    "epilogue": "你勉强熬过了崇祯十六年夏的风暴，京师未破，但边镇武将拥兵自重、屡次讨价还价。天下大势正悄然滑向唐末藩镇之局，接下来的每一步都将更加凶险。"
+  },
+  {
+    "id": "ending_hanging_by_thread",
+    "title": "孤舟续命 · 风雨飘摇",
+    "subtitle": "崇祯十六年夏阶段清算 · 勉强渡劫",
+    "tier": "survival",
+    "triggerOnRedLine": false,
+    "priority": 99,
+    "epilogue": "你在重重迷雾与派系撕扯中苦苦支撑了三季，未曾跌入即刻覆亡的深渊，却也付出惨痛代价。太仓捉襟见肘、战线仍悬一线——但只要龙椅尚在，大明便还有下一回合的变数。"
+  }
+]

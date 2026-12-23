@@ -1,0 +1,87 @@
+[
+  {
+    "id": "trig_jiangnan_strike",
+    "title": "江南漕运罢运 · 银号闭门",
+    "category": "backlash",
+    "condition": { "requiredFlags": ["raided_zhou"] },
+    "narrative": "抄没周延儒府邸震动江南士林！苏州、松江诸府大户联手闭门罢市，借口运河淤塞滞留漕粮，本季江南解京税银骤减。",
+    "effects": {
+      "budget": -2,
+      "factions": { "donglin": -10 },
+      "addFlags": ["jiangnan_strike_happened"]
+    }
+  },
+  {
+    "id": "trig_henan_rebels",
+    "title": "河南饥民十万投闯",
+    "category": "crisis",
+    "condition": { "requiredFlags": ["henan_tax_hike"] },
+    "narrative": "大灾之年强征剿饷成为压垮骆驼的最后一根稻草。豫西数县揭竿而起，喊出「迎闯王，不纳粮」，李自成兵锋暴涨！",
+    "effects": {
+      "stability": -1,
+      "frontlines": { "zhongyuan": -15 },
+      "addFlags": ["henan_uprising_happened"]
+    }
+  },
+  {
+    "id": "trig_sun_defeat",
+    "title": "潼关苦战失利 · 秦兵折损",
+    "category": "frontline",
+    "condition": { "requiredFlags": ["sun_rushed_battle"] },
+    "narrative": "严旨催战之下，孙传庭被迫率尚未练成的秦兵冒雨出关。连日阴雨断粮，在郏县中伏大败，中原门户洞开！",
+    "effects": {
+      "military": -2,
+      "stability": -1,
+      "frontlines": { "zhongyuan": -24 },
+      "addFlags": ["tongguan_disaster"]
+    }
+  },
+  {
+    "id": "trig_coin_inflation",
+    "title": "大钱贬值 · 京师米价飞涨",
+    "category": "backlash",
+    "condition": { "requiredFlags": ["minted_debased_coin"] },
+    "narrative": "户部滥铸的劣质大钱引发民间恐慌，京师粮商拒收官钱，米价旬日翻倍，城内怨声沸腾。",
+    "effects": {
+      "stability": -2,
+      "budget": -1,
+      "addFlags": ["inflation_crisis"]
+    }
+  },
+  {
+    "id": "trig_wu_defiance",
+    "title": "关宁边镇抗命 · 辽东告急",
+    "category": "frontline",
+    "condition": { "requiredFlags": ["wu_resentment"] },
+    "narrative": "因朝廷连月克扣辽饷，宁远前线发生哗变。吴三桂按兵不动并连上急本哭穷，清军游骑趁势逼近山海关！",
+    "effects": {
+      "authority": -1,
+      "frontlines": { "liaodong": -16 },
+      "factions": { "military": -10 },
+      "addFlags": ["wu_defiance_happened"]
+    }
+  },
+  {
+    "id": "trig_land_survey_revolt",
+    "title": "隐田清丈遭阻 · 宗室士绅联名抗疏",
+    "category": "backlash",
+    "condition": { "requiredFlags": ["bill_land_active"] },
+    "narrative": "各地清丈御史频遭阻挠，甚至有人夜毁鱼鳞图册。南北士绅与宗室联名上书指责新政扰民，朝堂风波骤起。",
+    "effects": {
+      "authority": -1,
+      "stability": -1,
+      "factions": { "donglin": -8, "clan": -8 }
+    }
+  },
+  {
+    "id": "trig_zhou_sabotage",
+    "title": "内阁暗中推诿 · 政令滞行",
+    "category": "backlash",
+    "condition": { "requiredFlags": ["warned_zhou"] },
+    "narrative": "被暗中敲打后的周延儒表面恭顺，实则指使六部书吏在公文往来中层层拖延，官僚贪墨损耗悄然回升。",
+    "effects": {
+      "corruption": 8,
+      "authority": -1
+    }
+  }
+]

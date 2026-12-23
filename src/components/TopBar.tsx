@@ -1,0 +1,232 @@
+import {
+  BookOpen,
+  Bug,
+  Coins,
+  Crown,
+  Flame,
+  Newspaper,
+  RotateCcw,
+  Shield,
+  Users,
+} from 'lucide-react'
+import { getDisplayedBudget, getSanityLabel } from '../engine/fogOfWar'
+import { useGameStore } from '../engine/store'
+
+export function TopBar() {
+  const pack = useGameStore((s) => s.pack)
+  const state = useGameStore((s) => s.state)
+  const openNewspaper = useGameStore((s) => s.openNewspaper)
+  const openChronicle = useGameStore((s) => s.openChronicle)
+  const toggleDevPanel = useGameStore((s) => s.toggleDevPanel)
+  const devPanelOpen = useGameStore((s) => s.devPanelOpen)
+  const burnSanityForAP = useGameStore((s) => s.burnSanityForAP)
+  const resetGame = useGameStore((s) => s.resetGame)
+
+  if (!pack || !state) return null
+
+  const budgetView = getDisplayedBudget(state)
+  const sanityInfo = getSanityLabel(state.resources.sanity)
+  const turnDate = pack.config.turnDates[state.turn - 1] ?? `第 ${state.turn} 回合`
+  const turnTitle = pack.config.turnTitles[state.turn - 1] ?? ''
+  const canBurn =
+    state.phase === 'action' &&
+    state.burnCountThisTurn < 2 &&
+    state.resources.sanity > 20
+
+  const pct = (val: number, max: number) => `${Math.max(0, Math.min(100, (val / max) * 100))}%`
+
+  return (
+    <header className="topbar">
+      <div className="brand-cluster">
+        <div className="imperial-seal" title="大明受命之宝">
+          明
+        </div>
+        <div className="brand-meta">
+          <h1>帝国拯救计划 · {pack.config.title}</h1>
+          <div className="brand-turn">
+            第 {state.turn}/{state.maxTurns} 回合 · {turnDate}
+            {turnTitle ? ` · 《${turnTitle}》` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div className="resource-strip" aria-label="帝国核心资源">
+        {/* 国库预算（支持信息迷雾） */}
+        <div
+          className={`resource-pill ${!budgetView.isAudited ? 'fog' : ''} ${budgetView.isDanger ? 'danger' : ''}`}
+          title={budgetView.tooltip}
+        >
+          <div className="resource-head">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <Coins size={12} /> 国库预算
+            </span>
+            <span className={`audit-tag ${budgetView.isAudited ? 'verified' : 'fog'}`}>
+              {budgetView.isAudited ? '已核实' : '迷雾'}
+            </span>
+          </div>
+          <div className="resource-val-row">
+            <span className="resource-value">{budgetView.displayValue}</span>
+            <span style={{ fontSize: 10, color: 'var(--ink-light-muted)' }}>
+              红线 -5
+            </span>
+          </div>
+          <div className="mini-bar">
+            <div
+              className={`mini-bar-fill ${budgetView.isDanger ? 'danger' : budgetView.isAudited ? 'jade' : ''}`}
+              style={{
+                width: budgetView.isAudited
+                  ? pct(budgetView.trueValue + 10, 25)
+                  : '32%',
+              }}
+            />
+          </div>
+        </div>
+
+        {/* 皇家权威 */}
+        <div
+          className={`resource-pill ${state.resources.authority <= 2 ? 'danger' : ''}`}
+          title="签发《皇家诏书》与震慑百官的消耗品；归零将触发权臣架空或政变。"
+        >
+          <div className="resource-head">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <Crown size={12} /> 皇家权威
+            </span>
+            <span style={{ fontSize: 10 }}>0~10</span>
+          </div>
+          <div className="resource-val-row">
+            <span className="resource-value">{state.resources.authority}</span>
+            <span style={{ fontSize: 10, color: 'var(--ink-light-muted)' }}>
+              红线 0
+            </span>
+          </div>
+          <div className="mini-bar">
+            <div
+              className={`mini-bar-fill ${state.resources.authority <= 2 ? 'danger' : ''}`}
+              style={{ width: pct(state.resources.authority, 10) }}
+            />
+          </div>
+        </div>
+
+        {/* 民心稳定 */}
+        <div
+          className={`resource-pill ${state.resources.stability < 2 ? 'danger' : ''}`}
+          title="低于 2 时中原流寇暴涨；归零将触发京师民变。"
+        >
+          <div className="resource-head">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <Users size={12} /> 民心稳定
+            </span>
+            <span style={{ fontSize: 10 }}>0~10</span>
+          </div>
+          <div className="resource-val-row">
+            <span className="resource-value">{state.resources.stability}</span>
+            <span style={{ fontSize: 10, color: 'var(--ink-light-muted)' }}>
+              预警 &lt;2
+            </span>
+          </div>
+          <div className="mini-bar">
+            <div
+              className={`mini-bar-fill ${state.resources.stability < 2 ? 'danger' : 'jade'}`}
+              style={{ width: pct(state.resources.stability, 10) }}
+            />
+          </div>
+        </div>
+
+        {/* 军备战力 */}
+        <div
+          className={`resource-pill ${state.resources.military <= 2 ? 'danger' : ''}`}
+          title="决定辽东与中原战线的抵御能力，>=6 时每回合额外稳固辽东。"
+        >
+          <div className="resource-head">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <Shield size={12} /> 军备战力
+            </span>
+            <span style={{ fontSize: 10 }}>0~10</span>
+          </div>
+          <div className="resource-val-row">
+            <span className="resource-value">{state.resources.military}</span>
+            <span style={{ fontSize: 10, color: 'var(--ink-light-muted)' }}>
+              精锐 ≥6
+            </span>
+          </div>
+          <div className="mini-bar">
+            <div
+              className={`mini-bar-fill ${state.resources.military <= 2 ? 'danger' : ''}`}
+              style={{ width: pct(state.resources.military, 10) }}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="topbar-actions">
+        <div className="vital-cluster" title={`龙体心神：${state.resources.sanity}/100（${sanityInfo.label}）`}>
+          <div className="ap-group">
+            <span className="ap-label">
+              精力 {state.resources.actionPoints} · {sanityInfo.label} ({state.resources.sanity})
+            </span>
+            <div className="ap-beads">
+              {Array.from({ length: Math.max(state.resources.maxActionPoints, state.resources.actionPoints) }).map(
+                (_, idx) => (
+                  <span
+                    key={idx}
+                    className={`ap-bead ${idx < state.resources.actionPoints ? 'filled' : ''}`}
+                  />
+                ),
+              )}
+            </div>
+          </div>
+          <button
+            id="btn-burn-sanity"
+            type="button"
+            className="burn-btn"
+            disabled={!canBurn}
+            onClick={burnSanityForAP}
+            title="透支 20 点龙体/心神值，强行追加 1 点本回合行动精力（心神 ≤ 40 将触发【圣心多疑】）"
+          >
+            <Flame size={13} /> 燃命+1
+          </button>
+        </div>
+
+        <button
+          id="btn-open-newspaper"
+          type="button"
+          className="icon-btn"
+          onClick={openNewspaper}
+          title="重阅本回合《京师邸报》"
+        >
+          <Newspaper size={14} /> 邸报
+        </button>
+
+        <button
+          id="btn-open-chronicle"
+          type="button"
+          className="icon-btn"
+          onClick={openChronicle}
+          title="查阅《崇祯实录》编年史"
+        >
+          <BookOpen size={14} /> 实录
+        </button>
+
+        <button
+          id="btn-toggle-dev"
+          type="button"
+          className={`icon-btn ${devPanelOpen ? 'active' : ''}`}
+          onClick={toggleDevPanel}
+          title="开发者调试面板（查看隐藏派系、Flags 与暗雷队列）"
+        >
+          <Bug size={14} />
+        </button>
+
+        <button
+          id="btn-reset-game"
+          type="button"
+          className="icon-btn"
+          onClick={resetGame}
+          title="重开一局"
+        >
+          <RotateCcw size={14} />
+        </button>
+      </div>
+    </header>
+  )
+}

@@ -1,0 +1,12 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-singlefile/
+.env*
+.DS_Store
+*.local
