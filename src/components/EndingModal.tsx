@@ -9,7 +9,9 @@ import {
   Download,
   Lock,
   RotateCcw,
+  ScrollText,
   Share2,
+  Users,
 } from 'lucide-react'
 import {
   CODEX_ENDING_GROUPS,
@@ -94,7 +96,7 @@ export function EndingModal() {
     if (!posterUrl) return
     const a = document.createElement('a')
     a.href = posterUrl
-    a.download = `大明崇祯战报_${evaluation.grade}_${evaluation.totalScore}分.png`
+    a.download = `大明崇祯本纪_${evaluation.grade}_${evaluation.totalScore}分.png`
     a.click()
   }
 
@@ -115,7 +117,7 @@ export function EndingModal() {
   }
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="终局评分与分享战报">
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="终局本纪评分与分享战报">
       <div className="resolution-modal paper-surface ending-modal-shell">
         {/* 顶栏：终局标题 + 帝王总评玉玺 */}
         <header className="newspaper-masthead ending-masthead">
@@ -134,6 +136,9 @@ export function EndingModal() {
         </header>
 
         <div className="resolution-scroll">
+          {/* 史诗金句卷首 */}
+          <div className="epic-quote-banner">{evaluation.epicQuote}</div>
+
           {/* 一键分享战报工具条 */}
           <div className="share-action-bar">
             <button
@@ -152,7 +157,7 @@ export function EndingModal() {
               className="secondary-paper-btn share-btn"
               onClick={handleGeneratePoster}
             >
-              <Download size={15} /> 生成分享海报 (PNG)
+              <Download size={15} /> 生成本纪海报 (PNG)
             </button>
 
             <button
@@ -165,11 +170,11 @@ export function EndingModal() {
             </button>
           </div>
 
-          {/* 战报海报预览（支持电脑下载 + 手机长按保存） */}
+          {/* 战报海报预览 */}
           {posterUrl && (
             <div className="poster-preview-box">
               <div className="poster-preview-head">
-                <strong>战报海报已生成（手机可长按图片保存，电脑点右侧下载）</strong>
+                <strong>本纪战报海报已生成（手机长按图片保存，电脑点右侧下载）</strong>
                 <button
                   id="btn-download-poster"
                   type="button"
@@ -182,42 +187,54 @@ export function EndingModal() {
               </div>
               <img
                 src={posterUrl}
-                alt="大明崇祯甲申终局战报海报"
+                alt="大明崇祯甲申终局本纪海报"
                 className="poster-preview-img"
               />
             </div>
           )}
 
-          {/* 终局纪事 + 太史公总评 */}
+          {/* 第一幕：甲申本纪终章 */}
           <div className="speech-box ending-epilogue-box">
+            <div className="ending-act-heading">
+              <ScrollText size={14} /> 第一幕 · 甲申定鼎
+            </div>
             <div>{ending.epilogue}</div>
+          </div>
+
+          {/* 第二幕：群臣与天下归宿 */}
+          <div className="ledger-box">
+            <h4>
+              <Users size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+              第二幕 · 群臣与天下归宿
+            </h4>
+            <div className="character-fates-list">
+              {evaluation.characterFates.map((cf, idx) => (
+                <div key={idx} className={`character-fate-card ${cf.tone}`}>
+                  <div className="character-fate-head">
+                    <strong>{cf.name}</strong>
+                    <span>{cf.title}</span>
+                  </div>
+                  <p>{cf.fate}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 第三幕：后世十年余响 + 太史公赞曰 */}
+          <div className="speech-box ending-epilogue-box">
+            <div className="ending-act-heading">
+              <Award size={14} /> 第三幕 · 后世十年与太史公赞
+            </div>
+            <div style={{ fontSize: 14, color: 'var(--ink-primary)' }}>{evaluation.decadeAftermath}</div>
             <div className="historian-verdict">{evaluation.historianVerdict}</div>
           </div>
 
-          {/* 本局关键史迹 */}
-          {evaluation.milestones.length > 0 && (
-            <div className="ledger-box">
-              <h4>
-                <Award size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
-                本局关键史迹
-              </h4>
-              <div className="effect-tags-row">
-                {evaluation.milestones.map((m, idx) => (
-                  <span key={idx} className={`effect-tag ${m.tone}`}>
-                    {m.tone === 'positive' ? '✓ ' : m.tone === 'negative' ? '✕ ' : '• '}
-                    {m.label}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 五维政绩评分明细 */}
+          {/* 五维政绩评分明细（五维之和严格等于总分） */}
           <div className="ledger-box">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h4 style={{ border: 'none', paddingBottom: 0 }}>五维帝王政绩评分</h4>
               <span className="ending-total-pill">
-                总分 {evaluation.totalScore} / 100（{evaluation.grade} 级）
+                五维总计 {evaluation.totalScore} / 100（{evaluation.grade} 级）
               </span>
             </div>
             <div className="score-dims-list">
@@ -280,7 +297,7 @@ export function EndingModal() {
             </div>
           </div>
 
-          {/* 结局收集图鉴（未解锁保持神秘不剧透） */}
+          {/* 结局收集图鉴 */}
           <div className="ledger-box">
             <button
               type="button"
@@ -361,7 +378,7 @@ export function EndingModal() {
 
         <footer className="modal-footer-paper">
           <span className="desktop-only-hint" style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>
-            已自动记入结局图鉴（{unlockedCount}/{totalGroups}），点击「复制战报文案」或「生成分享海报」即可晒出你的大明评分！
+            已记入结局图鉴（{unlockedCount}/{totalGroups}），点击上方「复制战报文案」或「生成本纪海报」即可分享！
           </span>
           <button
             id="btn-ending-restart"

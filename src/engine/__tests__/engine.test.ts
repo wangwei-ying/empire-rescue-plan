@@ -294,6 +294,9 @@ describe('Empire Rescue Plan Complete 8-Turn Campaign Engine', () => {
     expect(strongEval.totalScore).toBeGreaterThanOrEqual(92)
     expect(strongEval.grade).toBe('S+')
     expect(strongEval.dimensions.length).toBe(5)
+    expect(strongEval.dimensions.reduce((s, d) => s + d.score, 0)).toBe(strongEval.totalScore)
+    expect(strongEval.characterFates.length).toBeGreaterThanOrEqual(4)
+    expect(strongEval.decadeAftermath.length).toBeGreaterThan(30)
     expect(strongEval.shareText).toContain('铁血中兴')
     expect(strongEval.shareText).toContain('wangwei-ying.github.io/empire-rescue-plan')
 
@@ -308,8 +311,9 @@ describe('Empire Rescue Plan Complete 8-Turn Campaign Engine', () => {
     const mutinyRule = mingChongzhenPack.endings.find((e) => e.id === 'ending_mutiny')!
     const weakEval = evaluateEnding(weakState, mingChongzhenPack, mutinyRule)
     expect(weakEval.totalScore).toBeLessThanOrEqual(35)
+    expect(weakEval.dimensions.reduce((s, d) => s + d.score, 0)).toBe(weakEval.totalScore)
     expect(weakEval.grade).toBe('D')
-    expect(weakEval.historianVerdict).toContain('太史公曰')
+    expect(weakEval.historianVerdict).toContain('太史公赞曰')
   })
 })
 

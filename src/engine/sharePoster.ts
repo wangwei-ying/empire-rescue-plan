@@ -10,7 +10,7 @@ function drawWrappedText(
   y: number,
   maxWidth: number,
   lineHeight: number,
-  maxLines = 5,
+  maxLines = 6,
 ): number {
   const chars = Array.from(text)
   let line = ''
@@ -70,7 +70,7 @@ export function renderEndingPosterDataUrl(
   totalGroups: number,
 ): string {
   const W = 750
-  const H = 1220
+  const H = 1480
   const canvas = document.createElement('canvas')
   canvas.width = W
   canvas.height = H
@@ -78,17 +78,17 @@ export function renderEndingPosterDataUrl(
 
   // 1. Parchment Background Gradient
   const bg = ctx.createLinearGradient(0, 0, 0, H)
-  bg.addColorStop(0, '#f5ebd6')
-  bg.addColorStop(0.5, '#efe2c6')
-  bg.addColorStop(1, '#e6d4b0')
+  bg.addColorStop(0, '#f6ecd7')
+  bg.addColorStop(0.5, '#efe1c4')
+  bg.addColorStop(1, '#e4d1aa')
   ctx.fillStyle = bg
   ctx.fillRect(0, 0, W, H)
 
-  // Subtle top dark lacquer header band
-  const headerH = 290
+  // Top dark lacquer header band
+  const headerH = 314
   const hdr = ctx.createLinearGradient(0, 0, W, headerH)
-  hdr.addColorStop(0, '#1e1612')
-  hdr.addColorStop(1, '#2f2119')
+  hdr.addColorStop(0, '#1c1410')
+  hdr.addColorStop(1, '#2f2018')
   ctx.fillStyle = hdr
   ctx.fillRect(0, 0, W, headerH)
 
@@ -105,36 +105,37 @@ export function renderEndingPosterDataUrl(
 
   // Header Eyebrow
   ctx.fillStyle = '#c89f57'
-  ctx.font = `600 18px ${sans}`
-  ctx.fillText(`帝国拯救计划 · ${pack.config.title} · 甲申终局战报`, 54, 74)
+  ctx.font = `600 17px ${sans}`
+  ctx.fillText(`帝国拯救计划 · ${pack.config.title} · 甲申终局本纪`, 54, 68)
 
   // Ending Title
   ctx.fillStyle = '#fdf6e9'
   ctx.font = `800 40px ${serif}`
-  ctx.fillText(ending.title, 54, 134)
+  ctx.fillText(ending.title, 54, 126)
 
   // Posthumous Title & Archetype
   ctx.fillStyle = '#e6c584'
-  ctx.font = `600 22px ${serif}`
-  ctx.fillText(`青史谥号：${evaluation.posthumousTitle}`, 54, 178)
+  ctx.font = `600 21px ${serif}`
+  ctx.fillText(`青史谥号：${evaluation.posthumousTitle}`, 54, 168)
 
   ctx.fillStyle = '#cdbca4'
-  ctx.font = `500 18px ${sans}`
+  ctx.font = `500 17px ${sans}`
   ctx.fillText(
     `帝王风范：${evaluation.archetypeTitle}  ·  撑过第 ${evaluation.turnsSurvived}/${pack.config.maxTurns} 季`,
     54,
-    214,
+    200,
   )
 
-  ctx.fillStyle = '#b9a68c'
-  ctx.font = `500 17px ${sans}`
-  ctx.fillText(`综合评语：${evaluation.gradeLabel}`, 54, 248)
+  // Poetic Epic Quote inside Header Banner
+  ctx.fillStyle = '#f2dec0'
+  ctx.font = `600 18.5px ${serif}`
+  drawWrappedText(ctx, evaluation.epicQuote, 54, 246, W - 260, 27, 2)
 
   // Crimson Imperial Seal Stamp for Grade + Score
   const sealX = W - 186
-  const sealY = 66
+  const sealY = 64
   const sealW = 132
-  const sealH = 166
+  const sealH = 178
   drawRoundedRect(ctx, sealX, sealY, sealW, sealH, 12)
   ctx.fillStyle = '#a62b22'
   ctx.fill()
@@ -145,51 +146,60 @@ export function renderEndingPosterDataUrl(
   ctx.fillStyle = '#fdf6e9'
   ctx.textAlign = 'center'
   ctx.font = `900 58px ${serif}`
-  ctx.fillText(evaluation.grade, sealX + sealW / 2, sealY + 78)
+  ctx.fillText(evaluation.grade, sealX + sealW / 2, sealY + 80)
 
   ctx.fillStyle = '#f6dfb0'
   ctx.font = `700 26px ${sans}`
-  ctx.fillText(`${evaluation.totalScore} 分`, sealX + sealW / 2, sealY + 122)
+  ctx.fillText(`${evaluation.totalScore} 分`, sealX + sealW / 2, sealY + 124)
 
-  ctx.fillStyle = 'rgba(253, 246, 233, 0.8)'
+  ctx.fillStyle = 'rgba(253, 246, 233, 0.85)'
   ctx.font = `500 14px ${sans}`
-  ctx.fillText('御前总评', sealX + sealW / 2, sealY + 148)
+  ctx.fillText('五维总评', sealX + sealW / 2, sealY + 154)
   ctx.textAlign = 'left'
 
-  // 2. Five-Dimension Score Card
-  let y = 322
+  // 2. Five-Dimension Score Card (Exact Sum === Total)
+  let y = 338
   drawRoundedRect(ctx, 48, y, W - 96, 314, 12)
-  ctx.fillStyle = 'rgba(255, 250, 240, 0.78)'
+  ctx.fillStyle = 'rgba(255, 250, 240, 0.82)'
   ctx.fill()
   ctx.strokeStyle = '#c8b288'
   ctx.lineWidth = 1.5
   ctx.stroke()
 
   ctx.fillStyle = '#8b261d'
-  ctx.font = `800 22px ${serif}`
-  ctx.fillText('五维帝王政绩评分', 72, y + 40)
+  ctx.font = `800 21px ${serif}`
+  ctx.fillText('五维帝王政绩评分', 72, y + 38)
 
-  let barY = y + 74
+  ctx.textAlign = 'right'
+  ctx.fillStyle = '#6f5b44'
+  ctx.font = `600 15px ${sans}`
+  ctx.fillText(
+    `太仓 ${state.resources.budget} · 辽东 ${state.frontlines.liaodong}% · 中原 ${state.frontlines.zhongyuan}%`,
+    W - 72,
+    y + 37,
+  )
+  ctx.textAlign = 'left'
+
+  let barY = y + 72
   for (const dim of evaluation.dimensions) {
     ctx.fillStyle = '#2c2118'
-    ctx.font = `700 19px ${sans}`
+    ctx.font = `700 18.5px ${sans}`
     ctx.fillText(dim.label, 72, barY)
 
     ctx.fillStyle = '#6f5b44'
-    ctx.font = `500 15px ${sans}`
-    ctx.fillText(dim.comment, 174, barY - 1)
+    ctx.font = `500 14.5px ${sans}`
+    ctx.fillText(dim.comment, 170, barY - 1)
 
     ctx.textAlign = 'right'
     ctx.fillStyle = '#a62b22'
-    ctx.font = `800 19px ${sans}`
+    ctx.font = `800 18.5px ${sans}`
     ctx.fillText(`${dim.score}/${dim.max}`, W - 72, barY)
     ctx.textAlign = 'left'
 
-    // Bar track
     const trackX = 72
     const trackY = barY + 10
     const trackW = W - 144
-    const trackH = 12
+    const trackH = 11
     drawRoundedRect(ctx, trackX, trackY, trackW, trackH, 6)
     ctx.fillStyle = '#dfcfb0'
     ctx.fill()
@@ -203,10 +213,10 @@ export function renderEndingPosterDataUrl(
     barY += 48
   }
 
-  // 3. Key Turning Points & Final Snapshot
-  y = 656
-  drawRoundedRect(ctx, 48, y, W - 96, 176, 12)
-  ctx.fillStyle = 'rgba(255, 250, 240, 0.72)'
+  // 3. 群臣与天下归宿 (Top 3 Dynamic Character Fates)
+  y = 672
+  drawRoundedRect(ctx, 48, y, W - 96, 304, 12)
+  ctx.fillStyle = 'rgba(255, 250, 240, 0.78)'
   ctx.fill()
   ctx.strokeStyle = '#c8b288'
   ctx.lineWidth = 1.5
@@ -214,46 +224,33 @@ export function renderEndingPosterDataUrl(
 
   ctx.fillStyle = '#8b261d'
   ctx.font = `800 21px ${serif}`
-  ctx.fillText('本局关键史迹与终局国势', 72, y + 36)
+  ctx.fillText('群臣与山河归宿', 72, y + 38)
 
-  // Snapshot row
-  ctx.fillStyle = '#3b2e22'
-  ctx.font = `600 17px ${sans}`
-  ctx.fillText(
-    `太仓 ${state.resources.budget}   ·   权威 ${state.resources.authority}/10   ·   民心 ${state.resources.stability}/10   ·   辽东 ${state.frontlines.liaodong}%   ·   中原 ${state.frontlines.zhongyuan}%`,
-    72,
-    y + 72,
-  )
+  let fateY = y + 72
+  for (const cf of evaluation.characterFates.slice(0, 3)) {
+    const accent =
+      cf.tone === 'positive' ? '#2f6156' : cf.tone === 'negative' ? '#a62b22' : '#9c783c'
+    ctx.fillStyle = accent
+    ctx.fillRect(72, fateY - 15, 4, 52)
 
-  // Milestone pills (2 rows max)
-  let px = 72
-  let py = y + 96
-  ctx.font = `600 15px ${sans}`
-  for (const m of evaluation.milestones.slice(0, 6)) {
-    const label = `${m.tone === 'positive' ? '✓ ' : m.tone === 'negative' ? '✕ ' : '• '}${m.label}`
-    const tw = ctx.measureText(label).width + 22
-    if (px + tw > W - 72) {
-      px = 72
-      py += 36
-      if (py > y + 145) break
-    }
-    drawRoundedRect(ctx, px, py, tw, 28, 14)
-    ctx.fillStyle =
-      m.tone === 'positive'
-        ? 'rgba(47, 97, 86, 0.14)'
-        : m.tone === 'negative'
-          ? 'rgba(166, 43, 34, 0.14)'
-          : 'rgba(156, 120, 60, 0.16)'
-    ctx.fill()
-    ctx.fillStyle =
-      m.tone === 'positive' ? '#255248' : m.tone === 'negative' ? '#92221a' : '#6c5024'
-    ctx.fillText(label, px + 11, py + 19)
-    px += tw + 10
+    ctx.fillStyle = '#241a13'
+    ctx.font = `800 17px ${serif}`
+    ctx.fillText(`${cf.name}`, 86, fateY)
+
+    ctx.fillStyle = '#7b6650'
+    ctx.font = `500 14px ${sans}`
+    ctx.fillText(`· ${cf.title}`, 86 + ctx.measureText(cf.name).width + 10, fateY - 1)
+
+    ctx.fillStyle = '#3c2f23'
+    ctx.font = `500 15.5px ${sans}`
+    drawWrappedText(ctx, cf.fate, 86, fateY + 24, W - 160, 22, 2)
+
+    fateY += 76
   }
 
-  // 4. Taishigong Verdict Box
-  y = 852
-  drawRoundedRect(ctx, 48, y, W - 96, 224, 12)
+  // 4. 《明史 · 思宗本纪》太史公赞 + 后世十年余响
+  y = 996
+  drawRoundedRect(ctx, 48, y, W - 96, 368, 12)
   ctx.fillStyle = 'rgba(166, 43, 34, 0.06)'
   ctx.fill()
   ctx.strokeStyle = 'rgba(166, 43, 34, 0.35)'
@@ -261,28 +258,50 @@ export function renderEndingPosterDataUrl(
   ctx.stroke()
 
   ctx.fillStyle = '#8b261d'
-  ctx.font = `800 22px ${serif}`
-  ctx.fillText('《崇祯实录》太史公总评', 72, y + 38)
+  ctx.font = `800 21px ${serif}`
+  ctx.fillText('《明史 · 思宗本纪》终卷赞评', 72, y + 38)
 
   ctx.fillStyle = '#2a2018'
-  ctx.font = `500 18.5px ${serif}`
-  drawWrappedText(ctx, evaluation.historianVerdict, 72, y + 72, W - 144, 28, 5)
+  ctx.font = `500 18px ${serif}`
+  const afterVerdictY = drawWrappedText(
+    ctx,
+    evaluation.historianVerdict,
+    72,
+    y + 72,
+    W - 144,
+    27,
+    6,
+  )
+
+  // Dashed divider before Decade Aftermath
+  const divY = Math.max(afterVerdictY + 8, y + 230)
+  ctx.strokeStyle = 'rgba(140, 108, 60, 0.35)'
+  ctx.setLineDash([5, 5])
+  ctx.beginPath()
+  ctx.moveTo(72, divY)
+  ctx.lineTo(W - 72, divY)
+  ctx.stroke()
+  ctx.setLineDash([])
+
+  ctx.fillStyle = '#4e3c2b'
+  ctx.font = `500 16px ${sans}`
+  drawWrappedText(ctx, evaluation.decadeAftermath, 72, divY + 28, W - 144, 24, 4)
 
   // 5. Footer & Share Link
   ctx.strokeStyle = 'rgba(140, 108, 60, 0.35)'
   ctx.lineWidth = 1
   ctx.beginPath()
-  ctx.moveTo(48, 1110)
-  ctx.lineTo(W - 48, 1110)
+  ctx.moveTo(48, 1388)
+  ctx.lineTo(W - 48, 1388)
   ctx.stroke()
 
   ctx.fillStyle = '#4a3b2c'
-  ctx.font = `700 19px ${serif}`
-  ctx.fillText(`已解锁史册结局：${unlockedCount} / ${totalGroups}`, 54, 1146)
+  ctx.font = `700 18px ${serif}`
+  ctx.fillText(`已解锁史册结局：${unlockedCount} / ${totalGroups}   ·   ${evaluation.gradeLabel}`, 54, 1420)
 
   ctx.fillStyle = '#735f48'
-  ctx.font = `500 16px ${sans}`
-  ctx.fillText('手机 / 电脑免安装直玩：https://wangwei-ying.github.io/empire-rescue-plan/', 54, 1178)
+  ctx.font = `500 15px ${sans}`
+  ctx.fillText('手机 / 电脑免安装直玩：https://wangwei-ying.github.io/empire-rescue-plan/', 54, 1448)
 
   return canvas.toDataURL('image/png')
 }

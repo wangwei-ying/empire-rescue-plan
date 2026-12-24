@@ -2274,10 +2274,80 @@ button {
 
 .ending-epilogue-box {
   font-size: 14.5px;
-  line-height: 1.75;
+  line-height: 1.82;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.epic-quote-banner {
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(166, 43, 34, 0.1), rgba(195, 154, 84, 0.14), rgba(166, 43, 34, 0.1));
+  border-top: 1px solid rgba(166, 43, 34, 0.3);
+  border-bottom: 1px solid rgba(166, 43, 34, 0.3);
+  color: #6f1c16;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.ending-act-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--cinnabar);
+  letter-spacing: 0.08em;
+}
+
+.character-fates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.character-fate-card {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 250, 240, 0.72);
+  border: 1px solid var(--border-paper);
+  border-left: 3.5px solid var(--gold-dim);
+}
+
+.character-fate-card.positive {
+  border-left-color: var(--jade);
+}
+
+.character-fate-card.negative {
+  border-left-color: var(--cinnabar);
+}
+
+.character-fate-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.character-fate-head strong {
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.character-fate-head span {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.character-fate-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-primary);
 }
 
 .historian-verdict {
