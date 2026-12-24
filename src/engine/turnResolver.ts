@@ -107,7 +107,7 @@ export function resolveTurn(
   const netBudgetDelta = grossIncome - corruptionLoss - upkeepCost
 
   // 2. Frontline natural evolution (escalating pressure as Jiashen 1644 approaches)
-  const baseLiaodongDecay = working.turn >= 6 ? -14 : working.turn >= 4 ? -11 : -8
+  const baseLiaodongDecay = working.turn >= 6 ? -12 : working.turn >= 4 ? -9 : -7
   let liaodongDelta = baseLiaodongDecay + decreeLiaodong
   const liaodongReasons = [`清军压境 ${baseLiaodongDecay}%`]
   if (working.resources.military >= 6) {
@@ -122,7 +122,7 @@ export function resolveTurn(
     liaodongReasons.push(`诏书加成 ${decreeLiaodong > 0 ? '+' : ''}${decreeLiaodong}%`)
   }
 
-  const baseZhongyuanDecay = working.turn >= 6 ? -16 : working.turn >= 4 ? -13 : -10
+  const baseZhongyuanDecay = working.turn >= 6 ? -14 : working.turn >= 4 ? -11 : -8
   let zhongyuanDelta = baseZhongyuanDecay + decreeZhongyuan
   const zhongyuanReasons = [`流寇蔓延 ${baseZhongyuanDecay}%`]
   if (working.resources.stability < 2) {
@@ -169,7 +169,7 @@ export function resolveTurn(
               turn: working.turn,
               dateLabel,
               category: 'trigger',
-              title: `【暗雷引爆】${triggerDef.title}`,
+              title: `【前事余波】${triggerDef.title}`,
               summary: triggerDef.narrative,
             },
           ],

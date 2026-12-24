@@ -25,13 +25,13 @@
     "宁武烽火",
     "甲申终局"
   ],
-  "baseTaxIncome": 2,
+  "baseTaxIncome": 3,
   "baseUpkeepCost": 2,
   "initialState": {
     "resources": {
       "budget": 1,
-      "authority": 4,
-      "stability": 4,
+      "authority": 5,
+      "stability": 5,
       "military": 4,
       "sanity": 85,
       "actionPoints": 1,
@@ -45,8 +45,8 @@
     },
     "corruption": 35,
     "frontlines": {
-      "liaodong": 48,
-      "zhongyuan": 42
+      "liaodong": 52,
+      "zhongyuan": 46
     },
     "compass": {
       "central": 0,

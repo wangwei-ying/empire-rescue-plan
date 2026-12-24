@@ -67,8 +67,9 @@
     "triggerOnRedLine": false,
     "priority": 10,
     "condition": {
-      "minResources": { "budget": 0, "authority": 4, "stability": 3, "military": 5 },
-      "minFrontlines": { "liaodong": 40, "zhongyuan": 40 }
+      "minResources": { "budget": 0, "authority": 4, "stability": 4, "military": 6, "sanity": 40 },
+      "minFrontlines": { "liaodong": 45, "zhongyuan": 45 },
+      "forbiddenFlags": ["zuo_warlord_formed"]
     },
     "epilogue": "崇祯十七年春，紫禁城头大明龙旗迎风猎猎！你顶住了太仓迷雾、京师大疫、关外八旗与中原闯军的四重死劫，以铁腕整肃贪墨、借火器精兵大破李自成主力于京畿之外，又牢牢钉住山海关门户。万历以来的晚明死局竟被你亲手劈开，「崇祯中兴」之名从此永载青史！"
   },
@@ -89,7 +90,7 @@
     "tier": "tragedy",
     "triggerOnRedLine": false,
     "priority": 30,
-    "condition": { "maxResources": { "authority": 2 } },
+    "condition": { "maxResources": { "authority": 3 } },
     "epilogue": "甲申之春，北京九门勉强守住，但为了平息各方反扑，你在一次次妥协中交出了财权与兵权。内阁阁臣与司礼监联手把持票拟批红，你虽仍坐于奉天殿龙椅之上，却再无力发出一道真正属于天子的诏令。"
   },
   {
@@ -99,18 +100,48 @@
     "tier": "survival",
     "triggerOnRedLine": false,
     "priority": 40,
-    "condition": { "maxFactions": { "military": 32 } },
+    "condition": { "requiredFlags": ["zuo_warlord_formed"] },
     "epilogue": "闯军主力受挫退回陕西，八旗暂止山海关外，大明竟奇迹般熬过了甲申年！然放眼天下，辽东吴三桂拥兵索封、湖广左良玉听调不听宣、江南士绅自保财赋。紫禁城虽在，大明却已悄然步入晚唐藩镇割据的漫长黄昏。"
+  },
+  {
+    "id": "ending_warlords_mutinous",
+    "title": "藩镇割据 · 晚唐重演",
+    "subtitle": "甲申终局 · 第四大历史结局 · 边镇离心，号令不出九门",
+    "tier": "survival",
+    "triggerOnRedLine": false,
+    "priority": 42,
+    "condition": { "maxFactions": { "military": 35 } },
+    "epilogue": "京师虽未沦陷，但八季猜忌与克扣令九边宿将彻底寒心。关外总兵与江淮军镇各自截留赋税、听调不听宣，紫禁城虽仍高悬大明龙旗，帝国却已步入晚唐藩镇割据的漫长黄昏。"
   },
   {
     "id": "ending_alienated",
     "title": "众叛亲离 · 孤君独坐",
-    "subtitle": "甲申终局 · 第五大历史结局 · 失尽人心，大厦将倾",
+    "subtitle": "甲申终局 · 第五大历史结局 · 酷政寡恩，大厦将倾",
     "tier": "tragedy",
     "triggerOnRedLine": false,
     "priority": 50,
-    "condition": { "maxResources": { "stability": 2 } },
-    "epilogue": "你以极端高压熬过了八季倒计时，却几乎得罪了天下所有人：东林文官离心、宗室勋戚闭门、百姓流离怨怼。崇祯十七年春，虽外敌暂退，宫中已听得见四面楚歌——孤家寡人坐拥空城，大明之亡不过迟早耳。"
+    "condition": { "maxFactions": { "donglin": 18 } },
+    "epilogue": "你以极端铁腕与厂卫高压硬熬过甲申大劫，外敌虽暂未破门，满朝文武、士林清流与百姓却已对你彻底离心。乾清宫长明灯下孤影独坐，虽保住了龙椅，大明元气却已耗尽在无休止的清洗与猜忌之中。"
+  },
+  {
+    "id": "ending_alienated_unrest",
+    "title": "众叛亲离 · 孤君独坐",
+    "subtitle": "甲申终局 · 第五大历史结局 · 失尽民心，四面楚歌",
+    "tier": "tragedy",
+    "triggerOnRedLine": false,
+    "priority": 52,
+    "condition": { "maxResources": { "stability": 3 } },
+    "epilogue": "你以极端高压熬过了八季倒计时，却几乎耗尽了天下民心：赋税繁重、流民遍野、宗室勋戚闭门自保。崇祯十七年春，虽外敌暂退，宫外已听得见四面楚歌——孤家寡人坐拥空城，大明之亡不过迟早耳。"
+  },
+  {
+    "id": "ending_bitter_stand",
+    "title": "残明苦守 · 血战延祚",
+    "subtitle": "甲申终局 · 险渡大劫 · 虽未中兴，龙旗未倒",
+    "tier": "survival",
+    "triggerOnRedLine": false,
+    "priority": 70,
+    "condition": { "minFrontlines": { "liaodong": 25, "zhongyuan": 25 } },
+    "epilogue": "八季血战下来，太仓早已见底、南北防线伤痕累累，未能成就万世称颂的中兴盛世；然而崇祯十七年春，北京九门终究没有沦陷，煤山悲剧亦未重演。你靠着寸土必争的惨烈苦守，硬生生为大明抢下了喘息与续命的十年。"
   },
   {
     "id": "ending_meishan_final",
@@ -119,6 +150,6 @@
     "tier": "tragedy",
     "triggerOnRedLine": false,
     "priority": 99,
-    "epilogue": "八季呕心沥血，终究难敌积重难返的国运与南北夹击。崇祯十七年三月十九日，京师外城告破、援军未至，你在乾清宫撞响景阳钟却无人上朝。独登万岁山之际，回望这八季步步惊心的抉择，只余一声长叹回荡在历史长河之中。"
+    "epilogue": "八季呕心沥血，终究难敌积重难返的国运与南北夹击。崇祯十七年三月十九日，防线终告崩坏、援军未至，你在乾清宫撞响景阳钟却无人上朝。独登万岁山之际，回望这八季步步惊心的抉择，只余一声长叹回荡在历史长河之中。"
   }
 ]
