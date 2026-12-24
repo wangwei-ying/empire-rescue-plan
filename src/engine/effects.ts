@@ -226,6 +226,12 @@ export function formatQualitativeImpacts(
     if (effects.auditKeys.includes('liaodong_troops')) {
       tags.push({ label: '关外密信已入御档', tone: 'neutral' })
     }
+    if (effects.auditKeys.includes('capital_plague')) {
+      tags.push({ label: '京师疫源已查明', tone: 'neutral' })
+    }
+    if (effects.auditKeys.includes('shanxi_loyalty')) {
+      tags.push({ label: '晋北内奸名册已核实', tone: 'neutral' })
+    }
   }
 
   if (effects.budget) {

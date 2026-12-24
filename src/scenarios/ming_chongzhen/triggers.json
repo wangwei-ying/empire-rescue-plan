@@ -19,20 +19,20 @@
     "narrative": "大灾之年强征剿饷成为压垮骆驼的最后一根稻草。豫西数县揭竿而起，喊出「迎闯王，不纳粮」，李自成兵锋暴涨！",
     "effects": {
       "stability": -1,
-      "frontlines": { "zhongyuan": -15 },
+      "frontlines": { "zhongyuan": -14 },
       "addFlags": ["henan_uprising_happened"]
     }
   },
   {
     "id": "trig_sun_defeat",
-    "title": "潼关苦战失利 · 秦兵折损",
+    "title": "郏县苦战失利 · 秦兵折损",
     "category": "frontline",
     "condition": { "requiredFlags": ["sun_rushed_battle"] },
     "narrative": "严旨催战之下，孙传庭被迫率尚未练成的秦兵冒雨出关。连日阴雨断粮，在郏县中伏大败，中原门户洞开！",
     "effects": {
       "military": -2,
       "stability": -1,
-      "frontlines": { "zhongyuan": -24 },
+      "frontlines": { "zhongyuan": -20 },
       "addFlags": ["tongguan_disaster"]
     }
   },
@@ -41,7 +41,7 @@
     "title": "大钱贬值 · 京师米价飞涨",
     "category": "backlash",
     "condition": { "requiredFlags": ["minted_debased_coin"] },
-    "narrative": "户部滥铸的劣质大钱引发民间恐慌，京师粮商拒收官钱，米价旬日翻倍，城内怨声沸腾。",
+    "narrative": "户部滥铸的劣质当十大钱引发民间恐慌，京师粮商拒收官钱，米价旬日翻倍，城内怨声沸腾。",
     "effects": {
       "stability": -2,
       "budget": -1,
@@ -56,7 +56,7 @@
     "narrative": "因朝廷连月克扣辽饷，宁远前线发生哗变。吴三桂按兵不动并连上急本哭穷，清军游骑趁势逼近山海关！",
     "effects": {
       "authority": -1,
-      "frontlines": { "liaodong": -16 },
+      "frontlines": { "liaodong": -14 },
       "factions": { "military": -10 },
       "addFlags": ["wu_defiance_happened"]
     }
@@ -82,6 +82,117 @@
     "effects": {
       "corruption": 8,
       "authority": -1
+    }
+  },
+  {
+    "id": "trig_plague_outbreak",
+    "title": "京师鼠疫失控 · 京营减员",
+    "category": "crisis",
+    "condition": { "requiredFlags": ["plague_ignored"], "excludedFlags": ["plague_controlled"] },
+    "narrative": "顺天府隐瞒不报终酿大祸！疙瘩瘟席卷北京内外城，棺木断货、尸骸枕藉，京营守城士卒十病三四，全城陷入死寂恐慌！",
+    "effects": {
+      "stability": -2,
+      "military": -2,
+      "frontlines": { "liaodong": -8, "zhongyuan": -8 },
+      "addFlags": ["capital_plague_devastated"]
+    }
+  },
+  {
+    "id": "trig_merchant_boycott",
+    "title": "东南商帮抵制钞关 · 丝市停摆",
+    "category": "backlash",
+    "condition": { "requiredFlags": ["commerce_tax_active"] },
+    "narrative": "江南豪商联合歇业抗议新设钞关，松江织坊裁工数万，江南清议借机大造声势指责朝廷与民争利。",
+    "effects": {
+      "stability": -1,
+      "factions": { "donglin": -10 }
+    }
+  },
+  {
+    "id": "trig_zuo_plunder",
+    "title": "左良玉纵兵劫掠湖广 · 藩镇尾大不掉",
+    "category": "frontline",
+    "condition": { "requiredFlags": ["zuo_appeased"] },
+    "narrative": "获封厚赏却无朝廷约束的左良玉愈发骄横，打着「就食」旗号纵兵洗劫武昌周边州县，长江中游民心尽失、军阀割据之势已成！",
+    "effects": {
+      "authority": -1,
+      "stability": -1,
+      "frontlines": { "zhongyuan": -10 },
+      "factions": { "military": -8 },
+      "addFlags": ["zuo_warlord_formed"]
+    }
+  },
+  {
+    "id": "trig_chen_yan_corruption",
+    "title": "陈演内阁卖官鬻爵 · 贪风复炽",
+    "category": "backlash",
+    "condition": { "requiredFlags": ["chen_yan_promoted"] },
+    "narrative": "新任首辅陈演大肆收取门生炭敬与边将贿银，庸才充斥六部与州县，官僚贪墨损耗再度恶化！",
+    "effects": {
+      "corruption": 10,
+      "authority": -1,
+      "addFlags": ["chen_yan_scandal"]
+    }
+  },
+  {
+    "id": "trig_li_jiantai_collapse",
+    "title": "李建泰督师未战先溃 · 晋南门户洞开",
+    "category": "frontline",
+    "condition": { "requiredFlags": ["sent_li_jiantai"] },
+    "narrative": "书生领兵的阁臣李建泰出师不久便闻老家破产、军心涣散，未见闯军主力便在保定停滞不前，士卒沿途溃散！",
+    "effects": {
+      "authority": -1,
+      "frontlines": { "zhongyuan": -12 },
+      "addFlags": ["jiantai_failed"]
+    }
+  },
+  {
+    "id": "trig_shanxi_betrayal",
+    "title": "大同宣府开城迎闯 · 晋北防线崩溃",
+    "category": "crisis",
+    "condition": { "requiredFlags": ["shanxi_neglected"], "excludedFlags": ["shanxi_spies_cleared"] },
+    "narrative": "因未清查晋北内奸与欠饷积怨，姜瓖等宣大总兵在闯军兵临城下之际竟献城投降！京师西北屏障瞬间失守！",
+    "effects": {
+      "frontlines": { "zhongyuan": -18 },
+      "authority": -1,
+      "military": -1,
+      "addFlags": ["xuan_da_fell"]
+    }
+  },
+  {
+    "id": "trig_qing_raid",
+    "title": "八旗绕道喜峰口入塞 · 畿辅震动",
+    "category": "frontline",
+    "condition": { "requiredFlags": ["liaodong_weakened"] },
+    "narrative": "关外清军趁明军兵力抽调中原，遣精骑突破长城薄弱隘口南下劫掠畿辅州县，京师外围烽烟四起！",
+    "effects": {
+      "budget": -1,
+      "stability": -1,
+      "frontlines": { "liaodong": -14 }
+    }
+  },
+  {
+    "id": "trig_capital_mutiny",
+    "title": "京营欠饷哗变 · 城防空虚",
+    "category": "crisis",
+    "condition": { "requiredFlags": ["capital_pay_cut"] },
+    "narrative": "连月克扣三大营月粮终于引爆兵变！大批京营兵丁摔盔弃甲围堵兵部衙门，九门守备一片混乱。",
+    "effects": {
+      "military": -2,
+      "stability": -1,
+      "authority": -1,
+      "addFlags": ["ky_mutiny_happened"]
+    }
+  },
+  {
+    "id": "trig_eunuch_overreach",
+    "title": "厂卫借旨大兴诏狱 · 百官罢朝抗议",
+    "category": "backlash",
+    "condition": { "requiredFlags": ["eunuch_unchecked"] },
+    "narrative": "缺乏约束的东厂番役借清查之名罗织冤狱、勒索京官，御史台联名撞柱泣谏，朝堂陷入剧烈党争撕裂。",
+    "effects": {
+      "authority": -1,
+      "factions": { "donglin": -18, "clan": -10 }
     }
   }
 ]

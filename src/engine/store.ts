@@ -13,9 +13,17 @@ import {
   type GameState,
   type ScenarioPack,
 } from './schema'
+import {
+  playBurn,
+  playGong,
+  playGuqinNote,
+  playPageFlip,
+  playStamp,
+  setSoundEnabled,
+} from './sound'
 import { resolveTurn } from './turnResolver'
 
-const STORAGE_KEY = 'empire-rescue-plan:save:v3'
+const STORAGE_KEY = 'empire-rescue-plan:save:v4'
 
 export interface TranscriptEntry {
   kind: 'npc' | 'player' | 'narration'
@@ -44,20 +52,30 @@ export interface ToastNotice {
 interface GameStore {
   pack: ScenarioPack | null
   state: GameState | null
+  showTitleScreen: boolean
+  hasSavedProgress: boolean
   activeDialogue: ActiveDialogue | null
   activeMemorialId: string | null
   newspaperOpen: boolean
   chronicleOpen: boolean
+  dossierOpen: boolean
   devPanelOpen: boolean
+  soundEnabled: boolean
   toast: ToastNotice | null
 
   initScenario: (pack: ScenarioPack) => void
+  enterGame: () => void
+  startFreshCampaign: () => void
+  returnToTitle: () => void
   resetGame: () => void
   openNewspaper: () => void
   closeNewspaper: () => void
   openChronicle: () => void
   closeChronicle: () => void
+  openDossier: () => void
+  closeDossier: () => void
   toggleDevPanel: () => void
+  toggleSound: () => void
   clearToast: () => void
 
   startDialogueNode: (nodeId: string) => void
@@ -76,7 +94,6 @@ interface GameStore {
   endTurn: () => void
   continueFromResolution: () => void
 
-  // Debug / DevTools helpers
   devAddResource: (
     key: 'budget' | 'authority' | 'stability' | 'military' | 'sanity' | 'actionPoints',
     delta: number,
@@ -118,7 +135,7 @@ function saveToStorage(state: GameState) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
   } catch {
-    // ignore storage quota / sandbox restrictions
+    // ignore storage restrictions
   }
 }
 
@@ -131,6 +148,7 @@ function loadFromStorage(scenarioId: string): GameState | null {
       parsed &&
       parsed.scenarioId === scenarioId &&
       typeof parsed.turn === 'number' &&
+      parsed.maxTurns === 8 &&
       parsed.resolvedMemorialStamps
     ) {
       return parsed
@@ -144,58 +162,130 @@ function loadFromStorage(scenarioId: string): GameState | null {
 export const useGameStore = create<GameStore>((set, get) => ({
   pack: null,
   state: null,
+  showTitleScreen: true,
+  hasSavedProgress: false,
   activeDialogue: null,
   activeMemorialId: null,
   newspaperOpen: true,
   chronicleOpen: false,
+  dossierOpen: false,
   devPanelOpen: false,
+  soundEnabled: true,
   toast: null,
 
   initScenario: (pack) => {
     const saved = loadFromStorage(pack.config.id)
     const initial = saved ?? createInitialGameState(pack)
+    const hasProgress = Boolean(
+      saved && (saved.turn > 1 || saved.completedNodes.length > 0 || saved.resolvedMemorials.length > 0),
+    )
     set({
       pack,
       state: initial,
+      showTitleScreen: true,
+      hasSavedProgress: hasProgress,
       activeDialogue: null,
       activeMemorialId: null,
       newspaperOpen: initial.phase === 'newspaper',
     })
   },
 
-  resetGame: () => {
+  enterGame: () => {
+    playPageFlip()
+    set({ showTitleScreen: false })
+  },
+
+  startFreshCampaign: () => {
     const { pack } = get()
     if (!pack) return
+    playGong()
     const fresh = createInitialGameState(pack)
     saveToStorage(fresh)
     set({
       state: fresh,
+      showTitleScreen: false,
+      hasSavedProgress: false,
       activeDialogue: null,
       activeMemorialId: null,
       newspaperOpen: true,
       chronicleOpen: false,
+      dossierOpen: false,
+      toast: null,
+    })
+  },
+
+  returnToTitle: () => {
+    const { state } = get()
+    const hasProgress = Boolean(
+      state && (state.turn > 1 || state.completedNodes.length > 0 || state.resolvedMemorials.length > 0),
+    )
+    set({
+      showTitleScreen: true,
+      hasSavedProgress: hasProgress,
+      activeDialogue: null,
+      activeMemorialId: null,
+      dossierOpen: false,
+      chronicleOpen: false,
+    })
+  },
+
+  resetGame: () => {
+    const { pack } = get()
+    if (!pack) return
+    playGong()
+    const fresh = createInitialGameState(pack)
+    saveToStorage(fresh)
+    set({
+      state: fresh,
+      hasSavedProgress: false,
+      activeDialogue: null,
+      activeMemorialId: null,
+      newspaperOpen: true,
+      chronicleOpen: false,
+      dossierOpen: false,
       toast: {
         id: ++toastCounter,
-        title: '重开一局',
-        detail: `${pack.config.eraName}，万历以来的积弊尽在眼前。`,
+        title: '重开八季大明战役',
+        detail: '崇祯十五年冬，万历以来的积弊尽在眼前。',
         tone: 'info',
       },
     })
   },
 
-  openNewspaper: () => set({ newspaperOpen: true }),
+  openNewspaper: () => {
+    playPageFlip()
+    set({ newspaperOpen: true })
+  },
   closeNewspaper: () => {
     const { state } = get()
     if (!state) return
+    playPageFlip()
     const nextState: GameState =
       state.phase === 'newspaper' ? { ...state, phase: 'action' } : state
     saveToStorage(nextState)
     set({ state: nextState, newspaperOpen: false })
   },
 
-  openChronicle: () => set({ chronicleOpen: true }),
+  openChronicle: () => {
+    playPageFlip()
+    set({ chronicleOpen: true })
+  },
   closeChronicle: () => set({ chronicleOpen: false }),
+
+  openDossier: () => {
+    playPageFlip()
+    set({ dossierOpen: true })
+  },
+  closeDossier: () => set({ dossierOpen: false }),
+
   toggleDevPanel: () => set((s) => ({ devPanelOpen: !s.devPanelOpen })),
+  toggleSound: () =>
+    set((s) => {
+      const next = !s.soundEnabled
+      setSoundEnabled(next)
+      if (next) playGuqinNote(329.63)
+      return { soundEnabled: next }
+    }),
   clearToast: () => set({ toast: null }),
 
   startDialogueNode: (nodeId) => {
@@ -218,6 +308,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return
     }
 
+    playPageFlip()
     const entryStepId = resolveNodeEntryStepId(state, node)
     const firstStep =
       node.steps.find((s) => s.stepId === entryStepId) ?? node.steps[0]
@@ -233,6 +324,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     saveToStorage(nextState)
     set({
       state: nextState,
+      hasSavedProgress: true,
       activeDialogue: {
         nodeId: node.id,
         stepId: firstStep.stepId,
@@ -277,6 +369,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
     const isEndingNode = choice.nextStep === 'END'
     if (isEndingNode) {
+      playStamp()
       if (choice.outcomeText) {
         nextTranscript.push({
           kind: 'narration',
@@ -316,7 +409,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return
     }
 
-    // Multi-round dialogue progression!
+    playPageFlip()
     if (choice.outcomeText) {
       nextTranscript.push({
         kind: 'narration',
@@ -350,7 +443,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   closeDialogue: () => set({ activeDialogue: null }),
 
-  openMemorial: (memorialId) => set({ activeMemorialId: memorialId }),
+  openMemorial: (memorialId) => {
+    playPageFlip()
+    set({ activeMemorialId: memorialId })
+  },
   closeMemorial: () => set({ activeMemorialId: null }),
 
   resolveMemorial: (memorialId, disposition) => {
@@ -361,6 +457,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const memorial = pack.memorials.find((m) => m.id === memorialId)
     if (!memorial) return
 
+    playStamp()
     const opt = memorial.options[disposition]
     const dateLabel =
       pack.config.turnDates[state.turn - 1] ?? `第 ${state.turn} 回合`
@@ -388,6 +485,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     saveToStorage(nextState)
     set({
       state: nextState,
+      hasSavedProgress: true,
       activeMemorialId: null,
       toast: {
         id: ++toastCounter,
@@ -430,7 +528,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return
     }
 
-    if (decree.cost.budget > 0 && state.resources.budget - decree.cost.budget < -5) {
+    if (decree.cost.budget > 0 && state.resources.budget - decree.cost.budget < -6) {
       set({
         toast: {
           id: ++toastCounter,
@@ -442,6 +540,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return
     }
 
+    playStamp()
     const dateLabel =
       pack.config.turnDates[state.turn - 1] ?? `第 ${state.turn} 回合`
 
@@ -468,6 +567,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     saveToStorage(nextState)
     set({
       state: nextState,
+      hasSavedProgress: true,
       toast: {
         id: ++toastCounter,
         title: `圣旨已下：《${decree.name}》`,
@@ -505,6 +605,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return
     }
 
+    playBurn()
     const nextSanity = clamp(
       state.resources.sanity - 20,
       RESOURCE_BOUNDS.sanity.min,
@@ -566,6 +667,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return
     }
 
+    playGong()
     const resolved = resolveTurn(state, pack)
     saveToStorage(resolved)
     set({
@@ -581,6 +683,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return
 
     if (state.endingId) {
+      playGong()
       const ended: GameState = {
         ...state,
         phase: 'ending',
@@ -590,6 +693,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return
     }
 
+    playPageFlip()
     const nextTurnState: GameState = {
       ...state,
       turn: state.turn + 1,
@@ -633,7 +737,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const nextState: GameState = {
       ...state,
       auditedKeys: Array.from(
-        new Set([...state.auditedKeys, 'budget', 'henan_famine', 'liaodong_troops']),
+        new Set([
+          ...state.auditedKeys,
+          'budget',
+          'henan_famine',
+          'liaodong_troops',
+          'capital_plague',
+          'shanxi_loyalty',
+        ]),
       ),
     }
     saveToStorage(nextState)

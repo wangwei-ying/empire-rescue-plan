@@ -50,11 +50,30 @@ export function MapStage() {
           <h2>
             {turnDate} · {turnTitle}
           </h2>
-          <span>红标「必议」不耗精力（每季必决）；青标「密呈/暗访」耗 1 点额外精力，可自由取舍</span>
+          <span>红标「必议」不耗精力；青标「密呈/暗访」耗 1 点额外精力，可自由取舍</span>
         </div>
         <div style={{ fontSize: 12, color: 'var(--gold)' }}>
           额外精力：{state.resources.actionPoints}
         </div>
+      </div>
+
+      {/* 8-Season Jiashen Countdown Timeline */}
+      <div className="season-timeline" aria-label="甲申八季倒计时">
+        {pack.config.turnTitles.map((title, idx) => {
+          const turnNum = idx + 1
+          const status =
+            turnNum < state.turn
+              ? 'done'
+              : turnNum === state.turn
+                ? 'current'
+                : 'future'
+          return (
+            <div key={turnNum} className={`timeline-step ${status}`}>
+              <span className="timeline-dot">{turnNum}</span>
+              <span className="timeline-name">{title}</span>
+            </div>
+          )
+        })}
       </div>
 
       <div className="map-canvas-wrap">

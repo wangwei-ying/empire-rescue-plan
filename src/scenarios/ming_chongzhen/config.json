@@ -2,33 +2,51 @@
   "id": "ming_chongzhen",
   "title": "大明 · 崇祯",
   "emperorName": "朱由检（思宗）",
-  "eraName": "崇祯十五年冬",
-  "subtitle": "辽东清兵压境，中原闯贼势大，太仓账目迷雾重重。三季之内，能否劈开必死之局？",
-  "maxTurns": 3,
-  "turnDates": ["崇祯十五年 · 冬", "崇祯十六年 · 春", "崇祯十六年 · 夏"],
-  "turnTitles": ["太仓迷雾", "潼关催战", "国运定调"],
+  "eraName": "崇祯十五年冬 — 十七年春",
+  "subtitle": "八季甲申倒计时：辽东八旗压境，中原闯军势大，京师瘟疫暗伏，太仓迷雾重重。你能否在必死棋局中劈出中兴之路？",
+  "maxTurns": 8,
+  "turnDates": [
+    "崇祯十五年 · 冬",
+    "崇祯十六年 · 春",
+    "崇祯十六年 · 夏",
+    "崇祯十六年 · 秋",
+    "崇祯十六年 · 岁末",
+    "崇祯十七年 · 正月",
+    "崇祯十七年 · 二月",
+    "崇祯十七年 · 三月"
+  ],
+  "turnTitles": [
+    "太仓迷雾",
+    "潼关催战",
+    "京师大疫",
+    "襄阳称王",
+    "大明失血",
+    "闯军渡河",
+    "宁武烽火",
+    "甲申终局"
+  ],
   "baseTaxIncome": 2,
   "baseUpkeepCost": 2,
   "initialState": {
     "resources": {
       "budget": 1,
       "authority": 4,
-      "stability": 3,
+      "stability": 4,
       "military": 4,
-      "sanity": 80,
+      "sanity": 85,
       "actionPoints": 1,
       "maxActionPoints": 1
     },
     "factions": {
       "donglin": 45,
       "eunuch": 65,
-      "military": 40,
+      "military": 45,
       "clan": 55
     },
     "corruption": 35,
     "frontlines": {
-      "liaodong": 42,
-      "zhongyuan": 35
+      "liaodong": 48,
+      "zhongyuan": 42
     },
     "compass": {
       "central": 0,
@@ -50,6 +68,16 @@
         "reportedDisplay": "兵部报：关宁忠勇",
         "source": "兵部军机档（未核实）",
         "discrepancyHint": "关宁铁骑连月索饷，却屡称粮尽不出，关外似有暗流。"
+      },
+      "capital_plague": {
+        "reportedDisplay": "顺天府报：偶发风寒",
+        "source": "顺天府呈报（未核实）",
+        "discrepancyHint": "外城棺材铺连日脱销，官府却称仅是寻常时气。"
+      },
+      "shanxi_loyalty": {
+        "reportedDisplay": "兵部报：晋北固若金汤",
+        "source": "宣大总督塘报（未核实）",
+        "discrepancyHint": "山西诸镇口称死守，然大同、宣府城内频现大顺细作传单。"
       }
     },
     "flags": [],

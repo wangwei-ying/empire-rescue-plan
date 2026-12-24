@@ -54,5 +54,37 @@
     "faction": "civilian",
     "portraitKey": "refugee_elder",
     "bio": "自开封府一路乞讨北上的老农，身上带着地方官府催逼剿饷的血字票据，道出奏折之外的惨状。"
+  },
+  {
+    "id": "chen_yan",
+    "name": "陈演",
+    "title": "文渊阁大学士 · 内阁次辅",
+    "faction": "donglin",
+    "portraitKey": "chen_yan",
+    "bio": "庸碌奸猾的朝堂老油条，最擅揣摩圣意、推卸责任，暗中卖官鬻爵聚敛私财，紧盯着首辅大位。"
+  },
+  {
+    "id": "zuo_liangyu",
+    "name": "左良玉",
+    "title": "平贼将军 · 宁南伯",
+    "faction": "military",
+    "portraitKey": "zuo_liangyu",
+    "bio": "拥兵湖广数十万的军阀悍将，表面奉大明正朔，实则养寇自重、纵兵劫掠，随时可能演成晚唐藩镇。"
+  },
+  {
+    "id": "zhou_yuji",
+    "name": "周遇吉",
+    "title": "山西总兵 · 宁武关守将",
+    "faction": "military",
+    "portraitKey": "zhou_yuji",
+    "bio": "百战余生的忠烈虎将，不结党、不贪饷，誓以血肉之躯堵死闯军进逼京师的咽喉宁武关。"
+  },
+  {
+    "id": "li_zicheng",
+    "name": "李自成（闯军密使）",
+    "title": "新顺王 · 闯军统帅",
+    "faction": "civilian",
+    "portraitKey": "li_zicheng",
+    "bio": "自驿卒崛起的枭雄，凭「均田免赋」席卷中原秦晋，正率数十万大军步步逼近紫禁城。"
   }
 ]

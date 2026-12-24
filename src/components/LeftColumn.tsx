@@ -3,11 +3,17 @@ import { getMemorialsForTurn } from '../engine/scenarioLoader'
 import { useGameStore } from '../engine/store'
 
 const INTEL_LABELS: Record<string, string> = {
-  intel_zhou_ready: '周延儒私账铁证（可当堂掀桌）',
-  intel_henan_famine: '河南灾情血票真证（解锁赈剿上策）',
-  intel_wu_contact: '盛京劝降蜡丸抄本（可反制吴三桂）',
+  intel_zhou_ready: '周延儒私账铁证（奉天殿破局）',
+  intel_henan_famine: '河南灾情血票真证（潼关赈剿上策）',
+  intel_wu_contact: '盛京劝降蜡丸抄本（反制吴三桂）',
+  intel_plague_truth: '外城义庄鼠疫源头（精准防疫）',
+  imperial_cannon_foundry: '京师西洋红夷炮局（宁武/九门杀器）',
+  intel_shanxi_plot: '大同宣府内奸花名册（晋北清奸）',
   sun_ready: '孙传庭秦兵养精蓄锐',
-  prince_sent_south: '东宫密遣南下金陵',
+  wu_tamed: '吴三桂已受蜡丸震慑',
+  prince_sent_south: '东宫密遣南下南京监国',
+  ningwu_victory: '宁武关大捷 · 周遇吉健在',
+  juyong_grand_victory: '居庸关大破闯军主力',
 }
 
 export function LeftColumn() {

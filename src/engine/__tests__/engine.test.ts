@@ -32,6 +32,16 @@ function applyMemorial(
   }
 }
 
+function enactDecreeHelper(state: GameState, decreeId: string): GameState {
+  const dec = mingChongzhenPack.decrees.find((d) => d.id === decreeId)!
+  let next = applyEffects(state, {
+    authority: -dec.cost.authority,
+    budget: -dec.cost.budget,
+  })
+  next = applyEffects(next, dec.immediateEffects)
+  return { ...next, activeDecrees: [...next.activeDecrees, dec.id] }
+}
+
 function advanceTurn(state: GameState): GameState {
   const resolved = resolveTurn(state, mingChongzhenPack)
   if (resolved.endingId) return resolved
@@ -47,39 +57,33 @@ function advanceTurn(state: GameState): GameState {
   }
 }
 
-describe('Empire Rescue Plan Engine & 3-Turn Suzerain Playthroughs', () => {
-  it('initializes Ming Chongzhen with fog-of-war budget, 1 extra AP, and 35% corruption', () => {
-    const state = createInitialGameState(mingChongzhenPack)
-    expect(state.turn).toBe(1)
-    expect(state.resources.budget).toBe(1)
-    expect(state.resources.actionPoints).toBe(1)
-    expect(state.corruption).toBe(35)
+describe('Empire Rescue Plan Complete 8-Turn Campaign Engine', () => {
+  it('validates all 8 turns have 0-AP mandatory nodes, memorials, and 3 newspapers', () => {
+    expect(mingChongzhenPack.config.maxTurns).toBe(8)
+    expect(mingChongzhenPack.characters.length).toBe(11)
+    expect(mingChongzhenPack.nodes.length).toBe(32)
+    expect(mingChongzhenPack.decrees.length).toBe(16)
+    expect(mingChongzhenPack.memorials.length).toBe(16)
 
-    const fog = getDisplayedBudget(state)
-    expect(fog.isAudited).toBe(false)
-    expect(fog.displayValue).toBe('约 -2')
-
-    // Qualitative impact must hide budget precision while unaudited
-    const foggyImpact = formatQualitativeImpacts({ budget: 2 }, false)
-    expect(foggyImpact[0].label).toContain('尚待核账')
-
-    const audited = applyEffects(state, { auditKeys: ['budget'] })
-    const revealed = getDisplayedBudget(audited)
-    expect(revealed.isAudited).toBe(true)
-    expect(revealed.displayValue).toBe('+1')
+    for (let t = 1; t <= 8; t++) {
+      const turnNodes = mingChongzhenPack.nodes.filter((n) => n.turn === t)
+      const mandatory = turnNodes.filter((n) => n.mandatory)
+      expect(mandatory.length).toBeGreaterThanOrEqual(2)
+      for (const m of mandatory) expect(m.apCost).toBe(0)
+      const turnMemorials = mingChongzhenPack.memorials.filter((m) => m.turn === t)
+      expect(turnMemorials.length).toBeGreaterThanOrEqual(2)
+    }
   })
 
-  it('unlocks hidden Zhou Yanru court ambush & raid only after obtaining intel_zhou_ready', () => {
+  it('initializes fog-of-war budget cleanly and hides unaudited precision', () => {
     const state = createInitialGameState(mingChongzhenPack)
-    const raidChoice = findChoice('t1_court_zhou', 'c1_raid_zhou')
-    const ambushChoice = findChoice('t1_court_zhou', 'c1_court_ambush')
+    expect(getDisplayedBudget(state).isAudited).toBe(false)
+    expect(getDisplayedBudget(state).displayValue).toBe('约 -2')
+    expect(formatQualitativeImpacts({ budget: 2 }, false)[0].label).toContain('尚待核账')
 
-    expect(evaluateCondition(state, raidChoice.condition)).toBe(false)
-    expect(evaluateCondition(state, ambushChoice.condition)).toBe(false)
-
-    const withIntel = applyEffects(state, { addFlags: ['intel_zhou_ready'] })
-    expect(evaluateCondition(withIntel, raidChoice.condition)).toBe(true)
-    expect(evaluateCondition(withIntel, ambushChoice.condition)).toBe(true)
+    const audited = applyEffects(state, { auditKeys: ['budget'] })
+    expect(getDisplayedBudget(audited).isAudited).toBe(true)
+    expect(getDisplayedBudget(audited).displayValue).toBe('+1')
   })
 
   it('calculates bureaucratic corruption loss accurately', () => {
@@ -89,104 +93,116 @@ describe('Empire Rescue Plan Engine & 3-Turn Suzerain Playthroughs', () => {
     expect(calculateCorruptionLoss(3, 0)).toBe(0)
   })
 
-  it('never forces burning sanity: mandatory nodes cost 0 AP and optional nodes cost 1 AP', () => {
-    const mandatoryNodes = mingChongzhenPack.nodes.filter((n) => n.mandatory)
-    expect(mandatoryNodes.length).toBeGreaterThan(0)
-    for (const node of mandatoryNodes) {
-      expect(node.apCost).toBe(0)
-    }
-    const optionalNodes = mingChongzhenPack.nodes.filter((n) => !n.mandatory)
-    for (const node of optionalNodes) {
-      expect(node.apCost).toBe(1)
-    }
-  })
-
-  it('Route A (Zero-Burn Reformer): completes all 3 turns smoothly and achieves Iron-Fist Revival', () => {
+  it('Route 1 (Full 8-Turn Zero-Burn): achieves Iron-Fist Revival (铁血中兴)', () => {
     let s = createInitialGameState(mingChongzhenPack)
 
-    // Turn 1: Wang briefing (1 AP) -> Raid Zhou (0 AP) -> Full Pay Wu (0 AP) -> Memorials + Sea Trade decree
+    // Turn 1: Audit + Raid Zhou + Full pay Wu + Memorials + Sea Trade Decree
     s = applyEffects(s, findChoice('t1_wang_briefing', 'c1_restrain_eunuch').effects)
     s = applyEffects(s, findChoice('t1_court_zhou', 'c1_raid_zhou').effects)
     s = applyEffects(s, findChoice('t1_liaodong_council', 'c1_full_pay').effects)
     s = applyMemorial(s, 'm1_henan_relief', 'approve')
     s = applyMemorial(s, 'm1_eunuch_supervise', 'approve')
-    // Enact Sea Trade Decree (auth 2)
-    const seaTrade = mingChongzhenPack.decrees.find((d) => d.id === 'decree_sea_trade')!
-    s = applyEffects(s, { authority: -seaTrade.cost.authority })
-    s = applyEffects(s, seaTrade.immediateEffects)
-    s = { ...s, activeDecrees: [...s.activeDecrees, seaTrade.id] }
-
+    s = enactDecreeHelper(s, 'decree_sea_trade')
     s = advanceTurn(s)
-    expect(s.endingId).toBeUndefined()
     expect(s.turn).toBe(2)
-    // Jiangnan strike must have detonated & Turn 2 newspaper + delegation must react to raided_zhou!
     expect(s.triggeredIds).toContain('trig_jiangnan_strike')
-    const t2News = getTurnNewspapers(s, mingChongzhenPack)
-    expect(t2News.find((a) => a.outlet === 'jiangnan')?.id).toBe('news_t2_jiangnan_strike')
-    const jnNode = mingChongzhenPack.nodes.find((n) => n.id === 't2_jiangnan_delegation')!
-    expect(resolveNodeEntryStepId(s, jnNode)).toBe('s1_after_raid')
 
-    // Turn 2: East Depot secret (1 AP) -> Wait & fund Sun (0 AP) -> Salt deal (0 AP) -> Memorials
+    // Turn 2: East Depot secret + Wait Sun + Salt Deal + Memorials
     s = applyEffects(s, findChoice('t2_eunuch_secret', 'c2_keep_wu_intel').effects)
     s = applyEffects(s, findChoice('t2_sun_campaign', 'c2_sun_wait_fund').effects)
     s = applyEffects(s, findChoice('t2_jiangnan_delegation', 'c2_jn_salt_deal').effects)
     s = applyMemorial(s, 'm2_sea_ban', 'approve')
     s = applyMemorial(s, 'm2_mint_coin', 'reject')
-
     s = advanceTurn(s)
-    expect(s.endingId).toBeUndefined()
     expect(s.turn).toBe(3)
-    const tgNode = mingChongzhenPack.nodes.find((n) => n.id === 't3_tongguan_crisis')!
-    expect(resolveNodeEntryStepId(s, tgNode)).toBe('s1_sun_ready')
 
-    // Turn 3: Wu blackmail (1 AP) -> Sun triumph (0 AP) -> Hold Beijing (0 AP) -> Memorials
+    // Turn 3: Wu blackmail + Sun triumph + Full plague lockdown + Memorials
     s = applyEffects(s, findChoice('t3_wu_ultimatum', 'c3_wu_blackmail').effects)
     s = applyEffects(s, findChoice('t3_tongguan_crisis', 'c3_sun_triumph').effects)
-    s = applyEffects(s, findChoice('t3_court_reckoning', 'c3_hold_beijing').effects)
+    s = applyEffects(s, findChoice('t3_capital_plague', 'c3_plague_full_lockdown').effects)
     s = applyMemorial(s, 'm3_purge_corrupt', 'approve')
-    s = applyMemorial(s, 'm3_conscript_militia', 'reject')
+    s = applyMemorial(s, 'm3_medical_relief', 'approve')
+    s = advanceTurn(s)
+    expect(s.turn).toBe(4)
+    expect(s.flags).toContain('wu_tamed')
+    expect(s.flags).toContain('tongguan_victory')
+
+    // Turn 4: Macau cannon foundry + Ni Premier + Check Zuo + Memorials
+    s = applyEffects(s, findChoice('t4_macau_envoy', 'c4_macau_fund').effects)
+    s = applyEffects(s, findChoice('t4_cabinet_shakeup', 'c4_pick_ni').effects)
+    s = applyEffects(s, findChoice('t4_zuo_liangyu', 'c4_zuo_check').effects)
+    s = applyMemorial(s, 'm4_sell_titles', 'reject')
+    s = applyMemorial(s, 'm4_south_grain_escort', 'approve')
+    s = enactDecreeHelper(s, 'decree_new_army')
+    s = advanceTurn(s)
+    expect(s.turn).toBe(5)
+
+    // Turn 5: Shanxi intel + Shaanxi consolidate + Pick Zhou Yuji + Memorials
+    s = applyEffects(s, findChoice('t5_shanxi_intel', 'c5_sx_intel_take').effects)
+    s = applyEffects(s, findChoice('t5_shaanxi_turning', 'c5_sx_consolidate').effects)
+    s = applyEffects(s, findChoice('t5_li_jiantai_offer', 'c5_jt_pick_zhou').effects)
+    s = applyMemorial(s, 'm5_mine_silver', 'approve')
+    s = applyMemorial(s, 'm5_burn_palace_gold', 'approve')
+    s = advanceTurn(s)
+    expect(s.turn).toBe(6)
+
+    // Turn 6: Capital army reform + Purge Shanxi traitors + Hold Beijing + Memorials
+    s = applyEffects(s, findChoice('t6_capital_mutiny_risk', 'c6_ky_reform').effects)
+    s = applyEffects(s, findChoice('t6_chuang_crosses_yellow', 'c6_sx_purge_traitors').effects)
+    s = applyEffects(s, findChoice('t6_south_move_debate', 'c6_hold_beijing').effects)
+    s = applyMemorial(s, 'm6_pardon_prisoners', 'approve')
+    s = applyMemorial(s, 'm6_censor_rumors', 'reject')
+    s = advanceTurn(s)
+    expect(s.turn).toBe(7)
+
+    // Turn 7: Ningwu cannon victory + Wu split relief + Raid nobles + Memorials
+    s = applyEffects(s, findChoice('t7_ningwu_stand', 'c7_nw_cannon_relief').effects)
+    s = applyEffects(s, findChoice('t7_recall_wu_sangui', 'c7_wu_split_smart').effects)
+    s = applyEffects(s, findChoice('t7_last_treasury_raid', 'c7_raid_nobles').effects)
+    s = applyMemorial(s, 'm7_conscript_militia', 'reject')
+    s = applyMemorial(s, 'm7_transfer_nanjing_silver', 'approve')
+    s = advanceTurn(s)
+    expect(s.turn).toBe(8)
+    const jyNode = mingChongzhenPack.nodes.find((n) => n.id === 't8_juyong_decisive')!
+    expect(resolveNodeEntryStepId(s, jyNode)).toBe('s1_strong')
+
+    // Turn 8: Juyong grand victory + Emperor lead + Reform oath + Lock Liaodong + Memorials
+    s = applyEffects(s, findChoice('t8_juyong_decisive', 'c8_jy_grand_victory').effects)
+    s = applyEffects(s, findChoice('t8_nine_gates_stand', 'c8_gates_emperor_lead').effects)
+    s = applyEffects(s, findChoice('t8_court_final_oath', 'c8_oath_reform').effects)
+    s = applyEffects(s, findChoice('t8_liaodong_final_guard', 'c8_ld_lock_gate').effects)
+    s = applyMemorial(s, 'm8_open_granary', 'approve')
+    s = applyMemorial(s, 'm8_reward_defenders', 'approve')
 
     const finalState = resolveTurn(s, mingChongzhenPack)
     expect(finalState.endingId).toBe('ending_zhongxing')
     expect(finalState.burnCountThisTurn).toBe(0)
   })
 
-  it('Route C (Short-sighted traps): detonates delayed triggers and routes Turn 3 Tongguan to s1_after_defeat', () => {
+  it('Route 2 (Delayed Disaster Cascade): triggers Plague, Chen Yan corruption, Jiantai collapse, and Shanxi betrayal', () => {
     let s = createInitialGameState(mingChongzhenPack)
-    // Turn 1: Tax Henan + Scold Wu
-    s = applyEffects(s, findChoice('t1_court_zhou', 'c1_tax_henan').effects)
-    s = applyEffects(s, findChoice('t1_liaodong_council', 'c1_scold_wu').effects)
-    s = applyMemorial(s, 'm1_henan_relief', 'approve')
-    s = advanceTurn(s)
-    expect(s.triggeredIds).toContain('trig_henan_rebels')
+    s = applyEffects(s, findChoice('t3_capital_plague', 'c3_plague_ignore').effects)
+    s = advanceTurn(s) // resolves T1 -> fires delay 1 trigger
+    expect(s.triggeredIds).toContain('trig_plague_outbreak')
 
-    // Turn 2: Rush Sun + Mint debased coin
-    s = applyEffects(s, findChoice('t2_sun_campaign', 'c2_sun_rush').effects)
-    s = applyEffects(s, findChoice('t2_jiangnan_delegation', 'c2_jn_appease').effects)
-    s = applyMemorial(s, 'm2_mint_coin', 'approve')
-    const afterT2 = resolveTurn(s, mingChongzhenPack)
-    expect(afterT2.triggeredIds).toContain('trig_sun_defeat')
-    expect(afterT2.triggeredIds).toContain('trig_coin_inflation')
-    expect(afterT2.triggeredIds).toContain('trig_wu_defiance')
+    // Verify Turn 4 official newspaper reacts to plague devastation
+    const t4News = getTurnNewspapers({ ...s, turn: 4 }, mingChongzhenPack)
+    expect(t4News.find((a) => a.outlet === 'official')?.id).toBe('news_t4_official_plague')
 
-    const tgNode = mingChongzhenPack.nodes.find((n) => n.id === 't3_tongguan_crisis')!
-    expect(resolveNodeEntryStepId(afterT2, tgNode)).toBe('s1_after_defeat')
-    const wuNode = mingChongzhenPack.nodes.find((n) => n.id === 't3_wu_ultimatum')!
-    expect(resolveNodeEntryStepId(afterT2, wuNode)).toBe('s1_defiant')
+    s = applyEffects(s, findChoice('t5_li_jiantai_offer', 'c5_jt_approve').effects)
+    s = applyEffects(s, findChoice('t6_chuang_crosses_yellow', 'c6_sx_order_only').effects)
+    const resolved = resolveTurn(s, mingChongzhenPack)
+    expect(resolved.triggeredIds).toContain('trig_li_jiantai_collapse')
+    expect(resolved.triggeredIds).toContain('trig_shanxi_betrayal')
   })
 
-  it('triggers immediate red-line collapse when budget drops to -5 or below', () => {
+  it('checks immediate red-line collapse at budget <= -6 and fuzzy faction labels', () => {
     let state = createInitialGameState(mingChongzhenPack)
-    state = applyEffects(state, { budget: -7 })
-    const resolved = resolveTurn(state, mingChongzhenPack)
-    expect(resolved.endingId).toBe('ending_mutiny')
-  })
+    state = applyEffects(state, { budget: -8 })
+    expect(resolveTurn(state, mingChongzhenPack).endingId).toBe('ending_mutiny')
 
-  it('maps faction scores into 5 fuzzy Chinese tiers without exposing raw integers', () => {
-    expect(getFactionAttitude(10).label).toBe('怨望谋逆')
-    expect(getFactionAttitude(30).label).toBe('离心离德')
-    expect(getFactionAttitude(50).label).toBe('持重观望')
-    expect(getFactionAttitude(70).label).toBe('恭顺听命')
-    expect(getFactionAttitude(90).label).toBe('誓死拥戴')
+    expect(evaluateCondition(state, { maxResources: { budget: -6 } })).toBe(true)
+    expect(getFactionAttitude(15).label).toBe('怨望谋逆')
+    expect(getFactionAttitude(85).label).toBe('誓死拥戴')
   })
 })

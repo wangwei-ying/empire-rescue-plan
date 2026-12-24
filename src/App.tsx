@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import { ChronicleModal } from './components/ChronicleModal'
 import { DevPanel } from './components/DevPanel'
 import { DialogueModal } from './components/DialogueModal'
+import { DossierModal } from './components/DossierModal'
 import { EndingModal } from './components/EndingModal'
 import { LeftColumn } from './components/LeftColumn'
 import { MapStage } from './components/MapStage'
@@ -10,6 +11,7 @@ import { MemorialModal } from './components/MemorialModal'
 import { NewspaperModal } from './components/NewspaperModal'
 import { ResolutionModal } from './components/ResolutionModal'
 import { RightColumn } from './components/RightColumn'
+import { TitleScreen } from './components/TitleScreen'
 import { TopBar } from './components/TopBar'
 import { useGameStore } from './engine/store'
 import { mingChongzhenPack } from './scenarios/ming_chongzhen'
@@ -17,6 +19,7 @@ import { mingChongzhenPack } from './scenarios/ming_chongzhen'
 export function App() {
   const initScenario = useGameStore((s) => s.initScenario)
   const state = useGameStore((s) => s.state)
+  const showTitleScreen = useGameStore((s) => s.showTitleScreen)
   const toast = useGameStore((s) => s.toast)
   const clearToast = useGameStore((s) => s.clearToast)
 
@@ -29,6 +32,10 @@ export function App() {
     const timer = window.setTimeout(() => clearToast(), 4800)
     return () => window.clearTimeout(timer)
   }, [toast, clearToast])
+
+  if (showTitleScreen) {
+    return <TitleScreen />
+  }
 
   const isParanoid = state?.debuffs.includes('paranoia')
 
@@ -49,6 +56,7 @@ export function App() {
       <ResolutionModal />
       <EndingModal />
       <ChronicleModal />
+      <DossierModal />
       <DevPanel />
 
       {/* Toast Notification */}

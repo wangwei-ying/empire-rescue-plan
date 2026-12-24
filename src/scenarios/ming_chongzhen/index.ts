@@ -5,13 +5,14 @@ import decrees from './decrees.json'
 import endings from './endings.json'
 import memorials from './memorials.json'
 import newspapers from './newspapers.json'
-import nodes from './nodes.json'
+import nodesEarly from './nodes_early.json'
+import nodesLate from './nodes_late.json'
 import triggers from './triggers.json'
 
 export const mingChongzhenPack = parseScenarioPack({
   config,
   characters,
-  nodes,
+  nodes: [...nodesEarly, ...nodesLate],
   memorials,
   decrees,
   newspapers,

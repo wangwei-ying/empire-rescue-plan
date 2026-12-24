@@ -1,0 +1,968 @@
+[
+  {
+    "id": "t5_shaanxi_turning",
+    "turn": 5,
+    "type": "military",
+    "mandatory": true,
+    "apCost": 0,
+    "mapPos": { "x": 28, "y": 53 },
+    "locationName": "关中 · 西安",
+    "title": "岁末大转折：关中存亡定势",
+    "summary": "崇祯十六年岁末，陕西战局迎来决定性分水岭：是乘胜反攻豫西，还是关中告急？",
+    "entrySteps": [
+      {
+        "stepId": "s1_victory",
+        "condition": { "requiredFlags": ["tongguan_victory"] }
+      }
+    ],
+    "steps": [
+      {
+        "stepId": "s1_default",
+        "speaker": "sun_chuanting",
+        "mood": "exhausted",
+        "moodLabel": "强撑病体",
+        "text": "陛下！李自成已绕过山道攻入关中，西安粮道危在旦夕！臣率残部在渭水沿岸苦苦阻击，但秦地连年兵祸已无兵可补。若不立刻调山西、保定兵马西援，关中一失，闯贼便要建国称帝、挥师渡河直扑北京了！",
+        "choices": [
+          {
+            "id": "c5_sx_reinforce",
+            "text": "【急调粮饷死保关中】绝不能让闯贼坐大长安！砸银增援，命孙传庭钉死渭水防线！",
+            "effects": {
+              "budget": -2,
+              "frontlines": { "zhongyuan": 14 },
+              "factions": { "military": 12 },
+              "addFlags": ["shaanxi_held"]
+            },
+            "outcomeText": "紧急援粮星夜入关，孙传庭拼死稳住西安外围，极大拖慢了李自成渡河东进的步伐。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c5_sx_fallback",
+            "text": "【弃守陕西外围，全军退守黄河与山西】收缩战线，把最后精锐集中到晋北与宁武关！",
+            "effects": {
+              "authority": -1,
+              "military": 1,
+              "frontlines": { "zhongyuan": -4 },
+              "compass": { "pragmatic": 1 },
+              "addFlags": ["shaanxi_fell"]
+            },
+            "outcomeText": "西安终落入闯军之手，朝野震动；但孙传庭带回了宝贵的秦军老兵编入山西防线。",
+            "nextStep": "END"
+          }
+        ]
+      },
+      {
+        "stepId": "s1_victory",
+        "speaker": "sun_chuanting",
+        "mood": "resolute",
+        "moodLabel": "捷报频传",
+        "text": "陛下！自潼关大捷以来，秦军士气如虹，已将闯军主力逐回豫西山谷！眼下岁末寒冬，臣请旨趁势挥师东进收复洛阳，彻底打断李自成脊梁；抑或稳扎稳打、休整秦军并抽调精锐回护京畿？",
+        "choices": [
+          {
+            "id": "c5_sx_push_luoyang",
+            "text": "【乘胜追击，克复洛阳！】一鼓作气重创闯贼元气，震慑天下枭雄！",
+            "effects": {
+              "budget": -1,
+              "authority": 2,
+              "stability": 1,
+              "frontlines": { "zhongyuan": 18 },
+              "factions": { "military": 15 },
+              "addFlags": ["luoyang_recovered", "shaanxi_held"]
+            },
+            "outcomeText": "秦军冒雪奇袭洛阳大获全胜！李自成元气大伤，大明久违地迎来了战略主动权！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c5_sx_consolidate",
+            "text": "【稳固关中，分兵协防晋北与京师】防备关外清军变数，切忌孤军深入！",
+            "effects": {
+              "military": 1,
+              "frontlines": { "zhongyuan": 10, "liaodong": 8 },
+              "compass": { "pragmatic": 2 },
+              "addFlags": ["shaanxi_held"]
+            },
+            "outcomeText": "秦军稳守潼关并分兵拱卫山西，南北防线形成难得的呼应之势。",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t5_li_jiantai_offer",
+    "turn": 5,
+    "type": "dialogue",
+    "mandatory": true,
+    "apCost": 0,
+    "mapPos": { "x": 52, "y": 42 },
+    "locationName": "奉天殿",
+    "title": "奉天殿请缨：阁臣督师还是悍将挂帅",
+    "summary": "山西籍大学士李建泰上疏自愿捐出家财督师西征，朝臣一片赞颂，然其从未领兵打仗。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "chen_yan",
+        "mood": "slick",
+        "moodLabel": "极力吹捧",
+        "text": "陛下，此乃天佑大明啊！李建泰阁老愿散尽家财、自请督师督战山西，既替太仓省下巨额军费，又振奋士林气节！请陛下仿古礼行推毂大典，赐尚方宝剑遣其出征！",
+        "choices": [
+          {
+            "id": "c5_jt_ask_zhou",
+            "text": "「书生谈兵容易，打仗可不是写八股文。周遇吉将军，你怎么看？」",
+            "effects": {},
+            "nextStep": "s2_zhou_warning"
+          },
+          {
+            "id": "c5_jt_direct",
+            "text": "「出师人选关乎山西全局，朕立刻圣裁！」",
+            "effects": {},
+            "nextStep": "s2_jt_verdict"
+          }
+        ]
+      },
+      {
+        "stepId": "s2_zhou_warning",
+        "speaker": "zhou_yuji",
+        "mood": "blunt",
+        "moodLabel": "抱拳直言",
+        "text": "陛下恕臣粗鲁！李阁老虽有忠心，却从未上过战场，麾下又无久经战阵的亲兵！一旦开拔路上听闻老家遭贼劫掠，军心必溃！与其让文臣挂帅白送兵甲，不如把这笔粮饷交给真能拼命的边将！",
+        "choices": [
+          {
+            "id": "c5_jt_to_verdict",
+            "text": "「陈演欲推书生顶雷，周遇吉直言兵凶战危——朕决定了！」",
+            "effects": {},
+            "nextStep": "s2_jt_verdict"
+          }
+        ]
+      },
+      {
+        "stepId": "s2_jt_verdict",
+        "speaker": "zhou_yuji",
+        "mood": "solemn",
+        "moodLabel": "肃立听命",
+        "text": "丹陛之下，文官清流与边镇武将泾渭分明，都在等陛下点将。",
+        "choices": [
+          {
+            "id": "c5_jt_pick_zhou",
+            "text": "【驳回书生领兵，拜周遇吉总督山西防务！】战事交给真虎将，李建泰留阁筹粮即可！",
+            "effects": {
+              "budget": -1,
+              "military": 1,
+              "frontlines": { "zhongyuan": 12 },
+              "factions": { "military": 15, "donglin": -10 },
+              "compass": { "pragmatic": 2 },
+              "addFlags": ["zhou_yuji_command"]
+            },
+            "outcomeText": "周遇吉披挂领印星夜驰赴宁武关！边军见朝廷重用实干猛将，士气大振。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c5_jt_approve",
+            "text": "【准李建泰散家财督师】既能省银又能收买士林人心，行推毂大典送其出征！",
+            "effects": {
+              "budget": 1,
+              "factions": { "donglin": 12, "military": -12 },
+              "compass": { "pragmatic": -2 },
+              "addFlags": ["sent_li_jiantai"],
+              "scheduleTriggers": [{ "triggerId": "trig_li_jiantai_collapse", "delayTurns": 1 }]
+            },
+            "outcomeText": "满朝文官高呼圣明，李建泰风光出京；但行伍出身的将领们却暗暗摇头叹息……",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t5_princes_wealth",
+    "turn": 5,
+    "type": "dialogue",
+    "mandatory": false,
+    "apCost": 1,
+    "mapPos": { "x": 64, "y": 56 },
+    "locationName": "宗人府",
+    "title": "宗人府密议：东南诸王窖银",
+    "summary": "洛阳福王曾坐拥巨富终被闯贼抄没，如今潞王、周王等藩王仍守着金山银海不肯助饷。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "zhou_kui",
+        "mood": "nervous",
+        "moodLabel": "小心试探",
+        "text": "陛下，太祖旧制优待宗室藩王，如今各地藩王听闻陛下要筹岁末大饷，皆惶惶不安。若朝廷强行摊派，恐伤皇家骨肉和气；可若不筹，那些银子万一落入流寇手里，岂不重演福王惨剧？",
+        "choices": [
+          {
+            "id": "c5_princes_seize",
+            "text": "【下严旨强借藩王窖银！】与其将来留给李自成当军饷，不如现在拿来保大明江山！",
+            "effects": {
+              "budget": 4,
+              "authority": 1,
+              "factions": { "clan": -22 },
+              "compass": { "central": 2, "pragmatic": 2 },
+              "addFlags": ["princes_taxed"]
+            },
+            "outcomeText": "宗人府特使持圣旨奔赴各地王府强借巨银，太仓骤然宽裕，然宗室怨气冲天。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c5_princes_bond",
+            "text": "【以江南盐茶官股作保劝借】保本付息，换诸王体面认购助饷！",
+            "effects": {
+              "budget": 2,
+              "factions": { "clan": 8 },
+              "compass": { "pragmatic": 1 }
+            },
+            "outcomeText": "虽只筹得半数急饷，却保住了皇家体面，诸王对朝廷仍有几分向心。",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t5_shanxi_intel",
+    "turn": 5,
+    "type": "secret",
+    "mandatory": false,
+    "apCost": 1,
+    "mapPos": { "x": 45, "y": 30 },
+    "locationName": "北镇抚司",
+    "title": "东厂秘查：大同宣府内奸名单",
+    "summary": "王承恩截获大顺细作潜入山西大同、宣府串联守将的绝密花名册。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "wang_chengen",
+        "mood": "grave",
+        "moodLabel": "急呈密册",
+        "text": "陛下大事不好！东厂番役在宣府茶楼拿获两名大顺细作，审出惊天密谋：大同总兵姜瓖与宣府数名游击早已暗中接受李自成「不杀降将」的密诺，约定只要闯军渡河便开城献降！",
+        "choices": [
+          {
+            "id": "c5_sx_intel_take",
+            "text": "【收存花名册，立遣密使赴晋北！】彻底查实晋北忠奸，正月渡河之战绝不容内鬼开门！",
+            "effects": {
+              "auditKeys": ["shanxi_loyalty"],
+              "addFlags": ["intel_shanxi_plot", "shanxi_spies_cleared"],
+              "factions": { "eunuch": 8 },
+              "compass": { "central": 1 }
+            },
+            "outcomeText": "你提前拿到了晋北降将黑名单并解除防务迷雾，正月闯军渡河时可将内奸一网打尽！",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t6_chuang_crosses_yellow",
+    "turn": 6,
+    "type": "military",
+    "mandatory": true,
+    "apCost": 0,
+    "mapPos": { "x": 38, "y": 42 },
+    "locationName": "黄河渡口 · 太原",
+    "title": "甲申正月：闯军建号大顺，挥师渡河",
+    "summary": "崇祯十七年正月，李自成建国「大顺」，趁黄河封冻率大军踏冰东渡直扑山西！",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "zhou_yuji",
+        "mood": "urgent",
+        "moodLabel": "八百里急报",
+        "text": "陛下！李自成于西安称帝建号「大顺」，趁隆冬黄河封冰挥师东渡，太原、大同、宣府全线震动！更可怕的是，大顺细作满城散发「迎闯王、不纳粮」揭帖，晋北守军人心惶惶！",
+        "choices": [
+          {
+            "id": "c6_sx_purge_traitors",
+            "text": "【按东厂黑名单雷霆清奸！】密令周遇吉与锦衣卫先斩大同宣府内鬼，重赏死守将士！",
+            "toneTag": "密报破局",
+            "condition": { "requiredFlags": ["intel_shanxi_plot"] },
+            "lockedBehavior": "disable",
+            "lockedHint": "需第 5 回合北镇抚司查实大同宣府内奸名单（或颁布《晋北密探清奸诏》）",
+            "effects": {
+              "budget": -1,
+              "authority": 2,
+              "military": 1,
+              "frontlines": { "zhongyuan": 18 },
+              "factions": { "military": 12, "eunuch": 8 },
+              "addFlags": ["shanxi_traitors_purged"]
+            },
+            "outcomeText": "大同、宣府内鬼在开城前夜被连根拔起！晋北诸镇震慑于天子耳目，咬牙死守城池，极大迟滞了大顺军锋！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c6_sx_reward_defenders",
+            "text": "【急拨重饷安抚宣大诸镇】此时不宜自乱阵脚，重赏大同宣府总兵令其死守！",
+            "effects": {
+              "budget": -2,
+              "frontlines": { "zhongyuan": 10 },
+              "factions": { "military": 8 }
+            },
+            "outcomeText": "重银暂且稳住了部分边军，太原虽苦战，但总算没有一触即溃。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c6_sx_order_only",
+            "text": "【严旨督战，未拨银粮】命宣大各镇以忠义死守，临阵退缩者满门抄斩！",
+            "effects": {
+              "authority": 1,
+              "frontlines": { "zhongyuan": -6 },
+              "factions": { "military": -14 },
+              "addFlags": ["shanxi_neglected"],
+              "scheduleTriggers": [{ "triggerId": "trig_shanxi_betrayal", "delayTurns": 1 }]
+            },
+            "outcomeText": "一纸空文难以喂饱冻饿边军，大同、宣府城头的将领们看着城下大顺旗帜，眼神开始游移……",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t6_south_move_debate",
+    "turn": 6,
+    "type": "dialogue",
+    "mandatory": true,
+    "apCost": 0,
+    "mapPos": { "x": 57, "y": 40 },
+    "locationName": "奉天殿",
+    "title": "甲申大辩：天子守国门还是密遣南迁",
+    "summary": "闯军渡河震动紫禁城，朝堂围绕「太子监国南京 / 圣驾南迁」爆发大明史上最激烈的摊牌。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "ni_yuanlu",
+        "mood": "solemn",
+        "moodLabel": "泣血陈词",
+        "text": "陛下！闯军渡河、清兵虎视，社稷已到生死关头！臣等绝非劝陛下弃守祖宗陵寝，唯恳请陛下坐镇北京之余，即刻密遣东宫太子南下南京监国！进可调东南财赋北援，退可保大明宗庙二百年火种不绝啊！",
+        "choices": [
+          {
+            "id": "c6_south_ask_wang",
+            "text": "（目光如炬扫过满朝朱紫）「王承恩，东厂探得这帮高喊南迁的大臣背后有何猫腻？」",
+            "effects": {},
+            "nextStep": "s2_wang_oppose"
+          },
+          {
+            "id": "c6_south_direct",
+            "text": "「南迁与死守，朕已思虑彻夜，不必再吵！」",
+            "effects": {},
+            "nextStep": "s3_south_verdict"
+          }
+        ]
+      },
+      {
+        "stepId": "s2_wang_oppose",
+        "speaker": "wang_chengen",
+        "mood": "fierce",
+        "moodLabel": "厉声驳斥",
+        "text": "陛下万万不可轻信！东厂查明，高喊「南迁」的京官里，半数早已雇船把家财细软悄悄运往南京了！东宫一走，京师军民立刻以为朝廷要弃城逃命，九门将不攻自破！",
+        "choices": [
+          {
+            "id": "c6_south_to_verdict",
+            "text": "（满殿争吵炸响，你拍案喝止）「都住口！大明江山是朕来扛，听旨！」",
+            "effects": {},
+            "nextStep": "s3_south_verdict"
+          }
+        ]
+      },
+      {
+        "stepId": "s3_south_verdict",
+        "speaker": "ni_yuanlu",
+        "mood": "tense",
+        "moodLabel": "伏地候裁",
+        "text": "奉天殿内针落可闻。这一纸御批，将决定大明是死守国门背水一战，还是提前在金陵留下一条生路。",
+        "choices": [
+          {
+            "id": "c6_hold_beijing",
+            "text": "【天子守国门！】大明没有南渡的懦夫！朕与北京共存亡，再言南迁者立斩！",
+            "effects": {
+              "authority": 2,
+              "military": 1,
+              "factions": { "donglin": -15, "military": 12 },
+              "compass": { "central": 2, "pragmatic": -1 },
+              "addFlags": ["vowed_hold_beijing"]
+            },
+            "outcomeText": "龙颜震怒，满朝肃然！六军听闻天子誓死守国门，士气大振；但南迁退路已被彻底封死。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c6_prince_south",
+            "text": "【明拒暗遣，密送太子南下南京】表面斥责南迁以安北心，暗命心腹护送东宫连夜南下金陵监国！",
+            "effects": {
+              "authority": -1,
+              "stability": 1,
+              "factions": { "donglin": 16, "clan": 10 },
+              "compass": { "pragmatic": 3, "central": -1 },
+              "addFlags": ["prince_sent_south"]
+            },
+            "outcomeText": "东宫连夜化装南下南京留都。虽折损些许威严，但你为大明亲手留下了东晋南宋式的翻盘火种！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c6_martial_purge",
+            "text": "【京师戒严，查抄外逃贪官！】借南迁风波连夜锁拿暗运家财的京官，军管九门！",
+            "paranoiaWhisper": "（耳边低语：提南迁的个个箱子早装船了吧？全抄了充作守城军饷！）",
+            "effects": {
+              "budget": 3,
+              "authority": 1,
+              "stability": -2,
+              "corruption": -10,
+              "factions": { "donglin": -24, "eunuch": 14 },
+              "compass": { "central": 3 }
+            },
+            "outcomeText": "九门实行铁腕军管，抄出大批准备南逃的高官私银，官场震悚，然城内风声鹤唳。",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t6_capital_mutiny_risk",
+    "turn": 6,
+    "type": "military",
+    "mandatory": false,
+    "apCost": 1,
+    "mapPos": { "x": 62, "y": 48 },
+    "locationName": "京师三大营",
+    "title": "校场噪饷：整顿三大营",
+    "summary": "京师三大营久疏战阵且屡遭克扣月粮，听说闯军渡河，营中传出噪饷哗变风声。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "zhou_yuji",
+        "mood": "stern",
+        "moodLabel": "按刀巡营",
+        "text": "陛下，京营吃空饷积弊百年，真能披甲上城墙的不过半数！如今外头风声紧，营中兵丁连冬饷都没领全，正聚在教场吵着要见兵部尚书。您看是发银安抚，还是借机裁汰老弱、重编精锐？",
+        "choices": [
+          {
+            "id": "c6_ky_reform",
+            "text": "【亲临校场，发双饷汰老弱！】把空饷银子全分给真敢拼命的精兵，斩杀吃空饷武官！",
+            "effects": {
+              "budget": -1,
+              "military": 2,
+              "corruption": -6,
+              "frontlines": { "zhongyuan": 6, "liaodong": 6 },
+              "factions": { "military": 10 },
+              "addFlags": ["capital_army_reformed"]
+            },
+            "outcomeText": "你亲临教场斩杀两名克扣兵粮的参将、当场散发足额现银，三大营焕然一新！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c6_ky_cut",
+            "text": "【厉声训斥，缓发月粮】国库艰难，命三大营先上城防再论赏赐。",
+            "effects": {
+              "authority": 1,
+              "factions": { "military": -12 },
+              "addFlags": ["capital_pay_cut"],
+              "scheduleTriggers": [{ "triggerId": "trig_capital_mutiny", "delayTurns": 1 }]
+            },
+            "outcomeText": "营中一时被皇威压住，但士卒们散去时怨气沸腾，一颗哗变暗雷已埋在京城脚下……",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t6_secret_envoy_li",
+    "turn": 6,
+    "type": "secret",
+    "mandatory": false,
+    "apCost": 1,
+    "mapPos": { "x": 36, "y": 64 },
+    "locationName": "西郊古刹",
+    "title": "秘会闯使：李自成「裂土分王」密书",
+    "summary": "一名自称大顺军师亲信的密使潜入西郊，递上李自成亲笔密条件：西北裂土封王、犒银百万，便止兵退回陕西。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "li_zicheng",
+        "mood": "bold",
+        "moodLabel": "桀骜陈词",
+        "text": "（密使奉上大顺烫金密函，不卑不亢朗声道）大顺皇帝有言：崇祯皇帝若肯册封西北王、裂陕西山西归顺、再赐犒军银百万，大顺愿替大明出关共御满清！否则二月破宁武、三月入北京，玉石俱焚，还请圣上三思！",
+        "choices": [
+          {
+            "id": "c6_li_reject_execute",
+            "text": "【撕碎密函，斩使祭旗！】天子绝不与乱贼议和！传首九门以明死战之志！",
+            "effects": {
+              "authority": 2,
+              "military": 1,
+              "stability": 1,
+              "factions": { "military": 10, "donglin": 8 },
+              "compass": { "central": 2, "pragmatic": -1 },
+              "addFlags": ["rejected_li_truce"]
+            },
+            "outcomeText": "密使首级悬于正阳门外，京师军民见天子铁血无畏，士气陡然一振！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c6_li_stall",
+            "text": "【假意周旋，缓兵之计】密书朕留中细阅，放使者回去传话——能拖延闯军十日行军也是赚的！",
+            "effects": {
+              "frontlines": { "zhongyuan": 10 },
+              "authority": -1,
+              "compass": { "pragmatic": 3 },
+              "addFlags": ["stalled_li_army"]
+            },
+            "outcomeText": "你借虚与委蛇的书信往来成功迷惑了闯军前锋，为宁武关与京师争取了宝贵的布防时间。",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t7_ningwu_stand",
+    "turn": 7,
+    "type": "military",
+    "mandatory": true,
+    "apCost": 0,
+    "mapPos": { "x": 42, "y": 31 },
+    "locationName": "宁武关",
+    "title": "二月血战：周遇吉死守宁武关",
+    "summary": "二十万大顺精锐猛攻晋北最后雄关宁武关，虎将周遇吉率五千孤军浴血苦战！",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "zhou_yuji",
+        "mood": "heroic",
+        "moodLabel": "浴血死战",
+        "text": "陛下！！闯贼二十万大军昼夜蚁附攻城，臣已斩杀贼兵数万，连李自成都被我军火炮轰得一度想撤兵！只是城中火药将尽、守军十伤七八，周遇吉敢问陛下：援军与火药何时能到？只要再撑五日，闯贼锋芒必折于此！",
+        "choices": [
+          {
+            "id": "c7_nw_cannon_relief",
+            "text": "【凭京师新铸西洋重炮，星夜驰援宁武关！】把火器营全数压上去，和周遇吉一起打残闯贼主力！",
+            "toneTag": "炮局兑现",
+            "condition": { "requiredFlags": ["imperial_cannon_foundry"] },
+            "lockedBehavior": "disable",
+            "lockedHint": "需第 4 回合建立澳门西洋炮局",
+            "effects": {
+              "authority": 2,
+              "military": 2,
+              "frontlines": { "zhongyuan": 24 },
+              "factions": { "military": 18 },
+              "addFlags": ["ningwu_victory", "zhou_yuji_survived"]
+            },
+            "outcomeText": "新铸红夷大炮星夜运抵宁武关！城头炮火如雷，轰杀闯军精锐数万，李自成惨败受挫，周遇吉奇迹生还并保住了京师西北天险！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c7_nw_send_aid",
+            "text": "【倾尽库存粮饷与火药增援宁武！】宁武不破，北京无忧！务必保住周遇吉！",
+            "effects": {
+              "budget": -2,
+              "frontlines": { "zhongyuan": 16 },
+              "factions": { "military": 12 },
+              "addFlags": ["ningwu_held", "zhou_yuji_survived"]
+            },
+            "outcomeText": "援兵与火药及时冲入宁武关，周遇吉率死士血战十日，硬生生把大顺主力挡在了关外！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c7_nw_hold_alone",
+            "text": "【京师无兵可派，严令周遇吉以忠义死守拖延！】",
+            "effects": {
+              "authority": -1,
+              "stability": 1,
+              "frontlines": { "zhongyuan": 4 },
+              "factions": { "military": -12 },
+              "addFlags": ["zhou_yuji_martyred"]
+            },
+            "outcomeText": "宁武关孤军血战至最后一人，周遇吉巷战力竭、阖家殉国！虽重创闯军士气，然晋北雄关终告陷落，举国同悲……",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t7_recall_wu_sangui",
+    "turn": 7,
+    "type": "military",
+    "mandatory": true,
+    "apCost": 0,
+    "mapPos": { "x": 81, "y": 24 },
+    "locationName": "山海关 · 宁远",
+    "title": "致命抉择：急调吴三桂入卫京师？",
+    "summary": "畿辅烽火连天，朝臣争论是否弃守关外宁远、急召吴三桂率关宁铁骑火速入京勤王。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "wu_sangui",
+        "mood": "calculating",
+        "moodLabel": "按兵待命",
+        "text": "陛下！若命臣放弃宁远、携关宁军民火速南下入卫京师，臣必能于三月前赶到北京城下痛击闯贼！只是宁远一弃，关外数百里尽归满清，山海关亦成空壳——请陛下圣断，保辽东还是保京师？",
+        "choices": [
+          {
+            "id": "c7_wu_split_smart",
+            "text": "【凭蜡丸威慑：命吴三桂亲守山海关，立遣关宁精骑半数轻装驰援京师！】两头皆不可失！",
+            "toneTag": "威慑兑现",
+            "condition": { "requiredFlags": ["wu_tamed"] },
+            "lockedBehavior": "disable",
+            "lockedHint": "需第 3 回合凭盛京密信彻底震慑吴三桂",
+            "effects": {
+              "authority": 1,
+              "frontlines": { "zhongyuan": 14, "liaodong": 4 },
+              "factions": { "military": 10 },
+              "addFlags": ["wu_split_relief"]
+            },
+            "outcomeText": "被你拿捏住七寸的吴三桂不敢违旨，既死钉山海关挡住八旗，又星夜派出五千关宁铁骑火速南下拱卫京师！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c7_wu_full_recall",
+            "text": "【弃守宁远，全军火速入卫京师！】京师若失，要辽东何用？封吴三桂平西伯，速来勤王！",
+            "effects": {
+              "frontlines": { "zhongyuan": 18, "liaodong": -18 },
+              "factions": { "military": 10 },
+              "compass": { "pragmatic": 2 },
+              "addFlags": ["wu_recalled_full", "liaodong_weakened"],
+              "scheduleTriggers": [{ "triggerId": "trig_qing_raid", "delayTurns": 1 }]
+            },
+            "outcomeText": "关宁大军携百姓浩浩荡荡撤入关内奔赴京师，京畿防线陡然增强，但辽东大门已向八旗洞开……",
+            "nextStep": "END"
+          },
+          {
+            "id": "c7_wu_stay_liaodong",
+            "text": "【严令死守山海关与宁远！】京师由朕与京营自守，一步不许退让满清！",
+            "effects": {
+              "authority": 1,
+              "frontlines": { "liaodong": 12, "zhongyuan": -4 },
+              "compass": { "central": 1 }
+            },
+            "outcomeText": "辽东防线稳如泰山，八旗无可乘之机；但京师接下来的决战将完全仰仗你自己手中的兵马。",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t7_last_treasury_raid",
+    "turn": 7,
+    "type": "dialogue",
+    "mandatory": false,
+    "apCost": 1,
+    "mapPos": { "x": 57, "y": 46 },
+    "locationName": "京师勋戚府",
+    "title": "最后筹饷：京城豪门的末日赌局",
+    "summary": "战火已近京畿，最后一次向满城勋戚高官摊派守城军饷。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "zhou_kui",
+        "mood": "stubborn",
+        "moodLabel": "紧闭府门",
+        "text": "陛下，城外都在传大顺军快到居庸关了，满城勋戚高官人人自危，哪还有人肯掏现银啊！老臣这把老骨头真是一两银子都挤不出来了……",
+        "choices": [
+          {
+            "id": "c7_raid_nobles",
+            "text": "【遣锦衣卫破门搜窖！】京城一破，你们的银子全归李自成拷饷！今天朕先替你们花在刀刃上！",
+            "effects": {
+              "budget": 4,
+              "stability": 1,
+              "factions": { "clan": -20, "donglin": -12 },
+              "compass": { "central": 2, "pragmatic": 2 }
+            },
+            "outcomeText": "锦衣卫从各勋戚地窖起出巨额雪花纹银，守城军饷顿时充盈，满城权贵恨极却不敢言。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c7_spare_nobles",
+            "text": "【罢了，听天由命】只收自愿捐输，莫在城破前逼反内城权贵。",
+            "effects": {
+              "budget": 1,
+              "factions": { "clan": 8 }
+            },
+            "outcomeText": "寥寥碎银杯水车薪，勋戚们各自关紧大门盘算着后路。",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t7_zuo_liangyu_call",
+    "turn": 7,
+    "type": "military",
+    "mandatory": false,
+    "apCost": 1,
+    "mapPos": { "x": 53, "y": 73 },
+    "locationName": "长江 · 武昌",
+    "title": "飞檄勤王：左良玉会北上吗？",
+    "summary": "朝廷连发三道金牌急召湖广左良玉率二十万大军北上勤王解京师之围。",
+    "entrySteps": [
+      {
+        "stepId": "s1_warlord",
+        "condition": { "requiredFlags": ["zuo_warlord_formed"] }
+      }
+    ],
+    "steps": [
+      {
+        "stepId": "s1_default",
+        "speaker": "zuo_liangyu",
+        "mood": "calculating",
+        "moodLabel": "观望局势",
+        "text": "陛下连发勤王金牌，臣岂敢不遵？只是湖广亦防张献忠偷袭，若要臣抽调精锐北援中原，须先拨粮饷并许臣节制江北兵马！",
+        "choices": [
+          {
+            "id": "c7_zuo_pay_march",
+            "text": "【准其所请，速调湖广兵北上牵制！】",
+            "effects": {
+              "budget": -1,
+              "authority": -1,
+              "frontlines": { "zhongyuan": 12 },
+              "factions": { "military": 8 }
+            },
+            "outcomeText": "左良玉果然遣偏师北上袭扰闯军后路，大大减轻了京师正面压力。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c7_zuo_guard_south",
+            "text": "【命其稳守长江与南京外围】切莫借勤王之名趁火打劫！",
+            "effects": {
+              "authority": 1,
+              "stability": 1
+            },
+            "outcomeText": "长江中游得以保全，南京留都外围暂无后顾之忧。",
+            "nextStep": "END"
+          }
+        ]
+      },
+      {
+        "stepId": "s1_warlord",
+        "speaker": "zuo_liangyu",
+        "mood": "defiant",
+        "moodLabel": "拥兵观望",
+        "text": "（三道金牌石沉大海，左良玉终回一封阴阳怪气的奏折）湖广军粮不济、江面风大，实在难以北上！反倒是南京江南空虚，臣正准备移师东下「替陛下守卫留都」呢！",
+        "choices": [
+          {
+            "id": "c7_zuo_curse",
+            "text": "【怒摔奏折，严令长江沿线防备左良玉！】养虎终成大患，藩镇割据已现端倪！",
+            "effects": {
+              "authority": -1,
+              "factions": { "military": -12 }
+            },
+            "outcomeText": "勤王指望彻底落空，长江中游已成事实上的割据藩镇。",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t8_juyong_decisive",
+    "turn": 8,
+    "type": "military",
+    "mandatory": true,
+    "apCost": 0,
+    "mapPos": { "x": 50, "y": 30 },
+    "locationName": "居庸关",
+    "title": "甲申三月：居庸关终极决战",
+    "summary": "大明最后一道外围雄关——居庸关外旌旗蔽日，李自成亲率主力发起总攻！",
+    "entrySteps": [
+      {
+        "stepId": "s1_strong",
+        "condition": { "requiredFlags": ["ningwu_victory"] }
+      }
+    ],
+    "steps": [
+      {
+        "stepId": "s1_default",
+        "speaker": "li_zicheng",
+        "mood": "triumphant",
+        "moodLabel": "兵临关下",
+        "text": "（李自成跃马居庸关外，高声喊阵）紫禁城里的朱由检听着！你气数已尽，宣大已降、京师孤立！速速开城禅位，尚可留你一命！",
+        "choices": [
+          {
+            "id": "c8_jy_counter",
+            "text": "【火器齐发，御前亲兵迎头痛击！】把京师最后的家底压上居庸关，决死一战！",
+            "effects": {
+              "budget": -1,
+              "military": 1,
+              "frontlines": { "zhongyuan": 14 },
+              "factions": { "military": 10 }
+            },
+            "outcomeText": "关头炮火震天，明军拼死挡住了大顺军三轮猛攻，将战线死死卡在居庸关外！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c8_jy_fallback_gates",
+            "text": "【有序撤回北京九门，依托坚城消耗闯贼！】",
+            "effects": {
+              "frontlines": { "zhongyuan": 6 },
+              "stability": -1
+            },
+            "outcomeText": "守军退入京师高墙之下，最后一场定鼎国运的九门守城战即将打响。",
+            "nextStep": "END"
+          }
+        ]
+      },
+      {
+        "stepId": "s1_strong",
+        "speaker": "zhou_yuji",
+        "mood": "triumphant",
+        "moodLabel": "凯歌高奏",
+        "text": "陛下！！宁武关一战已打断闯贼精锐脊梁，如今李自成强弩之末硬扑居庸关，粮草不继、军心涣散！臣与孙传庭已成合围之势，只要陛下下令全线反攻，今日便能大破大顺主力、一战定乾坤！",
+        "choices": [
+          {
+            "id": "c8_jy_grand_victory",
+            "text": "【全军反攻，击破李自成中军大帐！】今日之后，天下重归大明正朔！",
+            "toneTag": "绝地大捷",
+            "effects": {
+              "authority": 2,
+              "stability": 2,
+              "military": 2,
+              "frontlines": { "zhongyuan": 25 },
+              "factions": { "military": 15, "donglin": 12 },
+              "addFlags": ["juyong_grand_victory"]
+            },
+            "outcomeText": "惊天大捷！！红夷大炮轰碎大顺王旗，周遇吉与秦军铁骑冲垮闯军中军，李自成仓皇败逃关中，京师之围彻底解除！",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t8_nine_gates_stand",
+    "turn": 8,
+    "type": "military",
+    "mandatory": true,
+    "apCost": 0,
+    "mapPos": { "x": 58, "y": 42 },
+    "locationName": "北京九门",
+    "title": "北京九门：甲申国运决死时刻",
+    "summary": "三月十九前夜，北京九门城头烽火映红夜空，你的最后一道守城命令将刻入青史。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "wang_chengen",
+        "mood": "loyal",
+        "moodLabel": "披甲执剑",
+        "text": "（老内侍王承恩身披甲胄跪在乾清宫台阶下，目含热泪）陛下，九门守军皆已就位！无论外面是万千闯军还是满城流言，奴婢愿誓死追随陛下！陛下是要亲登正阳门城楼督战，还是按应急方略行事？",
+        "choices": [
+          {
+            "id": "c8_gates_emperor_lead",
+            "text": "【朕亲登正阳门敲响战鼓！】天子在此，六军将士随朕杀贼保大明！",
+            "effects": {
+              "authority": 2,
+              "stability": 1,
+              "military": 1,
+              "frontlines": { "zhongyuan": 12, "liaodong": 6 },
+              "compass": { "central": 2 }
+            },
+            "outcomeText": "大明皇帝亲披龙甲登上正阳门楼擂鼓助威！全城军民泪流满面、死战不退！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c8_gates_south_retreat",
+            "text": "【启动南京南渡接应计划】留偏师断后，护送皇室中枢与内帑顺运河疾驰南京与太子会合！",
+            "toneTag": "南渡后手",
+            "condition": { "requiredFlags": ["prince_sent_south"] },
+            "lockedBehavior": "disable",
+            "lockedHint": "需第 6 回合提前密遣太子南下南京监国",
+            "effects": {
+              "stability": 1,
+              "factions": { "donglin": 12, "clan": 12 },
+              "compass": { "pragmatic": 3 },
+              "addFlags": ["emperor_sailed_south"]
+            },
+            "outcomeText": "在江南舟师接应下，大明中枢顺畅南渡长江，凭留都南京与东南财赋重整山河！",
+            "nextStep": "END"
+          },
+          {
+            "id": "c8_gates_share_power",
+            "text": "【向内阁与勋戚让渡财兵大权换取死守】许诺战后与士大夫共治天下、永不复设东厂！",
+            "effects": {
+              "budget": 2,
+              "authority": -3,
+              "frontlines": { "zhongyuan": 10 },
+              "factions": { "donglin": 20, "eunuch": -25 },
+              "compass": { "central": -3 }
+            },
+            "outcomeText": "满城士绅勋戚终于倾囊出银稳住九门，但天子乾纲也在一纸盟约中彻底旁落……",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t8_court_final_oath",
+    "turn": 8,
+    "type": "dialogue",
+    "mandatory": true,
+    "apCost": 0,
+    "mapPos": { "x": 54, "y": 50 },
+    "locationName": "乾清宫",
+    "title": "乾清宫终局策：大明的下一个十年",
+    "summary": "八季惊涛骇浪即将收官，站在甲申三月的历史十字路口，为你的帝国写下最后纲领。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "ni_yuanlu",
+        "mood": "solemn",
+        "moodLabel": "执笔待录",
+        "text": "陛下，自崇祯十五年冬至今已历八季。太仓、厂卫、东林、边镇、宗室，每一根紧绷的弦都将在今夜迎来总清算。史官已备好朱笔，请问陛下欲以何种国策为本朝定调？",
+        "choices": [
+          {
+            "id": "c8_oath_reform",
+            "text": "【铁血新政，彻底革新明制！】裁冗官、征商税、重火器，劈开崇祯中兴新纪元！",
+            "effects": {
+              "authority": 1,
+              "corruption": -8,
+              "compass": { "central": 2, "pragmatic": 2 }
+            },
+            "outcomeText": "这道新政纲领震动朝野，大明若能过此甲申大劫，必将脱胎换骨。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c8_oath_benevolence",
+            "text": "【与民休息，宽政安天下】罢三饷、颁仁政，重新赢回天下苍生之心！",
+            "effects": {
+              "stability": 2,
+              "factions": { "donglin": 10 },
+              "compass": { "central": -1, "pragmatic": 1 }
+            },
+            "outcomeText": "宽仁诏书传遍京畿与江南，历经战火的百姓终于看见了一丝喘息的曙光。",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t8_liaodong_final_guard",
+    "turn": 8,
+    "type": "military",
+    "mandatory": false,
+    "apCost": 1,
+    "mapPos": { "x": 82, "y": 29 },
+    "locationName": "山海关外",
+    "title": "山海终局防：绝不放八旗入关",
+    "summary": "趁中原决战尘埃未定，多尔衮率八旗主力陈兵关外伺机渔翁得利。",
+    "steps": [
+      {
+        "stepId": "s1",
+        "speaker": "wu_sangui",
+        "mood": "tense",
+        "moodLabel": "严阵以待",
+        "text": "陛下！多尔衮亲率十万八旗逼近山海关，企图趁我与闯军激战之际破关入主中原！若陛下再赐一道手敕与火药补给，臣必拼死把关门锁死！",
+        "choices": [
+          {
+            "id": "c8_ld_lock_gate",
+            "text": "【赐御剑与火药，死锁山海关！】绝不让满清渔翁得利！",
+            "effects": {
+              "frontlines": { "liaodong": 16 },
+              "factions": { "military": 10 },
+              "authority": 1
+            },
+            "outcomeText": "山海关城头红夷炮连鸣三昼夜，多尔衮见无机可乘，只得勒马退回关外！",
+            "nextStep": "END"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -13,7 +13,7 @@
     },
     "perTurnEffects": {},
     "backlashWarning": "厂卫借旨稽查六部，东林清流痛斥「厂卫干政」。",
-    "desc": "命锦衣卫与东厂联合封查太仓、兵部与地方灾情底账。立即揭开所有信息迷雾，并大幅压低 12% 官僚贪墨损耗。"
+    "desc": "命锦衣卫与东厂联合封查太仓、兵部与地方底账。立即揭开前期核心迷雾，并大幅压低 12% 官僚贪墨损耗。"
   },
   {
     "id": "decree_land_survey",
@@ -27,7 +27,7 @@
       "scheduleTriggers": [{ "triggerId": "trig_land_survey_revolt", "delayTurns": 2 }]
     },
     "perTurnEffects": { "budget": 2 },
-    "backlashWarning": "直刺江南士绅与藩王隐田命门，2 回合后恐遭联手反扑。",
+    "backlashWarning": "直刺江南士绅与藩王隐田命门，2 回合后必遭联手反扑。",
     "desc": "效张居正旧法，派御史清丈天下豪强与宗室隐匿田亩。每回合稳定增加国库收入，但将极大激怒既得利益集团。"
   },
   {
@@ -75,6 +75,37 @@
     "desc": "废除积弊已久的纲盐旧例，改为现银票盐。永久降低 10% 官僚贪墨率，并每回合增加国库余银。"
   },
   {
+    "id": "decree_tax_commerce",
+    "name": "江南商税钞关诏",
+    "category": "economy",
+    "cost": { "authority": 2, "budget": 0 },
+    "immediateEffects": {
+      "factions": { "donglin": -18 },
+      "compass": { "pragmatic": 2, "central": 1 },
+      "addFlags": ["commerce_tax_active"],
+      "scheduleTriggers": [{ "triggerId": "trig_merchant_boycott", "delayTurns": 2 }]
+    },
+    "perTurnEffects": { "budget": 2 },
+    "backlashWarning": "向豪商士绅抽税将引发江南商帮抵制与舆论攻讦。",
+    "desc": "打破「免征商税、独苦农夫」积弊，于运河钞关与丝瓷大坊按额抽商税，大幅拓宽长效财源。"
+  },
+  {
+    "id": "decree_confiscate_corrupt",
+    "name": "抄没京师巨贪诏",
+    "category": "secret",
+    "cost": { "authority": 2, "budget": 0 },
+    "immediateEffects": {
+      "budget": 4,
+      "corruption": -8,
+      "factions": { "donglin": -22, "eunuch": 14, "clan": -10 },
+      "compass": { "central": 3 },
+      "addFlags": ["purged_capital_corrupt"]
+    },
+    "perTurnEffects": {},
+    "backlashWarning": "朝堂人人自危，东林与勋戚恐暗中串联抗旨。",
+    "desc": "凭东厂黑名单连夜查抄京师十家贪腐大员宅邸，立得巨额现银并压低贪墨率，然百官震恐离心。"
+  },
+  {
     "id": "decree_new_army",
     "name": "京营火器整编诏",
     "category": "military",
@@ -85,9 +116,39 @@
       "compass": { "pragmatic": 1 },
       "addFlags": ["new_army_active"]
     },
-    "perTurnEffects": { "liaodong": 6, "zhongyuan": 6 },
+    "perTurnEffects": { "liaodong": 5, "zhongyuan": 5 },
     "backlashWarning": "初期耗费现银甚巨，若国库吃紧易引发欠饷。",
-    "desc": "聘西人铸造红夷大炮与鸟铳，整编勇卫营。大幅提升军备战力，并每回合稳固辽东与中原双线防务。"
+    "desc": "聘西人汤若望铸造红夷大炮与精良鸟铳，整编勇卫营。大幅提升军备战力，并每回合稳固双线防务。"
+  },
+  {
+    "id": "decree_fortify_passes",
+    "name": "固守居庸宁武诏",
+    "category": "military",
+    "cost": { "authority": 1, "budget": 2 },
+    "immediateEffects": {
+      "frontlines": { "zhongyuan": 12, "liaodong": 8 },
+      "factions": { "military": 8 },
+      "addFlags": ["passes_fortified"]
+    },
+    "perTurnEffects": { "zhongyuan": 4 },
+    "backlashWarning": "筑城修隘耗银不菲，主战清流指责「徒知死守」。",
+    "desc": "抢修居庸关、宁武关与山海关瓮城炮台，囤积火药滚木，大幅延缓闯军与清军推进速度。"
+  },
+  {
+    "id": "decree_western_cannons",
+    "name": "西洋火炮雇佣诏",
+    "category": "military",
+    "cost": { "authority": 1, "budget": 3 },
+    "immediateEffects": {
+      "military": 2,
+      "frontlines": { "liaodong": 10, "zhongyuan": 10 },
+      "factions": { "donglin": -10, "military": 12 },
+      "compass": { "pragmatic": 2 },
+      "addFlags": ["western_cannons_active"]
+    },
+    "perTurnEffects": { "liaodong": 4 },
+    "backlashWarning": "礼部守旧派痛斥「借夷兵守中华，有失天朝体统」。",
+    "desc": "自澳门重金聘请葡人炮手与工匠北上协防九门与山海关，立增重炮火力与双线防务。"
   },
   {
     "id": "decree_amnesty_rebels",
@@ -100,9 +161,24 @@
       "compass": { "pragmatic": 1, "central": -1 },
       "addFlags": ["amnesty_active"]
     },
-    "perTurnEffects": { "zhongyuan": 8 },
+    "perTurnEffects": { "zhongyuan": 6 },
     "backlashWarning": "边镇主战武将认为朝廷「姑息乱贼」。",
     "desc": "发官仓耕牛种子，许胁从流民归农免赋三年，釜底抽薪瓦解流寇兵源。每回合强力稳固中原战线。"
+  },
+  {
+    "id": "decree_plague_quarantine",
+    "name": "京师防疫施药诏",
+    "category": "court",
+    "cost": { "authority": 1, "budget": 2 },
+    "immediateEffects": {
+      "stability": 2,
+      "sanity": 10,
+      "auditKeys": ["capital_plague"],
+      "addFlags": ["plague_controlled"]
+    },
+    "perTurnEffects": {},
+    "backlashWarning": "封坊隔离与官派太医耗费银两，部分坊市商户抱怨停业。",
+    "desc": "严令顺天府封控疫坊、焚毁秽物、官仓免费煎药施粥。有效压制崇祯十六年京师大疫造成的军民减员。"
   },
   {
     "id": "decree_imperial_guard",
@@ -118,5 +194,53 @@
     "perTurnEffects": {},
     "backlashWarning": "耗费太仓现银，清流讥讽天子「以兵威慑百官」。",
     "desc": "自内廷抽调精锐组建御前宿卫，震慑京师宵小。迅速恢复皇家权威，避免跌入权臣架空红线。"
+  },
+  {
+    "id": "decree_secret_network",
+    "name": "晋北密探清奸诏",
+    "category": "secret",
+    "cost": { "authority": 2, "budget": 1 },
+    "immediateEffects": {
+      "auditKeys": ["shanxi_loyalty", "liaodong_troops"],
+      "factions": { "eunuch": 12, "military": -6 },
+      "compass": { "central": 1 },
+      "addFlags": ["shanxi_spies_cleared", "intel_shanxi_plot"]
+    },
+    "perTurnEffects": {},
+    "backlashWarning": "厂卫密查宣大各镇，边将颇感芒刺在背。",
+    "desc": "遣锦衣卫精干校尉潜入大同、宣府与太原，揪出大顺细作并核实晋北诸镇虚实，防止城破前夕开城投降。"
+  },
+  {
+    "id": "decree_self_blame",
+    "name": "颁行罪己诏",
+    "category": "court",
+    "cost": { "authority": 2, "budget": 0 },
+    "immediateEffects": {
+      "stability": 2,
+      "factions": { "donglin": 18, "clan": 10 },
+      "compass": { "central": -2, "pragmatic": -1 },
+      "addFlags": ["issued_self_blame"]
+    },
+    "perTurnEffects": {},
+    "backlashWarning": "天子自贬折损威严，强硬主战派暗叹皇权示弱。",
+    "desc": "御笔亲书罪己诏布告天下，痛陈用人失察与加派之过，迅速挽回士林清议与京畿民心。"
+  },
+  {
+    "id": "decree_personal_command",
+    "name": "御驾亲征誓师诏",
+    "category": "military",
+    "cost": { "authority": 3, "budget": 1 },
+    "immediateEffects": {
+      "military": 2,
+      "stability": 1,
+      "sanity": -15,
+      "frontlines": { "liaodong": 8, "zhongyuan": 12 },
+      "factions": { "military": 18, "donglin": -12 },
+      "compass": { "central": 3 },
+      "addFlags": ["emperor_personal_command"]
+    },
+    "perTurnEffects": {},
+    "backlashWarning": "龙体劳顿剧损心神，文官群臣跪谏「万乘之尊不可轻涉险地」。",
+    "desc": "效明成祖朱棣旧事，天子披甲登城誓师，极大提振六军士气与双线防务，为甲申终局反攻奠基。"
   }
 ]
