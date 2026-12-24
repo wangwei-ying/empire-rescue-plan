@@ -278,15 +278,32 @@ describe('Empire Rescue Plan Complete 8-Turn Campaign Engine', () => {
     }
 
     const base = createInitialGameState(mingChongzhenPack)
-    // High-scoring Zhongxing run
+    // High-scoring Zhongxing run with sample chronicle entries across turns
     const strongState: GameState = {
       ...base,
       turn: 8,
       auditedKeys: ['budget', 'henan_famine', 'liaodong_troops', 'shanxi_loyalty'],
       flags: ['zhou_file_clean', 'raided_zhou', 'tongguan_victory', 'intel_wu_verified', 'wu_tamed', 'plague_controlled', 'ni_premier', 'imperial_cannon_foundry', 'ningwu_victory', 'juyong_grand_victory'],
+      activeDecrees: ['decree_sea_trade', 'decree_new_army'],
       resources: { ...base.resources, budget: 8, authority: 10, stability: 9, military: 10, sanity: 95 },
       corruption: 10,
       frontlines: { liaodong: 90, zhongyuan: 92 },
+      chronicle: [
+        {
+          turn: 1,
+          dateLabel: '崇祯十五年 · 冬',
+          category: 'dialogue',
+          title: '乾清宫密室：太仓底簿与东厂密呈',
+          summary: '陛下裁决：「把那三页伪词当场烧了！」 — 火盆燃起青烟，三页伪证化为灰烬。',
+        },
+        {
+          turn: 2,
+          dateLabel: '崇祯十六年 · 春',
+          category: 'decree',
+          title: '颁布《开海通商诏》',
+          summary: '允许东南商船纳税出海贸易，白银源源入库。',
+        },
+      ],
       endingId: 'ending_zhongxing',
     }
     const zhongxingRule = mingChongzhenPack.endings.find((e) => e.id === 'ending_zhongxing')!
@@ -295,8 +312,15 @@ describe('Empire Rescue Plan Complete 8-Turn Campaign Engine', () => {
     expect(strongEval.grade).toBe('S+')
     expect(strongEval.dimensions.length).toBe(5)
     expect(strongEval.dimensions.reduce((s, d) => s + d.score, 0)).toBe(strongEval.totalScore)
+    expect(strongEval.turnSummaries.length).toBe(8)
+    expect(strongEval.turnSummaries[0].deeds[0].tag).toBe('圣裁')
+    expect(strongEval.turnSummaries[1].compactLine).toContain('开海通商诏')
+    expect(strongEval.reignChapters.length).toBe(3)
+    expect(strongEval.historyRewrites.length).toBeGreaterThanOrEqual(4)
     expect(strongEval.characterFates.length).toBeGreaterThanOrEqual(4)
     expect(strongEval.decadeAftermath.length).toBeGreaterThan(30)
+    expect(strongEval.shareText).toContain('逐季大事纪')
+    expect(strongEval.shareText).toContain('改写正史对照')
     expect(strongEval.shareText).toContain('铁血中兴')
     expect(strongEval.shareText).toContain('wangwei-ying.github.io/empire-rescue-plan')
 
@@ -312,6 +336,7 @@ describe('Empire Rescue Plan Complete 8-Turn Campaign Engine', () => {
     const weakEval = evaluateEnding(weakState, mingChongzhenPack, mutinyRule)
     expect(weakEval.totalScore).toBeLessThanOrEqual(35)
     expect(weakEval.dimensions.reduce((s, d) => s + d.score, 0)).toBe(weakEval.totalScore)
+    expect(weakEval.turnSummaries.length).toBe(2)
     expect(weakEval.grade).toBe('D')
     expect(weakEval.historianVerdict).toContain('太史公赞曰')
   })

@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   Award,
   BookOpen,
+  CalendarClock,
   Check,
   ChevronDown,
   ChevronUp,
   Copy,
   Download,
+  GitCompareArrows,
   Lock,
   RotateCcw,
   ScrollText,
@@ -148,7 +150,7 @@ export function EndingModal() {
               onClick={handleCopyShare}
             >
               {copied ? <Check size={15} /> : <Copy size={15} />}
-              {copied ? '已复制战报文案！' : '复制战报文案'}
+              {copied ? '已复制完整本纪战报！' : '复制完整本纪战报'}
             </button>
 
             <button
@@ -157,7 +159,7 @@ export function EndingModal() {
               className="secondary-paper-btn share-btn"
               onClick={handleGeneratePoster}
             >
-              <Download size={15} /> 生成本纪海报 (PNG)
+              <Download size={15} /> 生成长卷海报 (PNG)
             </button>
 
             <button
@@ -174,7 +176,7 @@ export function EndingModal() {
           {posterUrl && (
             <div className="poster-preview-box">
               <div className="poster-preview-head">
-                <strong>本纪战报海报已生成（手机长按图片保存，电脑点右侧下载）</strong>
+                <strong>本纪长卷海报已生成（手机长按图片保存，电脑点右侧下载）</strong>
                 <button
                   id="btn-download-poster"
                   type="button"
@@ -187,7 +189,7 @@ export function EndingModal() {
               </div>
               <img
                 src={posterUrl}
-                alt="大明崇祯甲申终局本纪海报"
+                alt="大明崇祯甲申终局本纪长卷海报"
                 className="poster-preview-img"
               />
             </div>
@@ -201,11 +203,107 @@ export function EndingModal() {
             <div>{ending.epilogue}</div>
           </div>
 
-          {/* 第二幕：群臣与天下归宿 */}
+          {/* 第二幕：八季逐季大事纪（第 1 季～第 N 季全记录） */}
+          <div className="ledger-box">
+            <h4>
+              <CalendarClock size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+              第二幕 · 逐季大事纪（第 1 季～第 {state.turn} 季你究竟干了什么）
+            </h4>
+            <div className="turn-timeline-list">
+              {evaluation.turnSummaries.map((ts) => (
+                <div key={ts.turn} className="turn-timeline-card">
+                  <div className="turn-timeline-head">
+                    <span className="turn-index-badge">第 {ts.turn} 季</span>
+                    <strong>{ts.dateLabel}</strong>
+                    <span className="turn-season-tag">{ts.seasonTitle}</span>
+                  </div>
+                  {ts.deeds.length > 0 ? (
+                    <ul className="turn-deeds-ul">
+                      {ts.deeds.map((d, idx) => (
+                        <li key={idx} className={`turn-deed-li ${d.kind}`}>
+                          <span className={`deed-kind-pill ${d.kind}`}>{d.tag}</span>
+                          <span className="deed-body">
+                            <strong>{d.title}：</strong>
+                            {d.summary}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="turn-fallback-line">{ts.compactLine}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 第三幕：施政变革总览 & 改写正史对照（你改了什么） */}
+          <div className="ledger-box">
+            <h4>
+              <GitCompareArrows size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+              第三幕 · 施政变革与改写正史对照（你改了什么）
+            </h4>
+
+            {evaluation.enactedDecreeNames.length > 0 && (
+              <div className="enacted-decrees-strip">
+                <span className="strip-label">任内御颁大政：</span>
+                {evaluation.enactedDecreeNames.map((name) => (
+                  <span key={name} className="decree-chip">
+                    《{name}》
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="reign-chapters-list">
+              {evaluation.reignChapters.map((ch) => (
+                <div key={ch.domain} className="reign-chapter-card">
+                  <div className="reign-chapter-head">
+                    <span className="reign-domain-pill">{ch.domain}</span>
+                    <strong>{ch.title}</strong>
+                  </div>
+                  <p>{ch.narrative}</p>
+                </div>
+              ))}
+            </div>
+
+            {evaluation.historyRewrites.length > 0 && (
+              <div className="history-rewrites-list">
+                {evaluation.historyRewrites.map((rw, idx) => {
+                  const badgeText =
+                    rw.outcome === 'rewritten'
+                      ? '✦ 改写正史'
+                      : rw.outcome === 'diverged'
+                        ? '◈ 历史异变'
+                        : '✕ 重蹈覆辙'
+                  return (
+                    <div key={idx} className={`rewrite-card ${rw.outcome}`}>
+                      <div className="rewrite-card-head">
+                        <strong>{rw.topic}</strong>
+                        <span className={`rewrite-outcome-badge ${rw.outcome}`}>
+                          {badgeText}
+                        </span>
+                      </div>
+                      <div className="rewrite-compare-row">
+                        <span className="rewrite-label orig">正史原轨</span>
+                        <span>{rw.realHistory}</span>
+                      </div>
+                      <div className="rewrite-compare-row">
+                        <span className="rewrite-label ours">本局改写</span>
+                        <strong>{rw.yourChange}</strong>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* 第四幕：群臣与天下归宿 */}
           <div className="ledger-box">
             <h4>
               <Users size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
-              第二幕 · 群臣与天下归宿
+              第四幕 · 群臣与天下归宿
             </h4>
             <div className="character-fates-list">
               {evaluation.characterFates.map((cf, idx) => (
@@ -220,10 +318,10 @@ export function EndingModal() {
             </div>
           </div>
 
-          {/* 第三幕：后世十年余响 + 太史公赞曰 */}
+          {/* 第五幕：后世三十年余响 + 太史公长赞 */}
           <div className="speech-box ending-epilogue-box">
             <div className="ending-act-heading">
-              <Award size={14} /> 第三幕 · 后世十年与太史公赞
+              <Award size={14} /> 第五幕 · 后世三十年与《明史 · 思宗本纪》太史公赞
             </div>
             <div style={{ fontSize: 14, color: 'var(--ink-primary)' }}>{evaluation.decadeAftermath}</div>
             <div className="historian-verdict">{evaluation.historianVerdict}</div>
