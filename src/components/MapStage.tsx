@@ -312,6 +312,37 @@ export function MapStage() {
         )}
       </div>
 
+      {/* Mobile-only thumb-friendly Event Action Cards (hidden on desktop) */}
+      <div className="mobile-node-list" aria-label="本季朝政事件列表">
+        {nodes.map((node) => {
+          const isCompleted = state.completedNodes.includes(node.id)
+          const badgeKind = node.mandatory ? 'mandatory' : 'optional'
+          return (
+            <button
+              key={`mob-${node.id}`}
+              type="button"
+              className={`mobile-node-card ${isCompleted ? 'completed' : badgeKind}`}
+              disabled={isCompleted}
+              onClick={() => startDialogueNode(node.id)}
+            >
+              <div className="mobile-node-top">
+                <span className="mobile-node-loc">
+                  {node.locationName} · {node.title.split('：')[1] ?? node.title}
+                </span>
+                <span className={`pin-badge ${isCompleted ? 'done' : badgeKind}`}>
+                  {isCompleted
+                    ? '已决'
+                    : node.mandatory
+                      ? '必议'
+                      : `${node.type === 'secret' ? '密呈' : node.type === 'visit' ? '暗访' : '可选'} · 1精力`}
+                </span>
+              </div>
+              <div className="mobile-node-sub">{node.summary}</div>
+            </button>
+          )
+        })}
+      </div>
+
       {/* Bottom Action Dock */}
       <div className="map-footer-dock">
         <div className="dock-status">

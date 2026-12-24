@@ -50,6 +50,16 @@
     "epilogue": "宁锦与山海关相继陷落，八旗铁骑长驱入关，京师陷入绝境。虽天子力竭图存，然积重难返，大明社稷终覆于朔风铁蹄之下。"
   },
   {
+    "id": "ending_southern_ming_retreat",
+    "title": "衣冠南渡 · 南京再造",
+    "subtitle": "甲申终局 · 主动南迁 · 留得江南半壁以待天时",
+    "tier": "survival",
+    "triggerOnRedLine": false,
+    "priority": 8,
+    "condition": { "requiredFlags": ["emperor_sailed_south"] },
+    "epilogue": "崇祯十七年三月，你果断启动早已布局的南渡接应计划，在江南舟师护卫下顺运河疾驰金陵与东宫会合。虽暂别北京故宫，但完整带走了大明中枢、内帑与半壁江山，凭长江天堑重整山河、以待北伐天时！"
+  },
+  {
     "id": "ending_zhongxing",
     "title": "铁血中兴 · 崇祯中兴",
     "subtitle": "甲申终局 · 第一大历史结局 · 绝境翻盘",

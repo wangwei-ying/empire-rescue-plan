@@ -68,11 +68,11 @@ export function TopBar() {
           title={budgetView.tooltip}
         >
           <div className="resource-head">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <Coins size={12} /> 国库预算
+            <span className="resource-name">
+              <Coins size={12} /> 国库<span className="res-label-ext">预算</span>
             </span>
             <span className={`audit-tag ${budgetView.isAudited ? 'verified' : 'fog'}`}>
-              {budgetView.isAudited ? '已核实' : '迷雾'}
+              {budgetView.isAudited ? '已核' : '迷雾'}
             </span>
           </div>
           <div className="resource-val-row">
@@ -98,10 +98,10 @@ export function TopBar() {
           title="签发《皇家诏书》与震慑百官的消耗品；归零将触发权臣架空或政变。"
         >
           <div className="resource-head">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <Crown size={12} /> 皇家权威
+            <span className="resource-name">
+              <Crown size={12} /> <span className="res-label-ext">皇家</span>权威
             </span>
-            <span style={{ fontSize: 10 }}>0~10</span>
+            <span className="res-range-hint" style={{ fontSize: 10 }}>0~10</span>
           </div>
           <div className="resource-val-row">
             <span className="resource-value">{state.resources.authority}</span>
@@ -122,10 +122,10 @@ export function TopBar() {
           title="低于 2 时中原流寇暴涨；归零将触发京师民变。"
         >
           <div className="resource-head">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <Users size={12} /> 民心稳定
+            <span className="resource-name">
+              <Users size={12} /> 民心<span className="res-label-ext">稳定</span>
             </span>
-            <span style={{ fontSize: 10 }}>0~10</span>
+            <span className="res-range-hint" style={{ fontSize: 10 }}>0~10</span>
           </div>
           <div className="resource-val-row">
             <span className="resource-value">{state.resources.stability}</span>
@@ -146,10 +146,10 @@ export function TopBar() {
           title="决定辽东与中原战线的抵御能力，>=6 时每回合额外稳固辽东。"
         >
           <div className="resource-head">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <Shield size={12} /> 军备战力
+            <span className="resource-name">
+              <Shield size={12} /> 军备<span className="res-label-ext">战力</span>
             </span>
-            <span style={{ fontSize: 10 }}>0~10</span>
+            <span className="res-range-hint" style={{ fontSize: 10 }}>0~10</span>
           </div>
           <div className="resource-val-row">
             <span className="resource-value">{state.resources.military}</span>

@@ -12,8 +12,8 @@
       "addFlags": ["decree_audited_all"]
     },
     "perTurnEffects": {},
-    "backlashWarning": "厂卫借旨稽查六部，东林清流痛斥「厂卫干政」。",
-    "desc": "命锦衣卫与东厂联合封查太仓、兵部与地方底账。立即揭开前期核心迷雾，并大幅压低 12% 官僚贪墨损耗。"
+    "backlashWarning": "东林清流痛斥厂卫干政。",
+    "desc": "封查太仓与地方底账，立即揭开前期迷雾并压低 12% 贪墨损耗。"
   },
   {
     "id": "decree_land_survey",
@@ -27,8 +27,8 @@
       "scheduleTriggers": [{ "triggerId": "trig_land_survey_revolt", "delayTurns": 2 }]
     },
     "perTurnEffects": { "budget": 2 },
-    "backlashWarning": "直刺江南士绅与藩王隐田命门，2 回合后必遭联手反扑。",
-    "desc": "效张居正旧法，派御史清丈天下豪强与宗室隐匿田亩。每回合稳定增加国库收入，但将极大激怒既得利益集团。"
+    "backlashWarning": "触动士绅与宗室隐田，2 季后反扑。",
+    "desc": "清丈天下豪强与藩王隐田，每季稳增国库收入。"
   },
   {
     "id": "decree_sea_trade",
@@ -41,8 +41,8 @@
       "addFlags": ["decree_sea_trade_active"]
     },
     "perTurnEffects": { "budget": 2 },
-    "backlashWarning": "守旧礼法派斥责「违背祖制海禁、与民争利」。",
-    "desc": "开放闽粤海港抽分市舶银，改堵为疏以充军饷。每回合稳定增加国库，显著提升务实倾向。"
+    "backlashWarning": "礼法派指责违背祖制海禁。",
+    "desc": "开放闽粤市舶抽税，每季稳定增收国库。"
   },
   {
     "id": "decree_clan_loan",
@@ -56,8 +56,8 @@
       "addFlags": ["forced_clan_loan"]
     },
     "perTurnEffects": {},
-    "backlashWarning": "京师勋戚与宗室藩王怨声载道，内宫离心。",
-    "desc": "以社稷存亡为名，责令京师外戚与诸王按品级强行认购「助饷国债」。立刻充盈国库，但令皇室宗亲离心。"
+    "backlashWarning": "京师勋戚与宗室极度不满。",
+    "desc": "责令外戚诸王强购助饷国债，立充国库现银。"
   },
   {
     "id": "decree_reform_salt",
@@ -71,8 +71,8 @@
       "addFlags": ["salt_reformed"]
     },
     "perTurnEffects": { "budget": 1 },
-    "backlashWarning": "斩断江南盐商与官场输送链，文官集团暗中掣肘。",
-    "desc": "废除积弊已久的纲盐旧例，改为现银票盐。永久降低 10% 官僚贪墨率，并每回合增加国库余银。"
+    "backlashWarning": "断江南官商财路，文官掣肘。",
+    "desc": "废纲盐改票盐，永久降 10% 贪墨并每季增收。"
   },
   {
     "id": "decree_tax_commerce",
@@ -86,8 +86,8 @@
       "scheduleTriggers": [{ "triggerId": "trig_merchant_boycott", "delayTurns": 2 }]
     },
     "perTurnEffects": { "budget": 2 },
-    "backlashWarning": "向豪商士绅抽税将引发江南商帮抵制与舆论攻讦。",
-    "desc": "打破「免征商税、独苦农夫」积弊，于运河钞关与丝瓷大坊按额抽商税，大幅拓宽长效财源。"
+    "backlashWarning": "江南商帮恐联手罢市抵制。",
+    "desc": "于运河钞关向丝瓷豪商抽税，大拓长效财源。"
   },
   {
     "id": "decree_confiscate_corrupt",
@@ -102,8 +102,8 @@
       "addFlags": ["purged_capital_corrupt"]
     },
     "perTurnEffects": {},
-    "backlashWarning": "朝堂人人自危，东林与勋戚恐暗中串联抗旨。",
-    "desc": "凭东厂黑名单连夜查抄京师十家贪腐大员宅邸，立得巨额现银并压低贪墨率，然百官震恐离心。"
+    "backlashWarning": "百官人人自危，东林勋戚离心。",
+    "desc": "连夜查抄十家京师贪官，立得巨款并降贪墨。"
   },
   {
     "id": "decree_new_army",
@@ -117,8 +117,8 @@
       "addFlags": ["new_army_active"]
     },
     "perTurnEffects": { "liaodong": 5, "zhongyuan": 5 },
-    "backlashWarning": "初期耗费现银甚巨，若国库吃紧易引发欠饷。",
-    "desc": "聘西人汤若望铸造红夷大炮与精良鸟铳，整编勇卫营。大幅提升军备战力，并每回合稳固双线防务。"
+    "backlashWarning": "初期烧银较重。",
+    "desc": "铸红夷大炮整编勇卫营，立升军备并每季稳固双线。"
   },
   {
     "id": "decree_fortify_passes",
@@ -131,8 +131,8 @@
       "addFlags": ["passes_fortified"]
     },
     "perTurnEffects": { "zhongyuan": 4 },
-    "backlashWarning": "筑城修隘耗银不菲，主战清流指责「徒知死守」。",
-    "desc": "抢修居庸关、宁武关与山海关瓮城炮台，囤积火药滚木，大幅延缓闯军与清军推进速度。"
+    "backlashWarning": "修城耗银，主战派颇有微词。",
+    "desc": "抢修居庸、宁武与山海炮台，大幅迟滞敌军推进。"
   },
   {
     "id": "decree_western_cannons",
@@ -147,8 +147,8 @@
       "addFlags": ["western_cannons_active"]
     },
     "perTurnEffects": { "liaodong": 4 },
-    "backlashWarning": "礼部守旧派痛斥「借夷兵守中华，有失天朝体统」。",
-    "desc": "自澳门重金聘请葡人炮手与工匠北上协防九门与山海关，立增重炮火力与双线防务。"
+    "backlashWarning": "守旧礼官斥责「借夷守华」。",
+    "desc": "重金聘澳门葡人炮手协防九门与山海关。"
   },
   {
     "id": "decree_amnesty_rebels",
@@ -162,8 +162,8 @@
       "addFlags": ["amnesty_active"]
     },
     "perTurnEffects": { "zhongyuan": 6 },
-    "backlashWarning": "边镇主战武将认为朝廷「姑息乱贼」。",
-    "desc": "发官仓耕牛种子，许胁从流民归农免赋三年，釜底抽薪瓦解流寇兵源。每回合强力稳固中原战线。"
+    "backlashWarning": "主战武将不满「姑息乱贼」。",
+    "desc": "许胁从流民归农免赋，瓦解闯军兵源、稳固中原。"
   },
   {
     "id": "decree_plague_quarantine",
@@ -177,8 +177,8 @@
       "addFlags": ["plague_controlled"]
     },
     "perTurnEffects": {},
-    "backlashWarning": "封坊隔离与官派太医耗费银两，部分坊市商户抱怨停业。",
-    "desc": "严令顺天府封控疫坊、焚毁秽物、官仓免费煎药施粥。有效压制崇祯十六年京师大疫造成的军民减员。"
+    "backlashWarning": "封坊停市令商户略有怨言。",
+    "desc": "封控疫坊焚秽施药，遏止京师大疫、恢复民心龙体。"
   },
   {
     "id": "decree_imperial_guard",
@@ -192,8 +192,8 @@
       "addFlags": ["imperial_guard_active"]
     },
     "perTurnEffects": {},
-    "backlashWarning": "耗费太仓现银，清流讥讽天子「以兵威慑百官」。",
-    "desc": "自内廷抽调精锐组建御前宿卫，震慑京师宵小。迅速恢复皇家权威，避免跌入权臣架空红线。"
+    "backlashWarning": "清流讥讽天子以兵威压百官。",
+    "desc": "组建御前精锐宿卫，迅速拉回皇家权威。"
   },
   {
     "id": "decree_secret_network",
@@ -207,8 +207,8 @@
       "addFlags": ["shanxi_spies_cleared", "intel_shanxi_plot"]
     },
     "perTurnEffects": {},
-    "backlashWarning": "厂卫密查宣大各镇，边将颇感芒刺在背。",
-    "desc": "遣锦衣卫精干校尉潜入大同、宣府与太原，揪出大顺细作并核实晋北诸镇虚实，防止城破前夕开城投降。"
+    "backlashWarning": "边镇武将深感芒刺在背。",
+    "desc": "潜入大同宣府清剿大顺细作，防守将开城献降。"
   },
   {
     "id": "decree_self_blame",
@@ -222,8 +222,8 @@
       "addFlags": ["issued_self_blame"]
     },
     "perTurnEffects": {},
-    "backlashWarning": "天子自贬折损威严，强硬主战派暗叹皇权示弱。",
-    "desc": "御笔亲书罪己诏布告天下，痛陈用人失察与加派之过，迅速挽回士林清议与京畿民心。"
+    "backlashWarning": "折损皇权威严，主战派寒心。",
+    "desc": "亲书罪己诏痛陈失察，大幅挽回民心与清流好感。"
   },
   {
     "id": "decree_personal_command",
@@ -240,7 +240,7 @@
       "addFlags": ["emperor_personal_command"]
     },
     "perTurnEffects": {},
-    "backlashWarning": "龙体劳顿剧损心神，文官群臣跪谏「万乘之尊不可轻涉险地」。",
-    "desc": "效明成祖朱棣旧事，天子披甲登城誓师，极大提振六军士气与双线防务，为甲申终局反攻奠基。"
+    "backlashWarning": "劳顿剧损龙体，文官跪谏阻拦。",
+    "desc": "天子披甲登城誓师，大幅提振六军与双线战力。"
   }
 ]

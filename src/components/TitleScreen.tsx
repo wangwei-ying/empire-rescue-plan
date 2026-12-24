@@ -59,7 +59,7 @@ export function TitleScreen() {
                 className="primary-seal-btn title-primary-btn"
                 onClick={startFreshCampaign}
               >
-                <Play size={16} /> 登极临朝 · 开启大明崇祯 8 回合完整战役
+                <Play size={16} /> 登极临朝 · 开启崇祯八季战役
               </button>
             )}
           </div>

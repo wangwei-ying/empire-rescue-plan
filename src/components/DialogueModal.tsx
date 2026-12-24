@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { CheckCircle2, Lock, Sparkles } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { CheckCircle2, ChevronDown, ChevronUp, Lock, Sparkles } from 'lucide-react'
 import { PORTRAIT_MAP } from '../assets/portraits'
 import { evaluateCondition } from '../engine/condition'
 import { formatQualitativeImpacts } from '../engine/effects'
@@ -12,8 +12,10 @@ export function DialogueModal() {
   const chooseDialogueOption = useGameStore((s) => s.chooseDialogueOption)
   const closeDialogue = useGameStore((s) => s.closeDialogue)
   const transcriptEndRef = useRef<HTMLDivElement | null>(null)
+  const [showHistoryMobile, setShowHistoryMobile] = useState(false)
 
   useEffect(() => {
+    setShowHistoryMobile(false)
     transcriptEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }, [activeDialogue?.transcript.length, activeDialogue?.isFinished])
 
@@ -35,6 +37,8 @@ export function DialogueModal() {
       )
     : []
 
+  const historyCount = Math.max(0, activeDialogue.transcript.length - 1)
+
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={node.title}>
       <div className="dialogue-modal">
@@ -46,9 +50,11 @@ export function DialogueModal() {
               <div style={{ padding: 24, color: '#58483a' }}>{speaker?.name}</div>
             )}
           </div>
-          <h3 className="speaker-name">{speaker?.name ?? step.speaker}</h3>
-          <div className="speaker-title">{speaker?.title}</div>
-          <span className="mood-pill">神态：{step.moodLabel}</span>
+          <div className="speaker-meta-wrap">
+            <h3 className="speaker-name">{speaker?.name ?? step.speaker}</h3>
+            <div className="speaker-title">{speaker?.title}</div>
+            <span className="mood-pill">神态：{step.moodLabel}</span>
+          </div>
           {speaker?.bio && <p className="speaker-bio">{speaker.bio}</p>}
         </aside>
 
@@ -58,13 +64,31 @@ export function DialogueModal() {
             <h2 className="dialogue-title">{node.title}</h2>
           </div>
 
-          {/* Suzerain-style scrollable court transcript */}
-          <div className="transcript-scroll" aria-label="朝堂对答实录">
+          {historyCount > 0 && (
+            <button
+              type="button"
+              className="mobile-history-toggle"
+              onClick={() => setShowHistoryMobile((v) => !v)}
+            >
+              {showHistoryMobile ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+              {showHistoryMobile ? '收起前文对答' : `查看前文对答（${historyCount} 条）`}
+            </button>
+          )}
+
+          {/* Scrollable court transcript (compact on mobile by collapsing older lines) */}
+          <div
+            className={`transcript-scroll ${showHistoryMobile ? 'mobile-expanded' : ''}`}
+            aria-label="朝堂对答实录"
+          >
             {activeDialogue.transcript.map((entry, idx) => {
               const isLatest = idx === activeDialogue.transcript.length - 1
+              const hiddenOnMobile = !isLatest && !showHistoryMobile
               if (entry.kind === 'player') {
                 return (
-                  <div key={idx} className="transcript-entry player">
+                  <div
+                    key={idx}
+                    className={`transcript-entry player ${hiddenOnMobile ? 'mobile-folded' : ''}`}
+                  >
                     <div className="transcript-speaker">御前圣言</div>
                     <div className="transcript-text">{entry.text}</div>
                   </div>
@@ -72,7 +96,10 @@ export function DialogueModal() {
               }
               if (entry.kind === 'narration') {
                 return (
-                  <div key={idx} className="transcript-entry narration">
+                  <div
+                    key={idx}
+                    className={`transcript-entry narration ${hiddenOnMobile ? 'mobile-folded' : ''}`}
+                  >
                     <div className="transcript-text">{entry.text}</div>
                   </div>
                 )
@@ -80,7 +107,7 @@ export function DialogueModal() {
               return (
                 <div
                   key={idx}
-                  className={`transcript-entry npc ${isLatest ? 'latest' : ''}`}
+                  className={`transcript-entry npc ${isLatest ? 'latest' : ''} ${hiddenOnMobile ? 'mobile-folded' : ''}`}
                 >
                   <div className="transcript-speaker">
                     <span>{entry.speakerName}</span>

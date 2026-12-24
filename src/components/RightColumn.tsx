@@ -28,12 +28,15 @@ function formatPerTurnYield(d: Decree): string | null {
   return items.length > 0 ? items.join(' · ') : null
 }
 
-export function RightColumn() {
+export function RightColumn({ forcedTab }: { forcedTab?: 'decrees' | 'factions' }) {
   const pack = useGameStore((s) => s.pack)
   const state = useGameStore((s) => s.state)
   const enactDecree = useGameStore((s) => s.enactDecree)
-  const [tab, setTab] = useState<'decrees' | 'factions'>('decrees')
+  const [internalTab, setInternalTab] = useState<'decrees' | 'factions'>('decrees')
   const [category, setCategory] = useState<'all' | DecreeCategory>('all')
+
+  const tab = forcedTab ?? internalTab
+  const setTab = (next: 'decrees' | 'factions') => setInternalTab(next)
 
   if (!pack || !state) return null
 

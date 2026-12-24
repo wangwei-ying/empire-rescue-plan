@@ -205,4 +205,28 @@ describe('Empire Rescue Plan Complete 8-Turn Campaign Engine', () => {
     expect(getFactionAttitude(15).label).toBe('怨望谋逆')
     expect(getFactionAttitude(85).label).toBe('誓死拥戴')
   })
+
+  it('honors explicit Southern Ming retreat (emperor_sailed_south) over ending_zhongxing even with strong stats', () => {
+    let state = createInitialGameState(mingChongzhenPack)
+    state = {
+      ...state,
+      turn: 8,
+      flags: [...state.flags, 'emperor_sailed_south'],
+      resources: {
+        ...state.resources,
+        budget: 10,
+        authority: 10,
+        stability: 90,
+        sanity: 85,
+      },
+      frontlines: {
+        ...state.frontlines,
+        liaodong: 85,
+        zhongyuan: 85,
+      },
+    }
+    const finalState = resolveTurn(state, mingChongzhenPack)
+    expect(finalState.endingId).toBe('ending_southern_ming_retreat')
+  })
 })
+
