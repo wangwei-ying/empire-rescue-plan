@@ -57,8 +57,8 @@ export function MapStage() {
         </div>
       </div>
 
-      {/* 8-Season Jiashen Countdown Timeline */}
-      <div className="season-timeline" aria-label="甲申八季倒计时">
+      {/* 8-Season Timeline — future chapters remain sealed */}
+      <div className="season-timeline" aria-label="八季时局">
         {pack.config.turnTitles.map((title, idx) => {
           const turnNum = idx + 1
           const status =
@@ -67,10 +67,11 @@ export function MapStage() {
               : turnNum === state.turn
                 ? 'current'
                 : 'future'
+          const displayTitle = status === 'future' ? '未启' : title
           return (
             <div key={turnNum} className={`timeline-step ${status}`}>
               <span className="timeline-dot">{turnNum}</span>
-              <span className="timeline-name">{title}</span>
+              <span className="timeline-name">{displayTitle}</span>
             </div>
           )
         })}

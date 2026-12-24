@@ -178,7 +178,7 @@
     },
     "perTurnEffects": {},
     "backlashWarning": "封坊停市令商户略有怨言。",
-    "desc": "封控疫坊焚秽施药，遏止京师大疫、恢复民心龙体。"
+    "desc": "设官办疫坊焚秽施药、整肃药市，遏止时疫并安抚民心龙体。"
   },
   {
     "id": "decree_imperial_guard",
@@ -197,18 +197,18 @@
   },
   {
     "id": "decree_secret_network",
-    "name": "晋北密探清奸诏",
+    "name": "三关密探清奸诏",
     "category": "secret",
     "cost": { "authority": 2, "budget": 1 },
     "immediateEffects": {
       "auditKeys": ["shanxi_loyalty", "liaodong_troops"],
       "factions": { "eunuch": 12, "military": -6 },
       "compass": { "central": 1 },
-      "addFlags": ["shanxi_spies_cleared", "intel_shanxi_plot"]
+      "addFlags": ["shanxi_spies_cleared", "intel_shanxi_plot", "intel_shanxi_verified"]
     },
     "perTurnEffects": {},
     "backlashWarning": "边镇武将深感芒刺在背。",
-    "desc": "潜入大同宣府清剿大顺细作，防守将开城献降。"
+    "desc": "遣锦衣卫暗桩布防大同宣府，严查流寇细作渗透边镇。"
   },
   {
     "id": "decree_self_blame",

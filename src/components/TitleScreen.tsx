@@ -28,8 +28,8 @@ export function TitleScreen() {
           </div>
 
           <p className="title-quote">
-            「辽东八旗压境，中原闯贼势大，京师鼠疫暗伏，太仓真假难辨。<br />
-            自崇祯十五年冬至甲申三月——八季倒计时内，你能否劈开必死之局？」
+            「辽东八旗压境，中原流寇势大，太仓真假难辨，满朝党争不休。<br />
+            自崇祯十五年冬起——八季风云之内，你能否在迷雾中劈开死局？」
           </p>
 
           <div className="title-cta-row">
@@ -68,22 +68,22 @@ export function TitleScreen() {
             <div className="pillar-card">
               <Eye size={16} color="#c39a54" />
               <div>
-                <strong>信息迷雾 · 交叉比对</strong>
-                <p>官报粉饰、清议护短、东厂偏执。核实真账与密档方能解锁朝堂破局杀招。</p>
+                <strong>信息迷雾 · 虚实难辨</strong>
+                <p>官报粉饰、清议护短、东厂偏执。没有提示与正确答案，真假全凭圣心交叉印证。</p>
               </div>
             </div>
             <div className="pillar-card">
               <Flame size={16} color="#c4372c" />
               <div>
-                <strong>必议不耗精力 · 燃命自愿微操</strong>
-                <p>必议国事与奏折随时可决；额外精力用于选做密查，想多线兼顾时才自愿燃命。</p>
+                <strong>朝堂博弈 · 燃命自决</strong>
+                <p>必议国事与奏折随时可决；额外精力用于密查暗访，真要多线兼顾时方可自愿燃命。</p>
               </div>
             </div>
             <div className="pillar-card">
               <Compass size={16} color="#5ba492" />
               <div>
-                <strong>暗雷延迟引爆 · 六大历史结局</strong>
-                <p>每个决策写入暗雷库在 1~2 回合后反噬，最终定格中兴、南渡、傀儡或煤山。</p>
+                <strong>前朝余波 · 六大终局</strong>
+                <p>每一道朱批与密旨都会在数季后泛起暗涌，最终定格截然不同的大明春秋。</p>
               </div>
             </div>
           </div>
@@ -93,12 +93,12 @@ export function TitleScreen() {
         <aside className="title-showcase">
           <div className="scenario-card active">
             <div className="scenario-card-top">
-              <span className="scenario-badge live">完整版 · 8 回合</span>
-              <span className="scenario-meta">32 场朝堂交锋 · 16 道诏书 · 6 大结局</span>
+              <span className="scenario-badge live">完整版 · 8 季春秋</span>
+              <span className="scenario-meta">32 场朝堂交锋 · 16 道诏书 · 多线终局</span>
             </div>
             <h2>首期剧本：大明 · 崇祯（1642–1644）</h2>
             <p>
-              从太仓迷雾、潼关血战、京师大疫一路鏖战至宁武关与北京九门决战，亲手书写大明最后八季春秋。
+              内阁哭穷、边将要饷、流民叩关、厂卫密呈——在这座真假难辨的紫禁城里，亲手书写大明最后八季命运。
             </p>
             <div className="cast-strip" aria-label="核心登场历史人物">
               {[

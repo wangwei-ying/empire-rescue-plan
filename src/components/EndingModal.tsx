@@ -71,7 +71,7 @@ export function EndingModal() {
               <div className="ledger-row"><span>官僚贪墨损耗率</span><strong>{state.corruption}%</strong></div>
               <div className="ledger-row"><span>辽东防线 / 中原防线</span><strong>{state.frontlines.liaodong}% / {state.frontlines.zhongyuan}%</strong></div>
               <div className="ledger-row"><span>已颁布《皇家诏书》</span><strong>{state.activeDecrees.length} 道</strong></div>
-              <div className="ledger-row"><span>已引爆延迟暗雷</span><strong>{state.triggeredIds.length} 起</strong></div>
+              <div className="ledger-row"><span>前事余波骤变</span><strong>{state.triggeredIds.length} 起</strong></div>
             </div>
           </div>
 

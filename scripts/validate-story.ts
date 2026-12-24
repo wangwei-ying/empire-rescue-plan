@@ -29,6 +29,15 @@ for (const node of pack.nodes) {
       errors.push(`[Node ${node.id}] Invalid entryStep "${entry.stepId}"`)
     }
   }
+  if (
+    !node.mandatory &&
+    (node.type === 'secret' || node.type === 'visit') &&
+    node.steps.every((s) => s.choices.length <= 1)
+  ) {
+    errors.push(
+      `[Node ${node.id}] Optional ${node.type} node has only 1 choice per step (no real dilemma)`,
+    )
+  }
   for (const step of node.steps) {
     if (!characterIds.has(step.speaker)) {
       errors.push(`[Node ${node.id}/${step.stepId}] Unknown speaker "${step.speaker}"`)
@@ -40,6 +49,11 @@ for (const node of pack.nodes) {
       )
     }
     for (const choice of step.choices) {
+      if (choice.lockedBehavior === 'disable' || choice.lockedHint) {
+        errors.push(
+          `[Node ${node.id}/${step.stepId}/${choice.id}] Contains spoiler lockedBehavior="disable" or lockedHint`,
+        )
+      }
       if (choice.nextStep !== 'END' && !stepIds.has(choice.nextStep)) {
         errors.push(
           `[Node ${node.id}/${step.stepId}/${choice.id}] Invalid nextStep "${choice.nextStep}"`,

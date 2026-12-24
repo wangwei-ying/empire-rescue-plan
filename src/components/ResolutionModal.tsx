@@ -20,10 +20,10 @@ export function ResolutionModal() {
         <header className="newspaper-masthead">
           <div>
             <h2 className="masthead-title" style={{ fontSize: 21 }}>
-              {r.dateLabel} · 季末结算与暗雷检定
+              {r.dateLabel} · 季末实录与时局推演
             </h2>
             <div className="masthead-sub">
-              户部结算实收、边镇战线演化及前期决策延迟后果清算
+              户部结算实收、边镇战线演化及前事余波
             </div>
           </div>
           <div className="imperial-seal" style={{ width: 40, height: 40, fontSize: 13 }}>
@@ -97,11 +97,11 @@ export function ResolutionModal() {
             </div>
           </div>
 
-          {/* 延迟暗雷引爆 */}
+          {/* 前事余波 */}
           {r.triggeredEvents.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--cinnabar)', display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Flame size={16} /> 暗雷引爆 · 蝴蝶效应清算（{r.triggeredEvents.length} 项）
+                <Flame size={16} /> 时局骤变 · 前事余波（{r.triggeredEvents.length} 项）
               </div>
               {r.triggeredEvents.map((ev) => {
                 const tags = formatVisibleEffectTags(ev.effects)
@@ -127,7 +127,7 @@ export function ResolutionModal() {
           ) : (
             <div className="ledger-box" style={{ background: 'rgba(47, 97, 86, 0.08)' }}>
               <div style={{ fontSize: 13, color: 'var(--jade)', fontWeight: 600 }}>
-                本季未触发延迟暗雷——但过往埋下的政治伏笔，仍可能在未来回合骤然爆发。
+                本季末暂未传出急变——然而紫禁城外的暗流，往往在数月之后才真正浮出水面。
               </div>
             </div>
           )}

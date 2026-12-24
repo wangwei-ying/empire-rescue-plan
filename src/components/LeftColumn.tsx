@@ -3,15 +3,20 @@ import { getMemorialsForTurn } from '../engine/scenarioLoader'
 import { useGameStore } from '../engine/store'
 
 const INTEL_LABELS: Record<string, string> = {
-  intel_zhou_ready: '周延儒私账铁证（奉天殿破局）',
-  intel_henan_famine: '河南灾情血票真证（潼关赈剿上策）',
-  intel_wu_contact: '盛京劝降蜡丸抄本（反制吴三桂）',
-  intel_plague_truth: '外城义庄鼠疫源头（精准防疫）',
-  imperial_cannon_foundry: '京师西洋红夷炮局（宁武/九门杀器）',
-  intel_shanxi_plot: '大同宣府内奸花名册（晋北清奸）',
-  sun_ready: '孙传庭秦兵养精蓄锐',
-  wu_tamed: '吴三桂已受蜡丸震慑',
-  prince_sent_south: '东宫密遣南下南京监国',
+  zhou_file_clean: '太仓真账与苏州银号实据（已核）',
+  zhou_file_tainted: '东厂首辅密档（未经复核）',
+  intel_henan_famine: '开封府血字催税票',
+  intel_henan_deep: '京城私粮栈倒卖暗账',
+  intel_wu_verified: '盛京蜡丸密信（驿使复核）',
+  intel_wu_unverified: '盛京蜡丸抄本（刑讯口供）',
+  intel_plague_truth: '城南义庄与漕栈疫源实录',
+  intel_plague_deep: '京城药行囤积与瞒疫单',
+  imperial_cannon_foundry: '京师西洋红夷铸炮局',
+  intel_shanxi_verified: '晋北边将通敌核实名册',
+  intel_shanxi_plot: '北镇抚司晋北密档',
+  sun_ready: '秦兵养精蓄锐中',
+  wu_tamed: '吴三桂受密信掣肘',
+  prince_sent_south: '东宫已密遣南下金陵',
   ningwu_victory: '宁武关大捷 · 周遇吉健在',
   juyong_grand_victory: '居庸关大破闯军主力',
 }
@@ -156,7 +161,7 @@ export function LeftColumn() {
 
             {activeIntel.length === 0 ? (
               <div style={{ fontSize: 12, color: 'var(--ink-light-muted)', lineHeight: 1.55 }}>
-                暂未握有绝密情报。建议优先前往地图上的「密议 / 暗访」节点核实真相，解锁朝堂破局选项。
+                御案尚无核实密件。三方邸报各执一词，朝臣言辞虚实难辨，皆须圣心自行斟酌印证。
               </div>
             ) : (
               activeIntel.map(([flag, label]) => (

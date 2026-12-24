@@ -6,12 +6,90 @@ import { evaluateCondition } from '../engine/condition'
 import { useGameStore } from '../engine/store'
 import type { FactionId, NewspaperOutlet } from '../engine/schema'
 
-const FOG_DOSSIER_ITEMS = [
-  { key: 'budget', title: '太仓银库实存账目', hint: '乾清宫东厂密呈 或 《锦衣卫清查太仓诏》' },
-  { key: 'henan_famine', title: '河南蝗旱与流民真相', hint: '第 1 回合微服暗访正阳门外粥棚' },
-  { key: 'liaodong_troops', title: '关宁铁骑与盛京蜡丸', hint: '第 2 回合亲查东厂秘档库' },
-  { key: 'capital_plague', title: '京师疙瘩瘟真实疫源', hint: '第 3 回合暗访外城义庄 或 《京师防疫施药诏》' },
-  { key: 'shanxi_loyalty', title: '大同宣府内奸花名册', hint: '第 5 回合北镇抚司密查 或 《晋北密探清奸诏》' },
+const DISCOVERABLE_DOSSIER_ITEMS: Array<{
+  key: string
+  type: 'audit' | 'flag'
+  title: string
+  detail: string
+}> = [
+  {
+    key: 'budget',
+    type: 'audit',
+    title: '太仓银库实存底簿',
+    detail: '已核查户部真实出纳账册，不再受纸面亏空口径蒙蔽。',
+  },
+  {
+    key: 'zhou_file_clean',
+    type: 'flag',
+    title: '苏州银号密档（已剔除伪页）',
+    detail: '剔除了东厂夹带的攀咬伪证，仅留首辅别院与苏州票号往来实据。',
+  },
+  {
+    key: 'zhou_file_tainted',
+    type: 'flag',
+    title: '东厂急呈密档（未经复核）',
+    detail: '王承恩呈上的首辅罪证来得太快，其中数页墨迹犹新，难辨是否夹带厂卫私货。',
+  },
+  {
+    key: 'henan_famine',
+    type: 'audit',
+    title: '开封府血字催税票',
+    detail: '外城流民手中亲见的血字票据，戳穿了地方官「灾情已缓」的虚报。',
+  },
+  {
+    key: 'intel_henan_deep',
+    type: 'flag',
+    title: '京城私粮栈账目暗线',
+    detail: '暗尾税吏查获的转运账单，直指部分河南赈粮正被暗中倒卖入京城贵戚仓廪。',
+  },
+  {
+    key: 'intel_wu_verified',
+    type: 'flag',
+    title: '盛京蜡丸密信（驿使复核）',
+    detail: '经边关暗桩核实，确系皇太极旧部暗中遣使试探宁远，信中所涉辽西亲眷皆合实情。',
+  },
+  {
+    key: 'intel_wu_unverified',
+    type: 'flag',
+    title: '盛京蜡丸抄本（刑讯口供）',
+    detail: '东厂刑讯辽东行商所得密信抄本，真伪尚存一分「反间计」之疑。',
+  },
+  {
+    key: 'capital_plague',
+    type: 'audit',
+    title: '外城义庄与漕粮货栈疫源录',
+    detail: '亲查证实城南「疙瘩瘟」随运粮货栈鼠患蔓延，绝非顺天府所称偶发风寒。',
+  },
+  {
+    key: 'intel_plague_deep',
+    type: 'flag',
+    title: '顺天府瞒疫与药行囤积单',
+    detail: '查明京城几家大药行正借官府封口囤积药材抬价，背后隐见阁部胥吏身影。',
+  },
+  {
+    key: 'imperial_cannon_foundry',
+    type: 'flag',
+    title: '京师西洋红夷铸炮局',
+    detail: '西洋铸炮师已入局试铸新式佛郎机与红夷重炮，火器成军尚需时日。',
+  },
+  {
+    key: 'shanxi_loyalty',
+    type: 'audit',
+    title: '晋北边镇往来密录',
+    detail: '查获大同、宣府部分守备与流寇细作私通书信，真伪名单交错难辨。',
+  },
+  {
+    key: 'intel_shanxi_verified',
+    type: 'flag',
+    title: '三关内应核实名册',
+    detail: '经锦衣卫暗桩两路交叉核验，已区分确凿内应与被诬陷的边将。',
+  },
+  {
+    key: 'prince_sent_south',
+    type: 'flag',
+    title: '东宫南下密诏',
+    detail: '已秘密遣护卫护送太子南下金陵，留存大明宗庙后手。',
+  },
 ]
 
 export function DossierModal() {
@@ -40,6 +118,12 @@ export function DossierModal() {
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x))
 
+  const discoveredItems = DISCOVERABLE_DOSSIER_ITEMS.filter((item) =>
+    item.type === 'audit'
+      ? state.auditedKeys.includes(item.key)
+      : state.flags.includes(item.key),
+  )
+
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="御前典籍与人物档案库">
       <div className="resolution-modal paper-surface" style={{ width: 'min(920px, 95vw)' }}>
@@ -50,7 +134,7 @@ export function DossierModal() {
               御前典籍档案库
             </h2>
             <div className="masthead-sub">
-              朝臣列传（11 人） · 历期三方邸报合集 · 信息迷雾核查总览
+              朝臣列传（11 人） · 历期三方邸报合集 · 御案亲历密档
             </div>
           </div>
           <button
@@ -87,7 +171,7 @@ export function DossierModal() {
             className={`dossier-tab-btn ${tab === 'fog' ? 'active' : ''}`}
             onClick={() => setTab('fog')}
           >
-            <Eye size={14} /> 信息迷雾进度 ({state.auditedKeys.length}/{FOG_DOSSIER_ITEMS.length})
+            <Eye size={14} /> 御前密档 ({discoveredItems.length})
           </button>
         </div>
 
@@ -159,40 +243,32 @@ export function DossierModal() {
 
           {tab === 'fog' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {FOG_DOSSIER_ITEMS.map((item) => {
-                const verified = state.auditedKeys.includes(item.key)
-                const fogReport = state.fogReports[item.key]
-                return (
+              {discoveredItems.length === 0 ? (
+                <div className="ledger-box">
+                  <div style={{ fontSize: 13.5, color: 'var(--ink-secondary)', lineHeight: 1.7 }}>
+                    御案密档尚空。朝臣奏对、三方邸报与私下查访中的矛盾之处，须由圣心自行比对辨析；唯有经手查获或核实的密件，方会录于此卷。
+                  </div>
+                </div>
+              ) : (
+                discoveredItems.map((item) => (
                   <div
                     key={item.key}
                     className="ledger-box"
-                    style={{
-                      borderLeft: verified
-                        ? '4px solid var(--jade)'
-                        : '4px dashed var(--gold-dim)',
-                    }}
+                    style={{ borderLeft: '4px solid var(--jade)' }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <strong style={{ fontSize: 14.5 }}>{item.title}</strong>
-                      <span className={`effect-tag ${verified ? 'positive' : 'neutral'}`}>
-                        {verified ? (
-                          <>
-                            <CheckCircle2 size={11} style={{ verticalAlign: '-1px', marginRight: 3 }} />
-                            已核实真相
-                          </>
-                        ) : (
-                          '迷雾笼罩'
-                        )}
+                      <span className="effect-tag positive">
+                        <CheckCircle2 size={11} style={{ verticalAlign: '-1px', marginRight: 3 }} />
+                        在案密件
                       </span>
                     </div>
-                    <div style={{ fontSize: 12.5, color: 'var(--ink-secondary)' }}>
-                      {verified
-                        ? '此项情报已揭穿纸面虚报，并在相关朝堂节点中解锁破局选项。'
-                        : `纸面口径：${fogReport?.reportedDisplay ?? '语焉不详'} — 线索提示：${item.hint}`}
+                    <div style={{ fontSize: 12.5, color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
+                      {item.detail}
                     </div>
                   </div>
-                )
-              })}
+                ))
+              )}
             </div>
           )}
         </div>

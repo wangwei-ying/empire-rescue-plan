@@ -18,7 +18,7 @@ export function ChronicleModal() {
               《崇祯实录》起居注
             </h2>
             <div className="masthead-sub">
-              记录御前每一道朱批、密议、诏书与延迟引爆的暗雷
+              记录御前每一道朱批、密议、诏书与前事余波
             </div>
           </div>
           <button

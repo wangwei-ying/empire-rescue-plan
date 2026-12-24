@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CheckCircle2, ChevronDown, ChevronUp, Lock, Sparkles } from 'lucide-react'
+import { CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react'
 import { PORTRAIT_MAP } from '../assets/portraits'
 import { evaluateCondition } from '../engine/condition'
 import { formatQualitativeImpacts } from '../engine/effects'
@@ -160,45 +160,26 @@ export function DialogueModal() {
             <div className="choices-stack">
               {step.choices.map((choice) => {
                 const unlocked = evaluateCondition(state, choice.condition)
-                if (!unlocked && choice.lockedBehavior === 'hide') {
+                if (!unlocked) {
                   return null
                 }
-                const isIntelChoice =
-                  Boolean(choice.condition?.requiredFlags?.length) && unlocked
 
                 return (
                   <button
                     key={choice.id}
                     id={`choice-${choice.id}`}
                     type="button"
-                    disabled={!unlocked}
-                    className={`choice-card ${!unlocked ? 'locked' : ''} ${isIntelChoice ? 'intel-choice' : ''}`}
+                    className="choice-card"
                     onClick={() => chooseDialogueOption(choice)}
                   >
                     <div className="choice-top">
-                      <span className="choice-text">
-                        {isIntelChoice && (
-                          <Sparkles
-                            size={14}
-                            color="#2f6156"
-                            style={{ verticalAlign: '-2px', marginRight: 5 }}
-                          />
-                        )}
-                        {choice.text}
-                      </span>
+                      <span className="choice-text">{choice.text}</span>
                       {choice.toneTag && (
                         <span className="tone-tag">{choice.toneTag}</span>
                       )}
                     </div>
 
-                    {!unlocked && (
-                      <div className="locked-hint">
-                        <Lock size={12} />
-                        <span>{choice.lockedHint ?? '尚未满足前置条件'}</span>
-                      </div>
-                    )}
-
-                    {unlocked && isParanoid && choice.paranoiaWhisper && (
+                    {isParanoid && choice.paranoiaWhisper && (
                       <div className="paranoia-whisper">{choice.paranoiaWhisper}</div>
                     )}
                   </button>

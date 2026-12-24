@@ -98,7 +98,7 @@ export const DialogueChoiceSchema = z.object({
   text: z.string(),
   toneTag: z.string().optional(),
   condition: ConditionSchema.optional(),
-  lockedBehavior: z.enum(['hide', 'disable']).default('disable'),
+  lockedBehavior: z.enum(['hide', 'disable']).default('hide'),
   lockedHint: z.string().optional(),
   paranoiaWhisper: z.string().optional(),
   effects: EffectPayloadSchema.default({}),

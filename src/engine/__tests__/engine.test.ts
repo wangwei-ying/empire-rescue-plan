@@ -228,5 +228,47 @@ describe('Empire Rescue Plan Complete 8-Turn Campaign Engine', () => {
     const finalState = resolveTurn(state, mingChongzhenPack)
     expect(finalState.endingId).toBe('ending_southern_ming_retreat')
   })
+
+  it('supports Suzerain contested clues (verified vs tainted) and bluffing without proof', () => {
+    // 1. No node choice anywhere exposes spoiler lockedHints or lockedBehavior=disable
+    for (const node of mingChongzhenPack.nodes) {
+      for (const step of node.steps) {
+        for (const choice of step.choices) {
+          expect(choice.lockedHint).toBeUndefined()
+          expect(choice.lockedBehavior).not.toBe('disable')
+        }
+      }
+    }
+
+    // 2. Bluffing Zhou Yanru without proof is unlocked on fresh Turn 1 state
+    const fresh = createInitialGameState(mingChongzhenPack)
+    const courtNode = mingChongzhenPack.nodes.find((n) => n.id === 't1_court_zhou')!
+    const s1Choices = courtNode.steps[0].choices
+    const bluff = s1Choices.find((c) => c.id === 'c1_court_bluff')!
+    const cleanAmbush = s1Choices.find((c) => c.id === 'c1_court_ambush')!
+    const taintedAmbush = s1Choices.find((c) => c.id === 'c1_court_ambush_tainted')!
+    expect(evaluateCondition(fresh, bluff.condition)).toBe(true)
+    expect(evaluateCondition(fresh, cleanAmbush.condition)).toBe(false)
+    expect(evaluateCondition(fresh, taintedAmbush.condition)).toBe(false)
+
+    // 3. Taking East Depot's padded file routes to s2_tainted_backfire, while stripping pages routes to s2_wang_ambush
+    const taintedState = applyEffects(fresh, findChoice('t1_wang_briefing', 'c1_reward_eunuch').effects)
+    expect(evaluateCondition(taintedState, taintedAmbush.condition)).toBe(true)
+    expect(taintedAmbush.nextStep).toBe('s2_tainted_backfire')
+
+    const cleanState = applyEffects(fresh, findChoice('t1_wang_briefing', 'c1_wang_strip_pages').effects)
+    expect(evaluateCondition(cleanState, cleanAmbush.condition)).toBe(true)
+    expect(cleanAmbush.nextStep).toBe('s2_wang_ambush')
+
+    // 4. Verified vs Unverified Wu Sangui wax letter route to different confrontations
+    const wuNode = mingChongzhenPack.nodes.find((n) => n.id === 't3_wu_ultimatum')!
+    const wuS1 = wuNode.steps[0].choices
+    const verifiedWu = applyEffects(fresh, findChoice('t2_eunuch_secret', 'c2_verify_wu_intel').effects)
+    const unverifiedWu = applyEffects(fresh, findChoice('t2_eunuch_secret', 'c2_keep_wu_intel').effects)
+    expect(evaluateCondition(verifiedWu, wuS1.find((c) => c.id === 'c3_wu_show_verified')!.condition)).toBe(true)
+    expect(evaluateCondition(unverifiedWu, wuS1.find((c) => c.id === 'c3_wu_show_unverified')!.condition)).toBe(true)
+    expect(evaluateCondition(fresh, wuS1.find((c) => c.id === 'c3_wu_bluff')!.condition)).toBe(true)
+  })
 })
+
 
