@@ -22,6 +22,9 @@ export function DialogueModal() {
   const speaker = pack.characters.find((c) => c.id === step.speaker)
   const portraitSrc = speaker ? PORTRAIT_MAP[speaker.portraitKey] : undefined
   const isParanoid = state.debuffs.includes('paranoia')
+  const outcomeTags = activeDialogue.isFinished
+    ? formatVisibleEffectTags(activeDialogue.lastEffects)
+    : []
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={node.title}>
@@ -50,10 +53,28 @@ export function DialogueModal() {
 
           {activeDialogue.isFinished ? (
             <div className="outcome-box">
-              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--jade)', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div
+                style={{
+                  fontSize: 13,
+                  fontWeight: 700,
+                  color: 'var(--jade)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                }}
+              >
                 <CheckCircle2 size={15} /> 圣裁已定
               </div>
               <p className="outcome-text">{activeDialogue.lastOutcomeText}</p>
+              {outcomeTags.length > 0 && (
+                <div className="effect-tags-row">
+                  {outcomeTags.map((t, i) => (
+                    <span key={i} className={`effect-tag ${t.tone}`}>
+                      {t.label}
+                    </span>
+                  ))}
+                </div>
+              )}
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                 <button
                   id="btn-finish-dialogue"
@@ -74,7 +95,6 @@ export function DialogueModal() {
                 }
                 const isIntelChoice =
                   Boolean(choice.condition?.requiredFlags?.length) && unlocked
-                const effectTags = formatVisibleEffectTags(choice.effects)
 
                 return (
                   <button
@@ -110,16 +130,6 @@ export function DialogueModal() {
 
                     {unlocked && isParanoid && choice.paranoiaWhisper && (
                       <div className="paranoia-whisper">{choice.paranoiaWhisper}</div>
-                    )}
-
-                    {unlocked && effectTags.length > 0 && (
-                      <div className="effect-tags-row">
-                        {effectTags.map((t, i) => (
-                          <span key={i} className={`effect-tag ${t.tone}`}>
-                            {t.label}
-                          </span>
-                        ))}
-                      </div>
                     )}
                   </button>
                 )

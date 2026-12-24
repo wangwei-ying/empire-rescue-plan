@@ -81,4 +81,20 @@ describe('Empire Rescue Plan Engine', () => {
     expect(getFactionAttitude(70).label).toBe('恭顺听命')
     expect(getFactionAttitude(90).label).toBe('誓死拥戴')
   })
+
+  it('never forces burning sanity: mandatory nodes cost 0 AP and Turn 1 ends cleanly after 1 optional node', () => {
+    const state = createInitialGameState(mingChongzhenPack)
+    expect(state.resources.actionPoints).toBe(1)
+
+    const mandatoryNodes = mingChongzhenPack.nodes.filter((n) => n.mandatory)
+    expect(mandatoryNodes.length).toBeGreaterThan(0)
+    for (const node of mandatoryNodes) {
+      expect(node.apCost).toBe(0)
+    }
+
+    const optionalNodes = mingChongzhenPack.nodes.filter((n) => !n.mandatory)
+    for (const node of optionalNodes) {
+      expect(node.apCost).toBe(1)
+    }
+  })
 })

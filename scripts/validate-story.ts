@@ -18,6 +18,11 @@ const collectProduced = (flags?: string[]) => {
 }
 
 for (const node of pack.nodes) {
+  if (node.mandatory && node.apCost > 0) {
+    errors.push(
+      `[Node ${node.id}] Mandatory node has apCost=${node.apCost} (must be 0 so players are never forced to burn sanity or soft-locked)`,
+    )
+  }
   const stepIds = new Set(node.steps.map((s) => s.stepId))
   for (const step of node.steps) {
     if (!characterIds.has(step.speaker)) {

@@ -1,6 +1,11 @@
 import { ScrollText, X } from 'lucide-react'
-import { formatVisibleEffectTags } from '../engine/effects'
 import { useGameStore } from '../engine/store'
+
+const DISPOSITION_HINTS = {
+  approve: '朱笔批红，责令有司即刻照办',
+  reject: '朱笔批驳，打回原衙门驳议',
+  table: '暂压御案，不置可否以观后效',
+} as const
 
 export function MemorialModal() {
   const pack = useGameStore((s) => s.pack)
@@ -48,35 +53,24 @@ export function MemorialModal() {
           <div className="memorial-quote">{memorial.content}</div>
 
           <div style={{ fontSize: 12.5, color: 'var(--ink-secondary)' }}>
-            请陛下朱笔裁决（批红 / 驳回 / 留中不发）：
+            请陛下朱笔裁决（批红 / 驳回 / 留中不发，后果自担）：
           </div>
 
           <div className="memorial-actions">
-            {dispositions.map(({ key, opt }) => {
-              const tags = formatVisibleEffectTags(opt.effects)
-              return (
-                <button
-                  key={key}
-                  id={`memorial-action-${key}`}
-                  type="button"
-                  className={`stamp-action-btn ${key}`}
-                  onClick={() => resolveMemorial(memorial.id, key)}
-                >
-                  <span className="stamp-title">{opt.label}</span>
-                  <div className="effect-tags-row" style={{ justifyContent: 'center' }}>
-                    {tags.length > 0 ? (
-                      tags.map((t, i) => (
-                        <span key={i} className={`effect-tag ${t.tone}`}>
-                          {t.label}
-                        </span>
-                      ))
-                    ) : (
-                      <span className="effect-tag neutral">暂不表态</span>
-                    )}
-                  </div>
-                </button>
-              )
-            })}
+            {dispositions.map(({ key, opt }) => (
+              <button
+                key={key}
+                id={`memorial-action-${key}`}
+                type="button"
+                className={`stamp-action-btn ${key}`}
+                onClick={() => resolveMemorial(memorial.id, key)}
+              >
+                <span className="stamp-title">{opt.label}</span>
+                <span style={{ fontSize: 11.5, color: 'var(--ink-secondary)', lineHeight: 1.45 }}>
+                  {DISPOSITION_HINTS[key]}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
       </div>

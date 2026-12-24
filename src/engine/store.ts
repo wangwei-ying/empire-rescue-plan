@@ -13,12 +13,13 @@ import {
 } from './schema'
 import { resolveTurn } from './turnResolver'
 
-const STORAGE_KEY = 'empire-rescue-plan:save:v1'
+const STORAGE_KEY = 'empire-rescue-plan:save:v2'
 
 export interface ActiveDialogue {
   nodeId: string
   stepId: string
   lastOutcomeText?: string
+  lastEffects?: import('./schema').EffectPayload
   isFinished?: boolean
 }
 
@@ -229,6 +230,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         activeDialogue: {
           ...activeDialogue,
           lastOutcomeText: choice.outcomeText,
+          lastEffects: choice.effects,
           isFinished: true,
         },
       })
@@ -239,6 +241,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
           nodeId: node.id,
           stepId: choice.nextStep,
           lastOutcomeText: choice.outcomeText,
+          lastEffects: choice.effects,
         },
       })
     }

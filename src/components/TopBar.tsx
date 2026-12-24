@@ -159,20 +159,23 @@ export function TopBar() {
       </div>
 
       <div className="topbar-actions">
-        <div className="vital-cluster" title={`龙体心神：${state.resources.sanity}/100（${sanityInfo.label}）`}>
+        <div
+          className="vital-cluster"
+          title={`额外精力用于地图上的「密呈 / 暗访」等选做行动（必议朝政与奏折不耗精力）。龙体心神：${state.resources.sanity}/100（${sanityInfo.label}）`}
+        >
           <div className="ap-group">
             <span className="ap-label">
-              精力 {state.resources.actionPoints} · {sanityInfo.label} ({state.resources.sanity})
+              额外精力 {state.resources.actionPoints} · {sanityInfo.label} ({state.resources.sanity})
             </span>
             <div className="ap-beads">
-              {Array.from({ length: Math.max(state.resources.maxActionPoints, state.resources.actionPoints) }).map(
-                (_, idx) => (
-                  <span
-                    key={idx}
-                    className={`ap-bead ${idx < state.resources.actionPoints ? 'filled' : ''}`}
-                  />
-                ),
-              )}
+              {Array.from({
+                length: Math.max(state.resources.maxActionPoints, state.resources.actionPoints),
+              }).map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`ap-bead ${idx < state.resources.actionPoints ? 'filled' : ''}`}
+                />
+              ))}
             </div>
           </div>
           <button
@@ -181,7 +184,7 @@ export function TopBar() {
             className="burn-btn"
             disabled={!canBurn}
             onClick={burnSanityForAP}
-            title="透支 20 点龙体/心神值，强行追加 1 点本回合行动精力（心神 ≤ 40 将触发【圣心多疑】）"
+            title="【可选微操】透支 20 点龙体/心神值，额外追加 1 点精力用于多查选做节点（不燃命也能正常过回合；心神 ≤ 40 触发【圣心多疑】）"
           >
             <Flame size={13} /> 燃命+1
           </button>

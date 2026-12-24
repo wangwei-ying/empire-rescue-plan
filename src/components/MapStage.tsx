@@ -47,10 +47,10 @@ export function MapStage() {
           <h2>
             {turnDate} · {turnTitle}
           </h2>
-          <span>点击沙盘图标议政（红标为必议要务，青标为情报密查，每次消耗 1 点精力）</span>
+          <span>红标「必议」不耗精力（每季必决）；青标「密呈/暗访」耗 1 点额外精力，可自由取舍</span>
         </div>
         <div style={{ fontSize: 12, color: 'var(--gold)' }}>
-          剩余精力：{state.resources.actionPoints}
+          额外精力：{state.resources.actionPoints}
         </div>
       </div>
 
@@ -255,11 +255,13 @@ export function MapStage() {
                   <span className={`pin-badge ${badgeKind}`}>
                     {node.mandatory
                       ? '必议'
-                      : node.type === 'secret'
-                        ? '密呈'
-                        : node.type === 'visit'
-                          ? '暗访'
-                          : '可选'}
+                      : `${
+                          node.type === 'secret'
+                            ? '密呈'
+                            : node.type === 'visit'
+                              ? '暗访'
+                              : '可选'
+                        } · ${node.apCost}精力`}
                   </span>
                 )}
               </div>
