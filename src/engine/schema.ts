@@ -128,6 +128,14 @@ export const DialogueNodeSchema = z.object({
   title: z.string(),
   summary: z.string(),
   condition: ConditionSchema.optional(),
+  entrySteps: z
+    .array(
+      z.object({
+        stepId: z.string(),
+        condition: ConditionSchema,
+      }),
+    )
+    .optional(),
   steps: z.array(DialogueStepSchema).min(1),
 })
 export type DialogueNode = z.infer<typeof DialogueNodeSchema>
@@ -347,6 +355,7 @@ export interface GameState {
   activeDecrees: string[]
   completedNodes: string[]
   resolvedMemorials: string[]
+  resolvedMemorialStamps: Record<string, string>
   scheduledTriggers: ScheduledTrigger[]
   triggeredIds: string[]
   burnCountThisTurn: number

@@ -40,7 +40,12 @@ export function NewspaperModal() {
               className={`article-col ${article.outlet === 'eunuch_intel' ? 'eunuch' : ''}`}
             >
               <div className="outlet-banner">
-                <span className="outlet-name">{article.outletName}</span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+                  <span className="outlet-name">{article.outletName}</span>
+                  {article.priority >= 10 && (
+                    <span className="reactive-news-pill">前事余波</span>
+                  )}
+                </div>
                 <span className="outlet-stance">{article.stanceLabel}</span>
               </div>
               <h3 className="article-headline">{article.headline}</h3>

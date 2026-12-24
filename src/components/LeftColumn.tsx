@@ -108,7 +108,8 @@ export function LeftColumn() {
                     <span className="memorial-title">{m.title}</span>
                     {isDone ? (
                       <span className="urgency-tag done">
-                        <CheckCircle2 size={10} style={{ verticalAlign: 'middle' }} /> 已批
+                        <CheckCircle2 size={10} style={{ verticalAlign: 'middle' }} />{' '}
+                        {state.resolvedMemorialStamps[m.id] ?? '已批'}
                       </span>
                     ) : (
                       <span className={`urgency-tag ${m.urgency}`}>

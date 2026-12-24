@@ -4,22 +4,33 @@ import { applyEffects, clamp, deriveDebuffs } from './effects'
 import {
   createInitialGameState,
   getPendingMandatoryCount,
+  resolveNodeEntryStepId,
 } from './scenarioLoader'
 import {
   RESOURCE_BOUNDS,
   type DialogueChoice,
+  type EffectPayload,
   type GameState,
   type ScenarioPack,
 } from './schema'
 import { resolveTurn } from './turnResolver'
 
-const STORAGE_KEY = 'empire-rescue-plan:save:v2'
+const STORAGE_KEY = 'empire-rescue-plan:save:v3'
+
+export interface TranscriptEntry {
+  kind: 'npc' | 'player' | 'narration'
+  speakerId?: string
+  speakerName?: string
+  moodLabel?: string
+  text: string
+}
 
 export interface ActiveDialogue {
   nodeId: string
   stepId: string
+  transcript: TranscriptEntry[]
   lastOutcomeText?: string
-  lastEffects?: import('./schema').EffectPayload
+  accumulatedEffects: EffectPayload
   isFinished?: boolean
 }
 
@@ -75,6 +86,34 @@ interface GameStore {
 
 let toastCounter = 1
 
+function mergeEffects(base: EffectPayload, add?: EffectPayload): EffectPayload {
+  if (!add) return base
+  const sum = (a?: number, b?: number) => {
+    const val = (a ?? 0) + (b ?? 0)
+    return val === 0 ? undefined : val
+  }
+  const mergedAudit = Array.from(
+    new Set([...(base.auditKeys ?? []), ...(add.auditKeys ?? [])]),
+  )
+  const mergedFlags = Array.from(
+    new Set([...(base.addFlags ?? []), ...(add.addFlags ?? [])]),
+  )
+  return {
+    budget: sum(base.budget, add.budget),
+    authority: sum(base.authority, add.authority),
+    stability: sum(base.stability, add.stability),
+    military: sum(base.military, add.military),
+    sanity: sum(base.sanity, add.sanity),
+    corruption: sum(base.corruption, add.corruption),
+    frontlines: {
+      liaodong: sum(base.frontlines?.liaodong, add.frontlines?.liaodong),
+      zhongyuan: sum(base.frontlines?.zhongyuan, add.frontlines?.zhongyuan),
+    },
+    auditKeys: mergedAudit.length > 0 ? mergedAudit : undefined,
+    addFlags: mergedFlags.length > 0 ? mergedFlags : undefined,
+  }
+}
+
 function saveToStorage(state: GameState) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
@@ -88,7 +127,12 @@ function loadFromStorage(scenarioId: string): GameState | null {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw) as GameState
-    if (parsed && parsed.scenarioId === scenarioId && typeof parsed.turn === 'number') {
+    if (
+      parsed &&
+      parsed.scenarioId === scenarioId &&
+      typeof parsed.turn === 'number' &&
+      parsed.resolvedMemorialStamps
+    ) {
       return parsed
     }
     return null
@@ -165,13 +209,19 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({
         toast: {
           id: ++toastCounter,
-          title: '精力不足',
-          detail: '本回合精力已耗尽，可点击顶部「燃命批阅」透支龙体追加 1 点精力。',
+          title: '额外精力不足',
+          detail:
+            '本回合额外精力已用完。必议朝政与奏折无需精力；若想追加探索此选做节点，可自愿点击顶部「燃命+1」。',
           tone: 'warning',
         },
       })
       return
     }
+
+    const entryStepId = resolveNodeEntryStepId(state, node)
+    const firstStep =
+      node.steps.find((s) => s.stepId === entryStepId) ?? node.steps[0]
+    const speaker = pack.characters.find((c) => c.id === firstStep.speaker)
 
     const nextState: GameState = {
       ...state,
@@ -185,7 +235,17 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state: nextState,
       activeDialogue: {
         nodeId: node.id,
-        stepId: node.steps[0].stepId,
+        stepId: firstStep.stepId,
+        transcript: [
+          {
+            kind: 'npc',
+            speakerId: firstStep.speaker,
+            speakerName: speaker?.name ?? firstStep.speaker,
+            moodLabel: firstStep.moodLabel,
+            text: firstStep.text,
+          },
+        ],
+        accumulatedEffects: {},
       },
     })
   },
@@ -199,11 +259,30 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!node) return
 
     let nextState = applyEffects(state, choice.effects)
+    const accumulatedEffects = mergeEffects(
+      activeDialogue.accumulatedEffects,
+      choice.effects,
+    )
     const dateLabel =
       pack.config.turnDates[state.turn - 1] ?? `第 ${state.turn} 回合`
 
+    const nextTranscript: TranscriptEntry[] = [
+      ...activeDialogue.transcript,
+      {
+        kind: 'player',
+        speakerName: '朕（圣裁）',
+        text: choice.text,
+      },
+    ]
+
     const isEndingNode = choice.nextStep === 'END'
     if (isEndingNode) {
+      if (choice.outcomeText) {
+        nextTranscript.push({
+          kind: 'narration',
+          text: choice.outcomeText,
+        })
+      }
       nextState = {
         ...nextState,
         completedNodes: [...nextState.completedNodes, node.id],
@@ -218,33 +297,55 @@ export const useGameStore = create<GameStore>((set, get) => ({
           },
         ],
       }
+      saveToStorage(nextState)
+
+      if (!choice.outcomeText) {
+        set({ state: nextState, activeDialogue: null })
+      } else {
+        set({
+          state: nextState,
+          activeDialogue: {
+            ...activeDialogue,
+            transcript: nextTranscript,
+            lastOutcomeText: choice.outcomeText,
+            accumulatedEffects,
+            isFinished: true,
+          },
+        })
+      }
+      return
+    }
+
+    // Multi-round dialogue progression!
+    if (choice.outcomeText) {
+      nextTranscript.push({
+        kind: 'narration',
+        text: choice.outcomeText,
+      })
+    }
+    const nextStepObj = node.steps.find((s) => s.stepId === choice.nextStep)
+    if (nextStepObj) {
+      const nextSpeaker = pack.characters.find((c) => c.id === nextStepObj.speaker)
+      nextTranscript.push({
+        kind: 'npc',
+        speakerId: nextStepObj.speaker,
+        speakerName: nextSpeaker?.name ?? nextStepObj.speaker,
+        moodLabel: nextStepObj.moodLabel,
+        text: nextStepObj.text,
+      })
     }
 
     saveToStorage(nextState)
-
-    if (isEndingNode && !choice.outcomeText) {
-      set({ state: nextState, activeDialogue: null })
-    } else if (isEndingNode) {
-      set({
-        state: nextState,
-        activeDialogue: {
-          ...activeDialogue,
-          lastOutcomeText: choice.outcomeText,
-          lastEffects: choice.effects,
-          isFinished: true,
-        },
-      })
-    } else {
-      set({
-        state: nextState,
-        activeDialogue: {
-          nodeId: node.id,
-          stepId: choice.nextStep,
-          lastOutcomeText: choice.outcomeText,
-          lastEffects: choice.effects,
-        },
-      })
-    }
+    set({
+      state: nextState,
+      activeDialogue: {
+        nodeId: node.id,
+        stepId: choice.nextStep,
+        transcript: nextTranscript,
+        accumulatedEffects,
+        isFinished: false,
+      },
+    })
   },
 
   closeDialogue: () => set({ activeDialogue: null }),
@@ -268,6 +369,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     nextState = {
       ...nextState,
       resolvedMemorials: [...nextState.resolvedMemorials, memorial.id],
+      resolvedMemorialStamps: {
+        ...nextState.resolvedMemorialStamps,
+        [memorial.id]: opt.stampText,
+      },
       chronicle: [
         ...nextState.chronicle,
         {
@@ -424,7 +529,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
           dateLabel,
           category: 'burn',
           title: '秉烛燃命 · 透支龙体',
-          summary: `陛下彻夜不眠，透支心神 20 点以强行追加一次朝政决断（当前心神 ${nextSanity}）。`,
+          summary: `陛下彻夜不眠，透支心神以强行追加一次额外朝政密查（当前心神 ${nextSanity}）。`,
         },
       ],
     }
@@ -434,11 +539,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state: nextState,
       toast: {
         id: ++toastCounter,
-        title: '燃命批阅 +1 精力',
+        title: '燃命批阅 +1 额外精力',
         detail:
           nextSanity <= 40
             ? '龙体剧损，触发【圣心多疑】状态：朝臣之言愈发难辨真假……'
-            : '彻夜秉烛，额外获得 1 点本回合行动精力。',
+            : '彻夜秉烛，额外获得 1 点本回合选做探索精力。',
         tone: nextSanity <= 40 ? 'crimson' : 'warning',
       },
     })
@@ -467,6 +572,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state: resolved,
       activeDialogue: null,
       activeMemorialId: null,
+      toast: null,
     })
   },
 
@@ -480,7 +586,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         phase: 'ending',
       }
       saveToStorage(ended)
-      set({ state: ended })
+      set({ state: ended, toast: null })
       return
     }
 
@@ -498,6 +604,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set({
       state: nextTurnState,
       newspaperOpen: true,
+      toast: null,
     })
   },
 

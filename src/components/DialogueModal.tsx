@@ -1,7 +1,8 @@
+import { useEffect, useRef } from 'react'
 import { CheckCircle2, Lock, Sparkles } from 'lucide-react'
 import { PORTRAIT_MAP } from '../assets/portraits'
 import { evaluateCondition } from '../engine/condition'
-import { formatVisibleEffectTags } from '../engine/effects'
+import { formatQualitativeImpacts } from '../engine/effects'
 import { useGameStore } from '../engine/store'
 
 export function DialogueModal() {
@@ -10,6 +11,11 @@ export function DialogueModal() {
   const activeDialogue = useGameStore((s) => s.activeDialogue)
   const chooseDialogueOption = useGameStore((s) => s.chooseDialogueOption)
   const closeDialogue = useGameStore((s) => s.closeDialogue)
+  const transcriptEndRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    transcriptEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+  }, [activeDialogue?.transcript.length, activeDialogue?.isFinished])
 
   if (!pack || !state || !activeDialogue) return null
 
@@ -22,8 +28,11 @@ export function DialogueModal() {
   const speaker = pack.characters.find((c) => c.id === step.speaker)
   const portraitSrc = speaker ? PORTRAIT_MAP[speaker.portraitKey] : undefined
   const isParanoid = state.debuffs.includes('paranoia')
-  const outcomeTags = activeDialogue.isFinished
-    ? formatVisibleEffectTags(activeDialogue.lastEffects)
+  const impactTags = activeDialogue.isFinished
+    ? formatQualitativeImpacts(
+        activeDialogue.accumulatedEffects,
+        state.auditedKeys.includes('budget'),
+      )
     : []
 
   return (
@@ -44,12 +53,47 @@ export function DialogueModal() {
         </aside>
 
         <section className="dialogue-content-col paper-surface">
-          <div>
+          <div className="dialogue-header-block">
             <div className="dialogue-location">{node.locationName}</div>
             <h2 className="dialogue-title">{node.title}</h2>
           </div>
 
-          <div className="speech-box">「{step.text}」</div>
+          {/* Suzerain-style scrollable court transcript */}
+          <div className="transcript-scroll" aria-label="朝堂对答实录">
+            {activeDialogue.transcript.map((entry, idx) => {
+              const isLatest = idx === activeDialogue.transcript.length - 1
+              if (entry.kind === 'player') {
+                return (
+                  <div key={idx} className="transcript-entry player">
+                    <div className="transcript-speaker">御前圣言</div>
+                    <div className="transcript-text">{entry.text}</div>
+                  </div>
+                )
+              }
+              if (entry.kind === 'narration') {
+                return (
+                  <div key={idx} className="transcript-entry narration">
+                    <div className="transcript-text">{entry.text}</div>
+                  </div>
+                )
+              }
+              return (
+                <div
+                  key={idx}
+                  className={`transcript-entry npc ${isLatest ? 'latest' : ''}`}
+                >
+                  <div className="transcript-speaker">
+                    <span>{entry.speakerName}</span>
+                    {entry.moodLabel && (
+                      <span className="transcript-mood">（{entry.moodLabel}）</span>
+                    )}
+                  </div>
+                  <div className="transcript-text">「{entry.text}」</div>
+                </div>
+              )
+            })}
+            <div ref={transcriptEndRef} />
+          </div>
 
           {activeDialogue.isFinished ? (
             <div className="outcome-box">
@@ -63,12 +107,11 @@ export function DialogueModal() {
                   gap: 6,
                 }}
               >
-                <CheckCircle2 size={15} /> 圣裁已定
+                <CheckCircle2 size={15} /> 圣裁已定 · 局势变动
               </div>
-              <p className="outcome-text">{activeDialogue.lastOutcomeText}</p>
-              {outcomeTags.length > 0 && (
+              {impactTags.length > 0 && (
                 <div className="effect-tags-row">
-                  {outcomeTags.map((t, i) => (
+                  {impactTags.map((t, i) => (
                     <span key={i} className={`effect-tag ${t.tone}`}>
                       {t.label}
                     </span>

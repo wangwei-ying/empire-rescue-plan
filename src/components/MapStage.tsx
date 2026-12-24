@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   Check,
   Compass,
@@ -32,6 +33,7 @@ export function MapStage() {
   const state = useGameStore((s) => s.state)
   const startDialogueNode = useGameStore((s) => s.startDialogueNode)
   const endTurn = useGameStore((s) => s.endTurn)
+  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null)
 
   if (!pack || !state) return null
 
@@ -39,6 +41,7 @@ export function MapStage() {
   const pending = getPendingMandatoryCount(state, pack)
   const turnDate = pack.config.turnDates[state.turn - 1] ?? `第 ${state.turn} 回合`
   const turnTitle = pack.config.turnTitles[state.turn - 1] ?? ''
+  const hoveredNode = nodes.find((n) => n.id === hoveredNodeId) ?? null
 
   return (
     <main className="map-stage" aria-label="大明舆图沙盘">
@@ -241,8 +244,14 @@ export function MapStage() {
               className="map-pin"
               style={{ left: `${node.mapPos.x}%`, top: `${node.mapPos.y}%` }}
               disabled={isCompleted}
-              onClick={() => startDialogueNode(node.id)}
-              title={`${node.title}\n${node.summary}`}
+              onMouseEnter={() => setHoveredNodeId(node.id)}
+              onMouseLeave={() => setHoveredNodeId(null)}
+              onFocus={() => setHoveredNodeId(node.id)}
+              onBlur={() => setHoveredNodeId(null)}
+              onClick={() => {
+                setHoveredNodeId(null)
+                startDialogueNode(node.id)
+              }}
             >
               <div
                 className={`pin-medallion ${isCompleted ? 'completed' : badgeKind}`}
@@ -268,6 +277,20 @@ export function MapStage() {
             </button>
           )
         })}
+
+        {/* Antique Xuan-paper Map Pin Preview Card */}
+        {hoveredNode && !state.completedNodes.includes(hoveredNode.id) && (
+          <div className="map-hover-card paper-surface" role="status">
+            <div className="map-hover-head">
+              <span className="map-hover-loc">{hoveredNode.locationName}</span>
+              <span className={`pin-badge ${hoveredNode.mandatory ? 'mandatory' : 'optional'}`}>
+                {hoveredNode.mandatory ? '本季必议 · 不耗精力' : `选做密议 · 耗 ${hoveredNode.apCost} 精力`}
+              </span>
+            </div>
+            <div className="map-hover-title">{hoveredNode.title}</div>
+            <p className="map-hover-summary">{hoveredNode.summary}</p>
+          </div>
+        )}
       </div>
 
       {/* Bottom Action Dock */}

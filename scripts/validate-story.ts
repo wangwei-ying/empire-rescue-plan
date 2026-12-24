@@ -24,6 +24,11 @@ for (const node of pack.nodes) {
     )
   }
   const stepIds = new Set(node.steps.map((s) => s.stepId))
+  for (const entry of node.entrySteps ?? []) {
+    if (!stepIds.has(entry.stepId)) {
+      errors.push(`[Node ${node.id}] Invalid entryStep "${entry.stepId}"`)
+    }
+  }
   for (const step of node.steps) {
     if (!characterIds.has(step.speaker)) {
       errors.push(`[Node ${node.id}/${step.stepId}] Unknown speaker "${step.speaker}"`)
@@ -98,6 +103,9 @@ const checkRequiredDecrees = (source: string, ids?: string[]) => {
 for (const node of pack.nodes) {
   checkRequiredFlags(`Node ${node.id}`, node.condition?.requiredFlags)
   checkRequiredDecrees(`Node ${node.id}`, node.condition?.requiredDecrees)
+  for (const entry of node.entrySteps ?? []) {
+    checkRequiredFlags(`EntryStep ${node.id}/${entry.stepId}`, entry.condition.requiredFlags)
+  }
   for (const step of node.steps) {
     for (const choice of step.choices) {
       checkRequiredFlags(`Choice ${node.id}/${choice.id}`, choice.condition?.requiredFlags)

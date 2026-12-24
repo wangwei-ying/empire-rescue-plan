@@ -57,6 +57,7 @@ export function createInitialGameState(pack: ScenarioPack): GameState {
     activeDecrees: [...init.activeDecrees],
     completedNodes: [],
     resolvedMemorials: [],
+    resolvedMemorialStamps: {},
     scheduledTriggers: [],
     triggeredIds: [],
     burnCountThisTurn: 0,
@@ -70,6 +71,20 @@ export function createInitialGameState(pack: ScenarioPack): GameState {
       },
     ],
   }
+}
+
+export function resolveNodeEntryStepId(
+  state: GameState,
+  node: import('./schema').DialogueNode,
+): string {
+  if (node.entrySteps) {
+    for (const entry of node.entrySteps) {
+      if (evaluateCondition(state, entry.condition)) {
+        return entry.stepId
+      }
+    }
+  }
+  return node.steps[0].stepId
 }
 
 export function getTurnNewspapers(

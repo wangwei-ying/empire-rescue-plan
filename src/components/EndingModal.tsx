@@ -46,14 +46,14 @@ export function EndingModal() {
             {/* 政治光谱象限图 */}
             <div className="ledger-box" style={{ alignItems: 'center' }}>
               <h4 style={{ width: '100%' }}>帝王政治光谱：{archetype.title}</h4>
-              <svg width="200" height="200" viewBox="0 0 200 200" aria-label="帝王政治光谱坐标">
+              <svg width="248" height="206" viewBox="-24 -4 248 208" aria-label="帝王政治光谱坐标">
                 <rect x="20" y="20" width="160" height="160" fill="#efe4cf" stroke="#8a6a35" strokeWidth="1" />
                 <line x1="100" y1="20" x2="100" y2="180" stroke="#8a6a35" strokeDasharray="3 3" />
                 <line x1="20" y1="100" x2="180" y2="100" stroke="#8a6a35" strokeDasharray="3 3" />
-                <text x="100" y="14" textAnchor="middle" fontSize="11" fill="#58483a">铁血集权</text>
-                <text x="100" y="195" textAnchor="middle" fontSize="11" fill="#58483a">妥协分权</text>
-                <text x="14" y="104" textAnchor="end" fontSize="11" fill="#58483a">礼法</text>
-                <text x="186" y="104" textAnchor="start" fontSize="11" fill="#58483a">务实</text>
+                <text x="100" y="12" textAnchor="middle" fontSize="11.5" fill="#58483a">铁血集权</text>
+                <text x="100" y="196" textAnchor="middle" fontSize="11.5" fill="#58483a">妥协分权</text>
+                <text x="12" y="104" textAnchor="end" fontSize="11.5" fill="#58483a">礼法</text>
+                <text x="188" y="104" textAnchor="start" fontSize="11.5" fill="#58483a">务实</text>
                 <circle cx={dotX} cy={dotY} r="7" fill="#a62b22" stroke="#fdf6e9" strokeWidth="2" />
               </svg>
               <p style={{ margin: 0, fontSize: 12.5, color: 'var(--ink-secondary)', textAlign: 'center', lineHeight: 1.55 }}>

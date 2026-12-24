@@ -189,3 +189,62 @@ export function formatVisibleEffectTags(effects?: EffectPayload): Array<{
   }
   return tags
 }
+
+export function formatQualitativeImpacts(
+  effects: EffectPayload | undefined,
+  budgetAudited: boolean,
+): Array<{
+  label: string
+  tone: 'positive' | 'negative' | 'neutral'
+}> {
+  if (!effects) return []
+  const tags: Array<{ label: string; tone: 'positive' | 'negative' | 'neutral' }> = []
+
+  const addTrend = (
+    name: string,
+    val: number | undefined,
+    strongThreshold: number,
+    invert = false,
+  ) => {
+    if (!val) return
+    const isPos = invert ? val < 0 : val > 0
+    const abs = Math.abs(val)
+    const arrows = abs >= strongThreshold ? (val > 0 ? '↑↑' : '↓↓') : val > 0 ? '↑' : '↓'
+    tags.push({
+      label: `${name} ${arrows}`,
+      tone: isPos ? 'positive' : 'negative',
+    })
+  }
+
+  if (effects.auditKeys && effects.auditKeys.length > 0) {
+    if (effects.auditKeys.includes('budget')) {
+      tags.push({ label: '太仓真账已核实', tone: 'neutral' })
+    }
+    if (effects.auditKeys.includes('henan_famine')) {
+      tags.push({ label: '河南灾情真相已查明', tone: 'neutral' })
+    }
+    if (effects.auditKeys.includes('liaodong_troops')) {
+      tags.push({ label: '关外密信已入御档', tone: 'neutral' })
+    }
+  }
+
+  if (effects.budget) {
+    if (budgetAudited) {
+      addTrend('太仓现银', effects.budget, 3)
+    } else {
+      tags.push({
+        label: effects.budget > 0 ? '太仓入账（尚待核账）' : '太仓动支（尚待核账）',
+        tone: effects.budget > 0 ? 'positive' : 'negative',
+      })
+    }
+  }
+
+  addTrend('皇家权威', effects.authority, 2)
+  addTrend('民心稳定', effects.stability, 2)
+  addTrend('军备战力', effects.military, 2)
+  addTrend('官僚贪墨', effects.corruption, 8, true)
+  addTrend('辽东防线', effects.frontlines?.liaodong, 12)
+  addTrend('中原防线', effects.frontlines?.zhongyuan, 12)
+
+  return tags
+}
