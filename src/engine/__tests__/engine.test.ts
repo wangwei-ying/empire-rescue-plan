@@ -269,6 +269,49 @@ describe('Empire Rescue Plan Complete 8-Turn Campaign Engine', () => {
     expect(evaluateCondition(unverifiedWu, wuS1.find((c) => c.id === 'c3_wu_show_unverified')!.condition)).toBe(true)
     expect(evaluateCondition(fresh, wuS1.find((c) => c.id === 'c3_wu_bluff')!.condition)).toBe(true)
   })
+
+  it('evaluates ending scores, 5-dimension grades, posthumous titles, and share text across tiers', async () => {
+    const { evaluateEnding, ENDING_META_MAP } = await import('../endingScore')
+    // Ensure every ending defined in endings.json has summary metadata
+    for (const ending of mingChongzhenPack.endings) {
+      expect(ENDING_META_MAP[ending.id]).toBeDefined()
+    }
+
+    const base = createInitialGameState(mingChongzhenPack)
+    // High-scoring Zhongxing run
+    const strongState: GameState = {
+      ...base,
+      turn: 8,
+      auditedKeys: ['budget', 'henan_famine', 'liaodong_troops', 'shanxi_loyalty'],
+      flags: ['zhou_file_clean', 'raided_zhou', 'tongguan_victory', 'intel_wu_verified', 'wu_tamed', 'plague_controlled', 'ni_premier', 'imperial_cannon_foundry', 'ningwu_victory', 'juyong_grand_victory'],
+      resources: { ...base.resources, budget: 8, authority: 10, stability: 9, military: 10, sanity: 95 },
+      corruption: 10,
+      frontlines: { liaodong: 90, zhongyuan: 92 },
+      endingId: 'ending_zhongxing',
+    }
+    const zhongxingRule = mingChongzhenPack.endings.find((e) => e.id === 'ending_zhongxing')!
+    const strongEval = evaluateEnding(strongState, mingChongzhenPack, zhongxingRule)
+    expect(strongEval.totalScore).toBeGreaterThanOrEqual(92)
+    expect(strongEval.grade).toBe('S+')
+    expect(strongEval.dimensions.length).toBe(5)
+    expect(strongEval.shareText).toContain('铁血中兴')
+    expect(strongEval.shareText).toContain('wangwei-ying.github.io/empire-rescue-plan')
+
+    // Early Turn 2 bankruptcy redline run
+    const weakState: GameState = {
+      ...base,
+      turn: 2,
+      resources: { ...base.resources, budget: -7, authority: 2, stability: 2, military: 2, sanity: 50 },
+      frontlines: { liaodong: 20, zhongyuan: 18 },
+      endingId: 'ending_mutiny',
+    }
+    const mutinyRule = mingChongzhenPack.endings.find((e) => e.id === 'ending_mutiny')!
+    const weakEval = evaluateEnding(weakState, mingChongzhenPack, mutinyRule)
+    expect(weakEval.totalScore).toBeLessThanOrEqual(35)
+    expect(weakEval.grade).toBe('D')
+    expect(weakEval.historianVerdict).toContain('太史公曰')
+  })
 })
+
 
 
