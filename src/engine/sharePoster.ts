@@ -1,6 +1,8 @@
 import type { EndingEvaluation } from './endingScore'
 import type { EndingRule, GameState, ScenarioPack } from './schema'
 
+const NO_LINE_START = new Set(['，', '。', '；', '：', '！', '？', '、', '）', '》', '」'])
+
 function drawWrappedText(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -8,7 +10,7 @@ function drawWrappedText(
   y: number,
   maxWidth: number,
   lineHeight: number,
-  maxLines = 6,
+  maxLines = 5,
 ): number {
   const chars = Array.from(text)
   let line = ''
@@ -16,15 +18,16 @@ function drawWrappedText(
   let linesDrawn = 0
 
   for (let i = 0; i < chars.length; i++) {
-    const testLine = line + chars[i]
-    if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+    const ch = chars[i]
+    const testLine = line + ch
+    if (ctx.measureText(testLine).width > maxWidth && line.length > 0 && !NO_LINE_START.has(ch)) {
       linesDrawn++
       if (linesDrawn >= maxLines) {
         ctx.fillText(line.slice(0, -1) + '…', x, currentY)
         return currentY + lineHeight
       }
       ctx.fillText(line, x, currentY)
-      line = chars[i]
+      line = ch
       currentY += lineHeight
     } else {
       line = testLine
@@ -262,8 +265,8 @@ export function renderEndingPosterDataUrl(
   ctx.fillText('《崇祯实录》太史公总评', 72, y + 38)
 
   ctx.fillStyle = '#2a2018'
-  ctx.font = `500 20px ${serif}`
-  drawWrappedText(ctx, evaluation.historianVerdict, 72, y + 76, W - 144, 32, 4)
+  ctx.font = `500 18.5px ${serif}`
+  drawWrappedText(ctx, evaluation.historianVerdict, 72, y + 72, W - 144, 28, 5)
 
   // 5. Footer & Share Link
   ctx.strokeStyle = 'rgba(140, 108, 60, 0.35)'

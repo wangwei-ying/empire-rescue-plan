@@ -269,11 +269,13 @@ export function evaluateEnding(
     score: clampScore(authScore, 0, 20),
     max: 20,
     comment:
-      state.resources.authority >= 7 && !f.has('zuo_warlord_formed')
-        ? '恩威并施驾驭文武，号令畅行天下'
-        : state.resources.authority >= 4
-          ? '朝堂派系牵制，政令时有阻滞'
-          : '皇权微弱旁落，文武各自怀心',
+      state.factions.donglin <= 18 || f.has('eunuch_unchecked')
+        ? '厂卫专权清洗文官，朝堂离心人人自危'
+        : state.resources.authority >= 7 && !f.has('zuo_warlord_formed')
+          ? '恩威并施驾驭文武，号令畅行天下'
+          : state.resources.authority >= 4
+            ? '朝堂派系牵制，政令时有阻滞'
+            : '皇权微弱旁落，文武各自怀心',
   }
 
   // 5. 圣躬明察 (0..15)
@@ -291,10 +293,10 @@ export function evaluateEnding(
     score: clampScore(insScore, 0, 15),
     max: 15,
     comment:
-      state.resources.sanity >= 65 && state.auditedKeys.length >= 2
-        ? '拨开迷雾不中离间，圣心沉稳如山'
-        : state.resources.sanity <= 40
-          ? '连夜焦劳燃命过度，疑云暗生心魔'
+      state.resources.sanity <= 40
+        ? '连夜焦劳燃命过度，疑云暗生心魔'
+        : state.resources.sanity >= 65 && state.auditedKeys.length >= 2
+          ? '拨开迷雾不中离间，圣心沉稳如山'
           : '于迷雾中摸索前行，虚实半明半暗',
   }
 
@@ -356,26 +358,30 @@ export function evaluateEnding(
   // Compose dynamic Taishigong historian commentary
   const clauses: string[] = []
   if (f.has('zhou_file_clean') && f.has('raided_zhou')) {
-    clauses.push('御政之初便识破东厂伪页，凭铁证当堂拿办首辅')
+    clauses.push('御政之初识破东厂伪页，凭铁证当堂拿办首辅')
+  } else if (f.has('zhou_file_tainted') && f.has('eunuch_unchecked')) {
+    clauses.push('轻信东厂刑讯伪供并虚相揽权，致厂卫坐大、清流尽散')
   } else if (f.has('henan_tax_hike')) {
-    clauses.push('初登危局即于大旱之年加征河南剿饷，埋下流民沸反隐患')
+    clauses.push('大旱之年强征河南剿饷，埋下流民沸反隐患')
   }
   if (f.has('tongguan_victory')) {
-    clauses.push('顶住言官催战压力保住孙传庭秦兵，于潼关重挫闯贼锋芒')
+    clauses.push('力排言官保住孙传庭秦兵，于潼关挫败闯贼')
   } else if (f.has('tongguan_disaster')) {
-    clauses.push('听信空谈严旨催战，致使大明最后秦军折损于郏县暴雨')
+    clauses.push('听信空谈严旨催战，致秦军折损于郏县暴雨')
   }
   if (f.has('capital_plague_devastated')) {
     clauses.push('盛夏误信顺天府粉饰太平，终致京师恶疫横行')
   } else if (f.has('plague_controlled')) {
-    clauses.push('盛夏果断封坊施药，保住了北京城百万军民元气')
+    clauses.push('盛夏果断封坊施药，保住京师军民元气')
   }
   if (f.has('imperial_cannon_foundry') && f.has('ningwu_victory')) {
-    clauses.push('更力排守旧非议铸造西洋红夷重炮，驰援宁武关保住虎将周遇吉')
+    clauses.push('铸造西洋红夷重炮驰援宁武，保住虎将周遇吉')
+  } else if (state.resources.sanity <= 40) {
+    clauses.push('连夜燃命致圣心多疑，虽挡外患却耗尽君臣情义')
   } else if (f.has('zuo_warlord_formed')) {
-    clauses.push('对湖广悍将一味封侯纵容，终令长江中游演成尾大不掉之骄镇')
+    clauses.push('封侯纵容湖广悍将，终成尾大不掉之骄镇')
   } else if (f.has('prince_sent_south')) {
-    clauses.push('于危急关头密遣东宫南下南京留都，为大明暗留一线宗庙血脉')
+    clauses.push('危急关头密遣东宫南下金陵，为大明暗留宗庙血脉')
   }
 
   const historianVerdict =
