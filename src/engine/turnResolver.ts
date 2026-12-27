@@ -59,8 +59,8 @@ export function resolveTurn(
 
   // 1. Collect base tax + active decrees perTurnEffects
   let grossIncome = pack.config.baseTaxIncome
-  // Escalating war upkeep in later seasons (T1-3: 2, T4-6: 3, T7-8: 4)
-  const escalationUpkeep = working.turn >= 7 ? 2 : working.turn >= 4 ? 1 : 0
+  // Escalating war upkeep across 12 seasons (T1-4: 2, T5-8: 3, T9-12: 4)
+  const escalationUpkeep = working.turn >= 9 ? 2 : working.turn >= 5 ? 1 : 0
   const upkeepCost = pack.config.baseUpkeepCost + escalationUpkeep
   let decreeAuthority = 0
   let decreeStability = 0
@@ -106,8 +106,9 @@ export function resolveTurn(
   const corruptionLoss = calculateCorruptionLoss(grossIncome, working.corruption)
   const netBudgetDelta = grossIncome - corruptionLoss - upkeepCost
 
-  // 2. Frontline natural evolution (escalating pressure as Jiashen 1644 approaches)
-  const baseLiaodongDecay = working.turn >= 6 ? -12 : working.turn >= 4 ? -9 : -7
+  // 2. Frontline natural evolution (escalating pressure from 1640 Luoyang/Songjin to 1644 Jiashen)
+  const baseLiaodongDecay =
+    working.turn >= 11 ? -11 : working.turn >= 9 ? -9 : working.turn >= 5 ? -7 : -5
   let liaodongDelta = baseLiaodongDecay + decreeLiaodong
   const liaodongReasons = [`清军压境 ${baseLiaodongDecay}%`]
   if (working.resources.military >= 6) {
@@ -122,7 +123,8 @@ export function resolveTurn(
     liaodongReasons.push(`诏书加成 ${decreeLiaodong > 0 ? '+' : ''}${decreeLiaodong}%`)
   }
 
-  const baseZhongyuanDecay = working.turn >= 6 ? -14 : working.turn >= 4 ? -11 : -8
+  const baseZhongyuanDecay =
+    working.turn >= 11 ? -12 : working.turn >= 9 ? -10 : working.turn >= 5 ? -8 : -6
   let zhongyuanDelta = baseZhongyuanDecay + decreeZhongyuan
   const zhongyuanReasons = [`流寇蔓延 ${baseZhongyuanDecay}%`]
   if (working.resources.stability < 2) {

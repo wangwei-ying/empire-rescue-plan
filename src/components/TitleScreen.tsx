@@ -29,7 +29,7 @@ export function TitleScreen() {
 
           <p className="title-quote">
             「辽东八旗压境，中原流寇势大，太仓真假难辨，满朝党争不休。<br />
-            自崇祯十五年冬起——八季风云之内，你能否在迷雾中劈开死局？」
+            自崇祯十三年秋起——十二季风云之内，你能否在迷雾中劈开死局？」
           </p>
 
           <div className="title-cta-row">
@@ -41,7 +41,7 @@ export function TitleScreen() {
                   className="primary-seal-btn title-primary-btn"
                   onClick={enterGame}
                 >
-                  <Play size={16} /> 继续御政（第 {state.turn}/{state.maxTurns} 回合 · {savedDate}）
+                  <Play size={16} /> 继续御政（第 {state.turn}/{state.maxTurns} 季 · {savedDate}）
                 </button>
                 <button
                   id="btn-new-campaign"
@@ -59,7 +59,7 @@ export function TitleScreen() {
                 className="primary-seal-btn title-primary-btn"
                 onClick={startFreshCampaign}
               >
-                <Play size={16} /> 登极临朝 · 开启崇祯八季战役
+                <Play size={16} /> 登极临朝 · 开启崇祯十二季战役
               </button>
             )}
           </div>
@@ -93,21 +93,21 @@ export function TitleScreen() {
         <aside className="title-showcase">
           <div className="scenario-card active">
             <div className="scenario-card-top">
-              <span className="scenario-badge live">完整版 · 8 季春秋</span>
-              <span className="scenario-meta">32 场朝堂交锋 · 16 道诏书 · 多线终局</span>
+              <span className="scenario-badge live">完整版 · 12 季春秋</span>
+              <span className="scenario-meta">44 场朝堂交锋 · 24 份奏折 · 16 道诏书</span>
             </div>
-            <h2>首期剧本：大明 · 崇祯（1642–1644）</h2>
+            <h2>首期剧本：大明 · 崇祯（1640–1644）</h2>
             <p>
-              内阁哭穷、边将要饷、流民叩关、厂卫密呈——在这座真假难辨的紫禁城里，亲手书写大明最后八季命运。
+              从崇祯十三年洛阳危局与松锦十三万大军决战开篇，历壬午入塞、太仓迷雾与潼关大疫，直抵甲申三月——亲手书写大明最后十二季命运。
             </p>
             <div className="cast-strip" aria-label="核心登场历史人物">
               {[
+                { key: 'hong_chengchou', name: '洪承畴' },
                 { key: 'zhou_yanru', name: '周延儒' },
                 { key: 'wang_chengen', name: '王承恩' },
                 { key: 'sun_chuanting', name: '孙传庭' },
                 { key: 'wu_sangui', name: '吴三桂' },
                 { key: 'zhou_yuji', name: '周遇吉' },
-                { key: 'li_zicheng', name: '李自成' },
               ].map((c) => (
                 <div key={c.key} className="cast-mini">
                   <img src={PORTRAIT_MAP[c.key]} alt={c.name} />

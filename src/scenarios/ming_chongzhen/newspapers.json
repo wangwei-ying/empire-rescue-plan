@@ -1,7 +1,185 @@
 [
   {
-    "id": "news_t1_official",
+    "id": "news_p1_official",
     "turn": 1,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径 · 报喜不报忧",
+    "priority": 1,
+    "headline": "杨督师十面张网捷报频传，中原渐靖",
+    "subhead": "户部称太仓紧绷，请各省照额完粮",
+    "body": "官报称川鄂剿寇屡获小胜，河南巡抚亦呈报豫西灾情已缓、洛阳城池无虞，唯兵部军饷支绌。",
+    "marginalNote": "注：京师米市却传闻开封至洛阳沿途饿殍载道。"
+  },
+  {
+    "id": "news_p1_jiangnan",
+    "turn": 1,
+    "outlet": "jiangnan",
+    "outletName": "《江南清议》",
+    "stanceLabel": "东林士林 · 议论藩禄",
+    "priority": 1,
+    "headline": "天下膏腴半入藩王，何忍独苦百姓？",
+    "subhead": "清流士大夫暗指洛阳福王府窖银如山",
+    "body": "清议撰文直言：河南连年奇荒而洛阳福王坐拥良田二万顷，朝廷若只知向灾民追比三饷而不劝藩王助饷，恐失中原民心。",
+    "marginalNote": "注：东林素厌外戚藩王，此论虽尖刻却切中要害。"
+  },
+  {
+    "id": "news_p1_eunuch",
+    "turn": 1,
+    "outlet": "eunuch_intel",
+    "outletName": "《东厂内参》",
+    "stanceLabel": "司礼监密件 · 暗线风声",
+    "priority": 1,
+    "headline": "洛阳城外深夜现三十辆重车直奔邙山",
+    "subhead": "左良玉部下在湖广截留税银风声四起",
+    "body": "开封暗桩密报：疑有王府管事深夜转移窖银，然所截账页笔迹参差难辨真假；另闻湖广悍将左良玉战后骄横抗调。",
+    "marginalNote": "注：洛阳密账真伪未明，需先核查方保万全。"
+  },
+  {
+    "id": "news_p2_official_luoyang_saved",
+    "turn": 2,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径",
+    "priority": 10,
+    "condition": {
+      "requiredFlags": [
+        "luoyang_saved"
+      ]
+    },
+    "headline": "洛阳开库发饷守城大捷，皇太极骤围锦州！",
+    "subhead": "洪承畴统率十三万关宁大军集结宁远",
+    "body": "官报盛赞天子果断发福王窖银稳住洛阳，然关外急报突至：皇太极亲率八旗重兵合围锦州，辽东决战迫在眉睫。",
+    "marginalNote": "注：兵部力主速战解围，洪承畴却连上密折主张步步为营。"
+  },
+  {
+    "id": "news_p2_official_default",
+    "turn": 2,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径",
+    "priority": 1,
+    "headline": "皇太极重兵围困锦州，十三万关宁大军誓师出关",
+    "subhead": "兵部催请洪承畴三月解锦州之围",
+    "body": "辽东烽烟骤起，蓟辽总督洪承畴奉命统率八大总兵集结宁远；中原闯军趁势流窜豫东，开封戒严。",
+    "marginalNote": "注：太仓月耗银逾五十万两，速战与持久之争震动朝堂。"
+  },
+  {
+    "id": "news_p2_jiangnan",
+    "turn": 2,
+    "outlet": "jiangnan",
+    "outletName": "《江南清议》",
+    "stanceLabel": "东林士林 · 主战清谈",
+    "priority": 1,
+    "headline": "十三万大军岂可怯战观望？速破建奴解锦州！",
+    "subhead": "言官齐呼起复诏狱名将孙传庭救中原",
+    "body": "清议痛陈辽饷如无底洞，催促洪承畴早日决战以省国帑；同时多方呼吁释放狱中孙传庭赴陕整兵，以遏中原闯贼。",
+    "marginalNote": "注：书生纸上谈兵易，关外粮道安危却鲜有人问津。"
+  },
+  {
+    "id": "news_p2_eunuch",
+    "turn": 2,
+    "outlet": "eunuch_intel",
+    "outletName": "《东厂内参》",
+    "stanceLabel": "司礼监密件",
+    "priority": 1,
+    "headline": "十三万明军半年粮草尽囤笔架山一隅！",
+    "subhead": "兵部暗室夜有操辽东口音密使出入",
+    "body": "关外暗桩急禀：松山大营后路粮草全系于笔架山，一旦遭八旗精骑偷袭将全军断炊；另传盛京似有试探密和之意。",
+    "marginalNote": "注：笔架山死穴与盛京秘信，皆须陛下亲自查断。"
+  },
+  {
+    "id": "news_p3_official_victory",
+    "turn": 3,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径 · 举朝欢腾",
+    "priority": 10,
+    "condition": {
+      "requiredFlags": [
+        "bijiashan_guarded"
+      ]
+    },
+    "headline": "松山红夷炮火震天，笔架山伏击大破八旗！",
+    "subhead": "洪承畴稳守关外，京师士民燃爆竹相庆",
+    "body": "官报欢呼关外捷音：明军提前重兵扼守笔架山粮道，反将夜袭清军精骑轰得人仰马翻，辽东局势豁然开朗！",
+    "marginalNote": "注：辽东初定，然中原开封仍遭闯军三度死围。"
+  },
+  {
+    "id": "news_p3_official_default",
+    "turn": 3,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径",
+    "priority": 1,
+    "headline": "大雪封关！松锦十三万大军决死恶战",
+    "subhead": "开封被围数月粮尽，中原战报十万火急",
+    "body": "崇祯十四年隆冬，松山杏山战火连天，关宁主力正与皇太极主力血战；河南开封城内断粮，朝野屏息待报。",
+    "marginalNote": "注：此冬胜败，恐定大明未来数年国运。"
+  },
+  {
+    "id": "news_p3_jiangnan",
+    "turn": 3,
+    "outlet": "jiangnan",
+    "outletName": "《江南清议》",
+    "stanceLabel": "东林士林",
+    "priority": 1,
+    "headline": "严查兵部军费黑洞！岂容私通建奴之谣传遍午门？",
+    "subhead": "士林群情激愤，要求整肃中枢风气",
+    "body": "清议直言松锦拨饷数百万而前线仍喊缺粮，必有硕鼠中饱私囊；更有传言指兵部暗通敌酋，午门言官已联名备疏。",
+    "marginalNote": "注：朝堂风波已起，一着不慎便成党争漩涡。"
+  },
+  {
+    "id": "news_p3_eunuch",
+    "turn": 3,
+    "outlet": "eunuch_intel",
+    "outletName": "《东厂内参》",
+    "stanceLabel": "司礼监密件",
+    "priority": 1,
+    "headline": "开封城内密议掘黄河大堤水攻退贼！",
+    "subhead": "一旦决口，开封古都三十万生灵恐成泽国",
+    "body": "中原密探潜报：开封守臣见援军迟滞、城中易子而食，竟暗中派民夫勘察黄河朱家寨险工，欲放黄水冲退闯军。",
+    "marginalNote": "注：保城保民，只在一念之间。"
+  },
+  {
+    "id": "news_p4_official",
+    "turn": 4,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径",
+    "priority": 1,
+    "headline": "急报！清军绕道墙子岭入塞，周延儒请缨督师",
+    "subhead": "京师九门戒严，首辅慷慨请赐尚方剑",
+    "body": "崇祯十五年秋，清将阿巴泰破蓟州长城入塞劫掠京畿；新复相之周延儒上疏自请赴通州督师迎敌，满朝瞩目。",
+    "marginalNote": "注：清军此番重在劫掠，周延儒真能迎战还是借机敛财？"
+  },
+  {
+    "id": "news_p4_jiangnan",
+    "turn": 4,
+    "outlet": "jiangnan",
+    "outletName": "《江南清议》",
+    "stanceLabel": "东林士林",
+    "priority": 1,
+    "headline": "首辅毅然督师抗清，堪比东晋谢安再世！",
+    "subhead": "两淮盐商吁请朝廷体恤商艰、暂缓今秋盐课",
+    "body": "清议大赞周延儒勇挑重担，同时为两淮盐商与江南漕帮喊冤，称今岁北上战火频仍，望朝廷宽限秋漕与盐课。",
+    "marginalNote": "注：颂词越响亮之处，账册往往越经不起细查。"
+  },
+  {
+    "id": "news_p4_eunuch",
+    "turn": 4,
+    "outlet": "eunuch_intel",
+    "outletName": "《东厂内参》",
+    "stanceLabel": "司礼监密件",
+    "priority": 1,
+    "headline": "通州秋漕短少三成！粮船夹层惊现苏州私票",
+    "subhead": "太仓冬前亏空迷雾重重，疑与内阁银号暗网相连",
+    "body": "通州密探查报：本季江南解京税银与漕粮蹊跷短缺，多艘官船舱底藏有苏州票号暗印汇单，似乎有人正布局入冬逼宫加税。",
+    "marginalNote": "注：暗查通州漕仓，或能提前撬动太仓假账冰山一角。"
+  },
+  {
+    "id": "news_t1_official",
+    "turn": 5,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径 · 粉饰太平",
@@ -13,7 +191,7 @@
   },
   {
     "id": "news_t1_jiangnan",
-    "turn": 1,
+    "turn": 5,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林 · 护短清谈",
@@ -25,7 +203,7 @@
   },
   {
     "id": "news_t1_eunuch",
-    "turn": 1,
+    "turn": 5,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件 · 偏执猜忌",
@@ -37,19 +215,23 @@
   },
   {
     "id": "news_t2_official_strike",
-    "turn": 2,
+    "turn": 6,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
     "priority": 10,
-    "condition": { "requiredFlags": ["raided_zhou"] },
+    "condition": {
+      "requiredFlags": [
+        "raided_zhou"
+      ]
+    },
     "headline": "前首辅抄家震动朝野，漕船滞留淮安",
     "subhead": "言官齐催孙传庭速出潼关",
     "body": "抄没周府后六部公文积压，江南漕运称「河道淤阻」停摆；多名御史联署弹劾孙传庭拥兵观望，请限期出关。"
   },
   {
     "id": "news_t2_official_default",
-    "turn": 2,
+    "turn": 6,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
@@ -60,19 +242,23 @@
   },
   {
     "id": "news_t2_jiangnan_strike",
-    "turn": 2,
+    "turn": 6,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林 · 激烈反弹",
     "priority": 10,
-    "condition": { "requiredFlags": ["raided_zhou"] },
+    "condition": {
+      "requiredFlags": [
+        "raided_zhou"
+      ]
+    },
     "headline": "厂卫横行！江南士林罢市抗议",
     "subhead": "苏松银号紧闭，痛斥酷吏治国",
     "body": "周延儒被抄家传至江南，数十名举人赴京请愿，要求约束厂卫、重归文官票拟，否则东南财赋难复。"
   },
   {
     "id": "news_t2_jiangnan_default",
-    "turn": 2,
+    "turn": 6,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林",
@@ -83,19 +269,23 @@
   },
   {
     "id": "news_t2_eunuch_henan",
-    "turn": 2,
+    "turn": 6,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件",
     "priority": 10,
-    "condition": { "requiredFlags": ["henan_tax_hike"] },
+    "condition": {
+      "requiredFlags": [
+        "henan_tax_hike"
+      ]
+    },
     "headline": "豫西数县民变投闯，关外亦见盛京蜡丸",
     "subhead": "外戚周奎府中夜运银鞘入地窖",
     "body": "去冬强征剿饷致豫西饥民大哗；另据辽东行商招供，盛京曾有蜡丸密函递往关宁方向，口供尚未复核。"
   },
   {
     "id": "news_t2_eunuch_default",
-    "turn": 2,
+    "turn": 6,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件",
@@ -106,19 +296,23 @@
   },
   {
     "id": "news_t3_official_disaster",
-    "turn": 3,
+    "turn": 7,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
     "priority": 10,
-    "condition": { "requiredFlags": ["tongguan_disaster"] },
+    "condition": {
+      "requiredFlags": [
+        "tongguan_disaster"
+      ]
+    },
     "headline": "郏县暴雨受挫！顺天府报称京畿偶发暑气",
     "subhead": "陈演称寻常风寒无须封坊耗银",
     "body": "秦军冒雨断粮失利，先前催战言官瞬间噤声。外城酷暑频传暴毙，顺天府坚称仅寻常暑疫，请照常开市纳课。"
   },
   {
     "id": "news_t3_official_default",
-    "turn": 3,
+    "turn": 7,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
@@ -129,19 +323,23 @@
   },
   {
     "id": "news_t3_jiangnan_inflation",
-    "turn": 3,
+    "turn": 7,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林",
     "priority": 10,
-    "condition": { "requiredFlags": ["inflation_crisis"] },
+    "condition": {
+      "requiredFlags": [
+        "inflation_crisis"
+      ]
+    },
     "headline": "大钱成废铜米价翻倍！外城又现诡疫",
     "subhead": "宣武门外棺木药材一夜涨价三倍",
     "body": "当十大钱酿成物价飞涨，城南突发「疙瘩瘟」朝发夕死，大药行却借机闭门囤货，市井怨声沸腾。"
   },
   {
     "id": "news_t3_jiangnan_default",
-    "turn": 3,
+    "turn": 7,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林",
@@ -152,19 +350,23 @@
   },
   {
     "id": "news_t3_eunuch_wu",
-    "turn": 3,
+    "turn": 7,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件",
     "priority": 10,
-    "condition": { "requiredFlags": ["intel_wu_contact"] },
+    "condition": {
+      "requiredFlags": [
+        "intel_wu_contact"
+      ]
+    },
     "headline": "吴三桂趁暑请封平西伯，措辞罕见强硬",
     "subhead": "关外八旗近日按兵不动，动向诡谲",
     "body": "山海关急递索爵讨饷，偏值关外八旗久攻不进却忽然沉寂；外城义庄与漕粮货栈近三日死鼠成堆。"
   },
   {
     "id": "news_t3_eunuch_default",
-    "turn": 3,
+    "turn": 7,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件",
@@ -175,19 +377,23 @@
   },
   {
     "id": "news_t4_official_plague",
-    "turn": 4,
+    "turn": 8,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
     "priority": 10,
-    "condition": { "requiredFlags": ["capital_plague_devastated"] },
+    "condition": {
+      "requiredFlags": [
+        "capital_plague_devastated"
+      ]
+    },
     "headline": "京师大疫惨烈，文渊阁急议新首辅",
     "subhead": "李自成襄阳称新顺王，左良玉请封侯",
     "body": "大疫失控致京师军民减员惨重；内阁首辅之位悬空，陈演与倪元璐角逐大印，朝局暗流汹涌。"
   },
   {
     "id": "news_t4_official_default",
-    "turn": 4,
+    "turn": 8,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
@@ -198,7 +404,7 @@
   },
   {
     "id": "news_t4_jiangnan",
-    "turn": 4,
+    "turn": 8,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林",
@@ -209,7 +415,7 @@
   },
   {
     "id": "news_t4_eunuch",
-    "turn": 4,
+    "turn": 8,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件",
@@ -220,19 +426,23 @@
   },
   {
     "id": "news_t5_official_victory",
-    "turn": 5,
+    "turn": 9,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
     "priority": 10,
-    "condition": { "requiredFlags": ["tongguan_victory"] },
+    "condition": {
+      "requiredFlags": [
+        "tongguan_victory"
+      ]
+    },
     "headline": "秦军余威犹在，阁臣李建泰请缨督师",
     "subhead": "宗人府议向诸王筹岁末大饷",
     "body": "潼关捷后朝堂议趁势收复洛阳；大学士李建泰愿散家财督师，满朝文官交口称颂其忠义。"
   },
   {
     "id": "news_t5_official_default",
-    "turn": 5,
+    "turn": 9,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
@@ -243,7 +453,7 @@
   },
   {
     "id": "news_t5_jiangnan",
-    "turn": 5,
+    "turn": 9,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林",
@@ -254,7 +464,7 @@
   },
   {
     "id": "news_t5_eunuch",
-    "turn": 5,
+    "turn": 9,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件",
@@ -265,19 +475,23 @@
   },
   {
     "id": "news_t6_official_jiantai",
-    "turn": 6,
+    "turn": 10,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
     "priority": 10,
-    "condition": { "requiredFlags": ["jiantai_failed"] },
+    "condition": {
+      "requiredFlags": [
+        "jiantai_failed"
+      ]
+    },
     "headline": "督师滞留保定！闯军建国大顺渡黄河",
     "subhead": "奉天殿爆发「东宫南下」空前大辩",
     "body": "李自成西安建国「大顺」踏冰渡河，李建泰行军迟缓不战自溃，朝堂公开激辩储君南迁之议。"
   },
   {
     "id": "news_t6_official_default",
-    "turn": 6,
+    "turn": 10,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
@@ -288,7 +502,7 @@
   },
   {
     "id": "news_t6_jiangnan",
-    "turn": 6,
+    "turn": 10,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林",
@@ -299,7 +513,7 @@
   },
   {
     "id": "news_t6_eunuch",
-    "turn": 6,
+    "turn": 10,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件",
@@ -310,19 +524,23 @@
   },
   {
     "id": "news_t7_official_betrayal",
-    "turn": 7,
+    "turn": 11,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
     "priority": 10,
-    "condition": { "requiredFlags": ["xuan_da_fell"] },
+    "condition": {
+      "requiredFlags": [
+        "xuan_da_fell"
+      ]
+    },
     "headline": "大同宣府献城！周遇吉孤军血战宁武",
     "subhead": "急议是否弃宁远、调吴三桂入卫",
     "body": "晋北数镇未战先降，唯有周遇吉五千孤军死堵宁武关！兵部彻夜激辩是否急调关宁铁骑入卫京师。"
   },
   {
     "id": "news_t7_official_default",
-    "turn": 7,
+    "turn": 11,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
@@ -333,7 +551,7 @@
   },
   {
     "id": "news_t7_jiangnan",
-    "turn": 7,
+    "turn": 11,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林",
@@ -344,7 +562,7 @@
   },
   {
     "id": "news_t7_eunuch",
-    "turn": 7,
+    "turn": 11,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件",
@@ -355,19 +573,23 @@
   },
   {
     "id": "news_t8_official_victory",
-    "turn": 8,
+    "turn": 12,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
     "priority": 10,
-    "condition": { "requiredFlags": ["ningwu_victory"] },
+    "condition": {
+      "requiredFlags": [
+        "ningwu_victory"
+      ]
+    },
     "headline": "宁武大捷重创闯贼！居庸关迎总反攻",
     "subhead": "周遇吉浴血生还，京师士气一振",
     "body": "凭重炮齐射宁武重创大顺前锋，李自成余部孤注一掷扑向居庸关，京师上下严阵以待。"
   },
   {
     "id": "news_t8_official_default",
-    "turn": 8,
+    "turn": 12,
     "outlet": "official",
     "outletName": "《京师官报》",
     "stanceLabel": "内阁口径",
@@ -378,7 +600,7 @@
   },
   {
     "id": "news_t8_jiangnan",
-    "turn": 8,
+    "turn": 12,
     "outlet": "jiangnan",
     "outletName": "《江南清议》",
     "stanceLabel": "东林士林",
@@ -389,7 +611,7 @@
   },
   {
     "id": "news_t8_eunuch",
-    "turn": 8,
+    "turn": 12,
     "outlet": "eunuch_intel",
     "outletName": "《东厂内参》",
     "stanceLabel": "司礼监密件",

@@ -1,11 +1,14 @@
 [
   {
     "id": "t1_wang_briefing",
-    "turn": 1,
+    "turn": 5,
     "type": "secret",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 62, "y": 24 },
+    "mapPos": {
+      "x": 62,
+      "y": 24
+    },
     "locationName": "乾清宫偏殿",
     "title": "乾清宫密室：太仓底簿与东厂密呈",
     "summary": "王承恩连夜求见，呈上户部真实出纳底簿与一叠首辅周延儒私通苏州银号的供词。",
@@ -48,11 +51,20 @@
             "id": "c1_wang_strip_pages",
             "text": "「把那三页伪词当场烧了！太仓底簿与实据朕收下，厂卫绝不许借机罗织党狱。」",
             "effects": {
-              "auditKeys": ["budget"],
-              "addFlags": ["intel_zhou_ready", "zhou_file_clean"],
+              "auditKeys": [
+                "budget"
+              ],
+              "addFlags": [
+                "intel_zhou_ready",
+                "zhou_file_clean"
+              ],
               "authority": 1,
-              "factions": { "eunuch": -6 },
-              "compass": { "pragmatic": 2 }
+              "factions": {
+                "eunuch": -6
+              },
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "火盆燃起青烟，三页伪证化为灰烬。你握住了经得起对质的太仓真账与苏州银号实据，王承恩冷汗涔涔，再不敢夹带私货。",
             "nextStep": "END"
@@ -61,10 +73,21 @@
             "id": "c1_wang_keep_leverage",
             "text": "「留着那三页——大殿之上真假并用，正好一并敲打那些整日清谈的言官！」",
             "effects": {
-              "auditKeys": ["budget"],
-              "addFlags": ["intel_zhou_ready", "zhou_file_tainted", "eunuch_empowered"],
-              "factions": { "eunuch": 10, "donglin": -6 },
-              "compass": { "central": 2 }
+              "auditKeys": [
+                "budget"
+              ],
+              "addFlags": [
+                "intel_zhou_ready",
+                "zhou_file_tainted",
+                "eunuch_empowered"
+              ],
+              "factions": {
+                "eunuch": 10,
+                "donglin": -6
+              },
+              "compass": {
+                "central": 2
+              }
             },
             "outcomeText": "太仓真账已核实，连同东厂夹带的攀咬供词一并收入御案。只是这把双刃剑，一旦被人当堂识破恐生变数。",
             "nextStep": "END"
@@ -97,10 +120,21 @@
             "id": "c1_reward_eunuch",
             "text": "【照单全收，放权东厂】不细查了，放手叫番役盯紧江南官商，先办了周延儒再说！",
             "effects": {
-              "auditKeys": ["budget"],
-              "addFlags": ["intel_zhou_ready", "zhou_file_tainted", "eunuch_empowered"],
-              "factions": { "eunuch": 10, "donglin": -6 },
-              "compass": { "central": 1 }
+              "auditKeys": [
+                "budget"
+              ],
+              "addFlags": [
+                "intel_zhou_ready",
+                "zhou_file_tainted",
+                "eunuch_empowered"
+              ],
+              "factions": {
+                "eunuch": 10,
+                "donglin": -6
+              },
+              "compass": {
+                "central": 1
+              }
             },
             "outcomeText": "你匆匆收下整叠东厂密档并放权番役四出。太仓真账已明，只是未曾细核供词里是否掺杂了厂卫私货。",
             "nextStep": "END"
@@ -109,11 +143,20 @@
             "id": "c1_restrain_eunuch",
             "text": "【核账抑权】太仓底簿与银号票根朕收下，其余攀咬供词一概封存，厂卫不得擅拿朝官。",
             "effects": {
-              "auditKeys": ["budget"],
-              "addFlags": ["intel_zhou_ready", "zhou_file_clean"],
+              "auditKeys": [
+                "budget"
+              ],
+              "addFlags": [
+                "intel_zhou_ready",
+                "zhou_file_clean"
+              ],
               "authority": 1,
-              "factions": { "eunuch": -5 },
-              "compass": { "pragmatic": 1 }
+              "factions": {
+                "eunuch": -5
+              },
+              "compass": {
+                "pragmatic": 1
+              }
             },
             "outcomeText": "太仓真账已核实，且只留无可辩驳的票根实据；王承恩叩首领旨，厂卫未敢僭越半步。",
             "nextStep": "END"
@@ -122,10 +165,17 @@
             "id": "c1_refuse_eunuch_dirt",
             "text": "【斥退密档，明遣御史查账】天子岂可用阉竖黑材料治国？太仓账朕记下了，供词原样烧毁！",
             "effects": {
-              "auditKeys": ["budget"],
+              "auditKeys": [
+                "budget"
+              ],
               "authority": 1,
-              "factions": { "donglin": 8, "eunuch": -12 },
-              "compass": { "pragmatic": -1 }
+              "factions": {
+                "donglin": 8,
+                "eunuch": -12
+              },
+              "compass": {
+                "pragmatic": -1
+              }
             },
             "outcomeText": "你守住了正大光明的君道，只核清太仓实存而未留周延儒把柄；清流闻风心折，王承恩却默默叹了口气。",
             "nextStep": "END"
@@ -136,11 +186,14 @@
   },
   {
     "id": "t1_court_zhou",
-    "turn": 1,
+    "turn": 5,
     "type": "dialogue",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 45, "y": 43 },
+    "mapPos": {
+      "x": 45,
+      "y": 43
+    },
     "locationName": "奉天殿",
     "title": "奉天殿大朝：太仓迷雾与首辅试探",
     "summary": "内阁首辅周延儒率百官哭穷，以辽东告急为名请旨于河南加征应急剿饷。",
@@ -155,7 +208,11 @@
           {
             "id": "c1_court_ambush",
             "text": "「周爱卿先别急着谈河南——王承恩，把那个锦匣捧给首辅瞧瞧。」",
-            "condition": { "requiredFlags": ["zhou_file_clean"] },
+            "condition": {
+              "requiredFlags": [
+                "zhou_file_clean"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {},
             "nextStep": "s2_wang_ambush"
@@ -163,7 +220,11 @@
           {
             "id": "c1_court_ambush_tainted",
             "text": "「周爱卿先别急着谈河南——王承恩，把东厂密呈当堂宣读！」",
-            "condition": { "requiredFlags": ["zhou_file_tainted"] },
+            "condition": {
+              "requiredFlags": [
+                "zhou_file_tainted"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {},
             "nextStep": "s2_tainted_backfire"
@@ -171,7 +232,11 @@
           {
             "id": "c1_court_bluff",
             "text": "「淮安钞关冬月商船反增二成，太仓偏偏空了？周首辅别院的樟木箱，莫非比太仓还满？」",
-            "condition": { "forbiddenFlags": ["intel_zhou_ready"] },
+            "condition": {
+              "forbiddenFlags": [
+                "intel_zhou_ready"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {},
             "nextStep": "s2_bluff_zhou"
@@ -210,7 +275,9 @@
             "id": "c1_tainted_suppress",
             "text": "「闭嘴！后三页不论，前五页太仓底簿难道也是假的？御前喧哗，你是想抗旨吗！」",
             "effects": {
-              "factions": { "donglin": -10 }
+              "factions": {
+                "donglin": -10
+              }
             },
             "nextStep": "s3_verdict"
           },
@@ -219,8 +286,14 @@
             "text": "「放肆！王承恩竟敢呈递瑕疵供词，拖下去掌嘴！今日单议军饷！」",
             "effects": {
               "authority": -1,
-              "factions": { "eunuch": -12, "donglin": 6 },
-              "removeFlags": ["intel_zhou_ready", "zhou_file_tainted"]
+              "factions": {
+                "eunuch": -12,
+                "donglin": 6
+              },
+              "removeFlags": [
+                "intel_zhou_ready",
+                "zhou_file_tainted"
+              ]
             },
             "nextStep": "s3_verdict"
           }
@@ -238,7 +311,9 @@
             "text": "（百官窃窃私语，你面色一沉）「少拿辞官要挟朕！倪元璐，你来说说河南究竟还能不能加税！」",
             "effects": {
               "authority": -1,
-              "factions": { "donglin": -6 }
+              "factions": {
+                "donglin": -6
+              }
             },
             "nextStep": "s2_ni_interject"
           },
@@ -277,16 +352,32 @@
           {
             "id": "c1_raid_zhou",
             "text": "【当堂掀桌】将暗账摔在丹陛之下，锦衣卫立刻锁拿周延儒抄家追赃！",
-            "condition": { "requiredFlags": ["intel_zhou_ready"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_zhou_ready"
+              ]
+            },
             "lockedBehavior": "hide",
             "paranoiaWhisper": "（耳边低语：满朝朱紫皆是硕鼠，不杀一相不足以震天下！）",
             "effects": {
               "budget": 4,
               "authority": 2,
-              "factions": { "donglin": -25, "eunuch": 15 },
-              "compass": { "central": 2 },
-              "addFlags": ["raided_zhou"],
-              "scheduleTriggers": [{ "triggerId": "trig_jiangnan_strike", "delayTurns": 1 }]
+              "factions": {
+                "donglin": -25,
+                "eunuch": 15
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "raided_zhou"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_jiangnan_strike",
+                  "delayTurns": 1
+                }
+              ]
             },
             "outcomeText": "殿前惊雷骤起！锦衣卫当堂剥去周延儒官服锁拿抄家，追缴巨额赃银充入太仓。然江南士林震骇失色，暗流已在运河之畔涌动……",
             "nextStep": "END"
@@ -294,15 +385,30 @@
           {
             "id": "c1_warn_zhou",
             "text": "【散朝暗敲】不破他的体面，退朝后屏退左右亮出暗账，逼周首辅与江南同乡「自愿」认捐军饷。",
-            "condition": { "requiredFlags": ["intel_zhou_ready"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_zhou_ready"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {
               "budget": 2,
               "authority": 1,
-              "factions": { "donglin": -10 },
-              "compass": { "pragmatic": 2 },
-              "addFlags": ["warned_zhou"],
-              "scheduleTriggers": [{ "triggerId": "trig_zhou_sabotage", "delayTurns": 2 }]
+              "factions": {
+                "donglin": -10
+              },
+              "compass": {
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "warned_zhou"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_zhou_sabotage",
+                  "delayTurns": 2
+                }
+              ]
             },
             "outcomeText": "周延儒冷汗浸透绯袍，被迫当场签字带头认捐军饷。他虽保住相位，低头告退时眼底却闪过一丝冰冷的怨毒。",
             "nextStep": "END"
@@ -313,10 +419,21 @@
             "effects": {
               "budget": 2,
               "stability": -2,
-              "factions": { "donglin": 10 },
-              "compass": { "central": -1 },
-              "addFlags": ["henan_tax_hike"],
-              "scheduleTriggers": [{ "triggerId": "trig_henan_rebels", "delayTurns": 1 }]
+              "factions": {
+                "donglin": 10
+              },
+              "compass": {
+                "central": -1
+              },
+              "addFlags": [
+                "henan_tax_hike"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_henan_rebels",
+                  "delayTurns": 1
+                }
+              ]
             },
             "outcomeText": "内阁诸公如释重负，军饷勉强凑出应急银两。但豫西已是赤地千里，这道加税旨意恐将把无数饥民推向流寇。",
             "nextStep": "END"
@@ -328,8 +445,12 @@
               "budget": -1,
               "authority": -1,
               "stability": 1,
-              "factions": { "clan": -10 },
-              "compass": { "pragmatic": -1 }
+              "factions": {
+                "clan": -10
+              },
+              "compass": {
+                "pragmatic": -1
+              }
             },
             "outcomeText": "百官面面相觑，外戚宗室暗怨陛下动了宫中体己银子，但京师坊间很快传开天子仁厚之名。",
             "nextStep": "END"
@@ -340,11 +461,14 @@
   },
   {
     "id": "t1_liaodong_council",
-    "turn": 1,
+    "turn": 5,
     "type": "military",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 81, "y": 32 },
+    "mapPos": {
+      "x": 81,
+      "y": 32
+    },
     "locationName": "山海关 · 兵部急递",
     "title": "兵部军机：关宁铁骑三月缺饷",
     "summary": "吴三桂八百里加急入京，称关宁前线冰天雪地、士卒断粮，索要足额辽饷与便宜行事之权。",
@@ -419,10 +543,18 @@
             "effects": {
               "budget": -2,
               "military": 1,
-              "frontlines": { "liaodong": 12 },
-              "factions": { "military": 15 },
-              "compass": { "pragmatic": 1 },
-              "addFlags": ["wu_funded_t1"]
+              "frontlines": {
+                "liaodong": 12
+              },
+              "factions": {
+                "military": 15
+              },
+              "compass": {
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "wu_funded_t1"
+              ]
             },
             "outcomeText": "银车连夜出关，关宁铁骑士气大振，辽东防线稳固度大幅回升，吴三桂上疏谢恩。",
             "nextStep": "END"
@@ -433,10 +565,19 @@
             "paranoiaWhisper": "（耳边低语：边将多养寇自重，不派内臣盯着，银子全进了他吴家私囊！）",
             "effects": {
               "budget": -1,
-              "frontlines": { "liaodong": 5 },
-              "factions": { "eunuch": 10, "military": -12 },
-              "compass": { "central": 1 },
-              "addFlags": ["liaodong_eunuch_monitor"]
+              "frontlines": {
+                "liaodong": 5
+              },
+              "factions": {
+                "eunuch": 10,
+                "military": -12
+              },
+              "compass": {
+                "central": 1
+              },
+              "addFlags": [
+                "liaodong_eunuch_monitor"
+              ]
             },
             "outcomeText": "辽东暂得喘息，但吴三桂对朝廷派太监监军极度反感，将帅嫌隙已生。",
             "nextStep": "END"
@@ -446,11 +587,24 @@
             "text": "【严旨申斥】国步艰难岂容要挟？令其就地屯田筹粮，违令军法从事！",
             "effects": {
               "authority": 1,
-              "frontlines": { "liaodong": -6 },
-              "factions": { "military": -18 },
-              "compass": { "central": 2 },
-              "addFlags": ["wu_resentment"],
-              "scheduleTriggers": [{ "triggerId": "trig_wu_defiance", "delayTurns": 2 }]
+              "frontlines": {
+                "liaodong": -6
+              },
+              "factions": {
+                "military": -18
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "wu_resentment"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_wu_defiance",
+                  "delayTurns": 2
+                }
+              ]
             },
             "outcomeText": "省下了现银并立了天子威严，但吴三桂接旨后摔碗冷笑——关外风雪更紧，山海关暗流涌动。",
             "nextStep": "END"
@@ -461,11 +615,14 @@
   },
   {
     "id": "t1_private_visit",
-    "turn": 1,
+    "turn": 5,
     "type": "visit",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 45, "y": 64 },
+    "mapPos": {
+      "x": 45,
+      "y": 64
+    },
     "locationName": "正阳门外粥棚",
     "title": "微服暗访：雪夜粥棚与血字催票",
     "summary": "换上布衣悄然出宫，看看正阳门外这批河南流民究竟从何而来。",
@@ -490,9 +647,16 @@
             "text": "【当街亮牌拿人】绝不能坐视百姓受辱！亮出御前腰牌喝止公差，当场开囊散银救济老农。",
             "effects": {
               "stability": 2,
-              "auditKeys": ["henan_famine"],
-              "addFlags": ["intel_henan_famine", "henan_alerted"],
-              "compass": { "pragmatic": -1 }
+              "auditKeys": [
+                "henan_famine"
+              ],
+              "addFlags": [
+                "intel_henan_famine",
+                "henan_alerted"
+              ],
+              "compass": {
+                "pragmatic": -1
+              }
             },
             "outcomeText": "灾民跪地痛哭高呼青天，你夺下了血字催税票。只是巷口那名粮行掌柜见势不妙早已溜走，没过半个时辰，京城几处私粮栈便匆匆闭门烧账。",
             "nextStep": "END"
@@ -502,9 +666,15 @@
             "text": "【待公差走后买票收证】不惊动衙役，悄悄递给老农一锭碎银，换下那张沾血的催税票贴身藏好。",
             "effects": {
               "stability": 1,
-              "auditKeys": ["henan_famine"],
-              "addFlags": ["intel_henan_famine"],
-              "compass": { "pragmatic": 1 }
+              "auditKeys": [
+                "henan_famine"
+              ],
+              "addFlags": [
+                "intel_henan_famine"
+              ],
+              "compass": {
+                "pragmatic": 1
+              }
             },
             "outcomeText": "雪越下越大，你揣着那张沾血的开封催税票无声回到紫禁城。地方官报的「灾情已缓」，原来字字是血。",
             "nextStep": "END"
@@ -522,9 +692,16 @@
             "id": "c1_granary_record",
             "text": "【密录私栈账目，引而不发】记下车牌、掌柜与幕后东家名姓，连同老农血票一并封存。",
             "effects": {
-              "auditKeys": ["henan_famine"],
-              "addFlags": ["intel_henan_famine", "intel_henan_deep"],
-              "compass": { "pragmatic": 2 }
+              "auditKeys": [
+                "henan_famine"
+              ],
+              "addFlags": [
+                "intel_henan_famine",
+                "intel_henan_deep"
+              ],
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "方才粥棚前袖手旁观令你心头沉重，但你亲手抓住了比「地方瞒灾」更深的一条黑线——京城私粮栈竟在吃河南灾民的绝户粮。",
             "nextStep": "END"
@@ -535,10 +712,19 @@
             "effects": {
               "stability": 2,
               "authority": -1,
-              "factions": { "donglin": -8, "clan": -8 },
-              "auditKeys": ["henan_famine"],
-              "addFlags": ["intel_henan_famine"],
-              "compass": { "central": 1 }
+              "factions": {
+                "donglin": -8,
+                "clan": -8
+              },
+              "auditKeys": [
+                "henan_famine"
+              ],
+              "addFlags": [
+                "intel_henan_famine"
+              ],
+              "compass": {
+                "central": 1
+              }
             },
             "outcomeText": "雪夜里城南粮栈火把通明，流民抢着领回救命粮。但主事掌柜早已跳墙逃遁，幕后东家连夜销毁总账，明日朝堂必起大波澜。",
             "nextStep": "END"
@@ -549,11 +735,14 @@
   },
   {
     "id": "t2_sun_campaign",
-    "turn": 2,
+    "turn": 6,
     "type": "military",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 36, "y": 54 },
+    "mapPos": {
+      "x": 36,
+      "y": 54
+    },
     "locationName": "潼关 · 文华殿议军",
     "title": "文华殿密议：孙传庭秦兵出关方略",
     "summary": "满朝言官严催孙传庭立刻出潼关决战，但秦兵仅练成六成、粮草未齐。",
@@ -640,15 +829,31 @@
           {
             "id": "c2_sun_deep_granary",
             "text": "【抄没京城私粮栈充军赈灾，准孙传庭稳守练兵】谁说无粮？把倒卖河南赈粮的私栈抄出来送去潼关！",
-            "condition": { "requiredFlags": ["intel_henan_deep"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_henan_deep"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {
               "stability": 2,
               "military": 2,
-              "frontlines": { "zhongyuan": 16 },
-              "factions": { "military": 16, "donglin": -10, "clan": -8 },
-              "compass": { "pragmatic": 2, "central": 1 },
-              "addFlags": ["sun_ready", "sun_relief_strategy"]
+              "frontlines": {
+                "zhongyuan": 16
+              },
+              "factions": {
+                "military": 16,
+                "donglin": -10,
+                "clan": -8
+              },
+              "compass": {
+                "pragmatic": 2,
+                "central": 1
+              },
+              "addFlags": [
+                "sun_ready",
+                "sun_relief_strategy"
+              ]
             },
             "outcomeText": "当你报出京城私粮栈的账目与东家名姓，陈演脸色瞬间惨白！抄出的赈粮星夜运往潼关，未动太仓一两现银便保住了秦军精锐与中原民心！",
             "nextStep": "END"
@@ -656,16 +861,29 @@
           {
             "id": "c2_sun_famine_plan",
             "text": "【摔出开封血字催税票：先赈流民、稳守练兵】河南哪来的「因粮于敌」？朕亲眼见过灾民血票，谁敢再瞎催战立刻革职！",
-            "condition": { "requiredFlags": ["intel_henan_famine"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_henan_famine"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {
               "budget": -1,
               "stability": 2,
               "military": 1,
-              "frontlines": { "zhongyuan": 14 },
-              "factions": { "military": 15 },
-              "compass": { "pragmatic": 2 },
-              "addFlags": ["sun_ready", "sun_relief_strategy"]
+              "frontlines": {
+                "zhongyuan": 14
+              },
+              "factions": {
+                "military": 15
+              },
+              "compass": {
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "sun_ready",
+                "sun_relief_strategy"
+              ]
             },
             "outcomeText": "血票落地，方才叫嚣最凶的言官齐齐噤声。孙传庭热泪盈眶拜伏于地，领旨稳守潼关、一面赈抚饥民一面加紧练兵。",
             "nextStep": "END"
@@ -676,10 +894,19 @@
             "effects": {
               "budget": -2,
               "military": 2,
-              "frontlines": { "zhongyuan": 10 },
-              "factions": { "military": 15, "donglin": -8 },
-              "compass": { "pragmatic": 1 },
-              "addFlags": ["sun_ready"]
+              "frontlines": {
+                "zhongyuan": 10
+              },
+              "factions": {
+                "military": 15,
+                "donglin": -8
+              },
+              "compass": {
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "sun_ready"
+              ]
             },
             "outcomeText": "孙传庭领旨回关厉兵秣马，言官们虽怨你挥霍国帑，但秦军战力终得稳步成形。",
             "nextStep": "END"
@@ -687,14 +914,25 @@
           {
             "id": "c2_sun_bluff_censors",
             "text": "【无证强压言官】朕早派密使查过河南惨状，你们少拿官报糊弄朕！只发薄饷，命孙传庭固守待机。",
-            "condition": { "forbiddenFlags": ["intel_henan_famine"] },
+            "condition": {
+              "forbiddenFlags": [
+                "intel_henan_famine"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {
               "budget": -1,
               "authority": -1,
-              "frontlines": { "zhongyuan": 7 },
-              "factions": { "donglin": -10, "military": 5 },
-              "addFlags": ["sun_ready"]
+              "frontlines": {
+                "zhongyuan": 7
+              },
+              "factions": {
+                "donglin": -10,
+                "military": 5
+              },
+              "addFlags": [
+                "sun_ready"
+              ]
             },
             "outcomeText": "言官当堂追问密使查的是哪几个州县，你一时语塞只能以皇威硬压。秦军虽保住了练兵时间，但朝堂威信折损不少。",
             "nextStep": "END"
@@ -706,11 +944,25 @@
             "effects": {
               "authority": 1,
               "military": -1,
-              "frontlines": { "zhongyuan": 5 },
-              "factions": { "donglin": 10, "military": -15 },
-              "compass": { "central": 2 },
-              "addFlags": ["sun_rushed_battle"],
-              "scheduleTriggers": [{ "triggerId": "trig_sun_defeat", "delayTurns": 1 }]
+              "frontlines": {
+                "zhongyuan": 5
+              },
+              "factions": {
+                "donglin": 10,
+                "military": -15
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "sun_rushed_battle"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_sun_defeat",
+                  "delayTurns": 1
+                }
+              ]
             },
             "outcomeText": "言官齐声称颂陛下英断，孙传庭仰天长叹领命出征……连绵春雨之中，秦军前景未卜。",
             "nextStep": "END"
@@ -721,18 +973,25 @@
   },
   {
     "id": "t2_jiangnan_delegation",
-    "turn": 2,
+    "turn": 6,
     "type": "dialogue",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 69, "y": 69 },
+    "mapPos": {
+      "x": 69,
+      "y": 69
+    },
     "locationName": "内阁暖阁 · 江南使团",
     "title": "暖阁交锋：江南士绅请命与商税博弈",
     "summary": "倪元璐率江南代表入阁，就税赋、漕运与厂卫权柄展开激烈拉锯。",
     "entrySteps": [
       {
         "stepId": "s1_after_raid",
-        "condition": { "requiredFlags": ["raided_zhou"] }
+        "condition": {
+          "requiredFlags": [
+            "raided_zhou"
+          ]
+        }
       }
     ],
     "steps": [
@@ -806,9 +1065,16 @@
             "effects": {
               "budget": 1,
               "authority": 1,
-              "factions": { "donglin": -20, "eunuch": 8 },
-              "compass": { "central": 2 },
-              "addFlags": ["jiangnan_crackdown"]
+              "factions": {
+                "donglin": -20,
+                "eunuch": 8
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "jiangnan_crackdown"
+              ]
             },
             "outcomeText": "带头闹事者被押入诏狱，江南一时噤声交出部分积欠，但东林文官彻底与你离心。",
             "nextStep": "END"
@@ -819,8 +1085,13 @@
             "effects": {
               "budget": 2,
               "corruption": 6,
-              "factions": { "donglin": 12 },
-              "compass": { "pragmatic": 1, "central": -1 }
+              "factions": {
+                "donglin": 12
+              },
+              "compass": {
+                "pragmatic": 1,
+                "central": -1
+              }
             },
             "outcomeText": "现银很快入库，江南士林态度缓和；但官商勾结更深，官僚贪墨损耗悄然攀升。",
             "nextStep": "END"
@@ -831,8 +1102,12 @@
             "effects": {
               "authority": -1,
               "stability": 1,
-              "factions": { "donglin": 15 },
-              "compass": { "central": -2 }
+              "factions": {
+                "donglin": 15
+              },
+              "compass": {
+                "central": -2
+              }
             },
             "outcomeText": "倪元璐长揖谢恩，江南风波渐息，但百官见你退让，皇权威慑有所下滑。",
             "nextStep": "END"
@@ -843,11 +1118,14 @@
   },
   {
     "id": "t2_clan_banquet",
-    "turn": 2,
+    "turn": 6,
     "type": "dialogue",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 50, "y": 42 },
+    "mapPos": {
+      "x": 50,
+      "y": 42
+    },
     "locationName": "皇极殿偏殿",
     "title": "勋戚劝捐宴：国丈周奎哭穷记",
     "summary": "召见嘉定伯周奎等京师豪富外戚，试图从他们堆积如山的私库中筹措军饷。",
@@ -886,9 +1164,16 @@
             "effects": {
               "budget": 4,
               "stability": 1,
-              "factions": { "clan": -25 },
-              "compass": { "central": 2, "pragmatic": 1 },
-              "addFlags": ["clan_alienated"]
+              "factions": {
+                "clan": -25
+              },
+              "compass": {
+                "central": 2,
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "clan_alienated"
+              ]
             },
             "outcomeText": "周奎吓得瘫软在地，满座勋戚忍痛吐出巨款充入太仓，京师百姓拍手称快，然皇室宗亲彻底寒心。",
             "nextStep": "END"
@@ -899,8 +1184,12 @@
             "effects": {
               "budget": 3,
               "authority": -1,
-              "factions": { "clan": 12 },
-              "compass": { "pragmatic": 2 }
+              "factions": {
+                "clan": 12
+              },
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "周奎磕头如捣蒜，勋戚们见既有震慑又有恩典，争相认捐巨银，只是拿皇权恩典换银略损天子威仪。",
             "nextStep": "END"
@@ -920,8 +1209,12 @@
             "effects": {
               "budget": 3,
               "authority": -1,
-              "factions": { "clan": 12 },
-              "compass": { "pragmatic": 2 }
+              "factions": {
+                "clan": 12
+              },
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "国丈笑逐颜开，勋戚争相认捐，只是拿皇权恩典换银，略损天子威仪。",
             "nextStep": "END"
@@ -931,8 +1224,12 @@
             "text": "【顾念亲情】罢了，量力乐捐即可，莫伤了皇后与宗室体面。",
             "effects": {
               "budget": 1,
-              "factions": { "clan": 8 },
-              "compass": { "pragmatic": -1 }
+              "factions": {
+                "clan": 8
+              },
+              "compass": {
+                "pragmatic": -1
+              }
             },
             "outcomeText": "众人敷衍凑出一点碎银，高呼万岁散席而去。",
             "nextStep": "END"
@@ -943,11 +1240,14 @@
   },
   {
     "id": "t2_eunuch_secret",
-    "turn": 2,
+    "turn": 6,
     "type": "secret",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 69, "y": 28 },
+    "mapPos": {
+      "x": 69,
+      "y": 28
+    },
     "locationName": "东厂秘档库",
     "title": "东厂密档：盛京蜡丸真伪之谜",
     "summary": "东厂刑讯一名辽东行商，搜出疑似盛京致山海关的蜡丸密信，真伪却令人生疑。",
@@ -985,9 +1285,16 @@
             "text": "【另派御前暗桩复核】拨银密遣一名不属东厂的边关老卒，去宁远核实信中提到的吴家亲眷与驿道暗记。",
             "effects": {
               "budget": -1,
-              "auditKeys": ["liaodong_troops"],
-              "addFlags": ["intel_wu_contact", "intel_wu_verified"],
-              "compass": { "pragmatic": 2 }
+              "auditKeys": [
+                "liaodong_troops"
+              ],
+              "addFlags": [
+                "intel_wu_contact",
+                "intel_wu_verified"
+              ],
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "半月后边关老卒密报：信中暗记与吴三桂舅父祖大寿在盛京的私印完全吻合——确是清廷真遣密使试探宁远，并非空穴来风。",
             "nextStep": "END"
@@ -996,10 +1303,19 @@
             "id": "c2_keep_wu_intel",
             "text": "【照单密存抄本】不必再花银子查了！宁可信其有，把这份供词与抄本锁入御匣，朕心里有数。",
             "effects": {
-              "auditKeys": ["liaodong_troops"],
-              "addFlags": ["intel_wu_contact", "intel_wu_unverified"],
-              "factions": { "eunuch": 8 },
-              "compass": { "central": 1 }
+              "auditKeys": [
+                "liaodong_troops"
+              ],
+              "addFlags": [
+                "intel_wu_contact",
+                "intel_wu_unverified"
+              ],
+              "factions": {
+                "eunuch": 8
+              },
+              "compass": {
+                "central": 1
+              }
             },
             "outcomeText": "你把未经复核的刑讯抄本锁入御匣。只是那份「是否又是反间计」的疑云，从此挥之不去。",
             "nextStep": "END"
@@ -1009,9 +1325,16 @@
             "text": "【焚毁疑信，绝不中反间计】袁崇焕的前车之鉴血犹未干！当场烧掉此信，封口勿提，用人不疑！",
             "effects": {
               "sanity": 6,
-              "auditKeys": ["liaodong_troops"],
-              "factions": { "military": 8, "eunuch": -6 },
-              "compass": { "pragmatic": -1 }
+              "auditKeys": [
+                "liaodong_troops"
+              ],
+              "factions": {
+                "military": 8,
+                "eunuch": -6
+              },
+              "compass": {
+                "pragmatic": -1
+              }
             },
             "outcomeText": "蜡丸化为灰烬，你长舒一口气，亲手斩断了猜忌边将的心魔；王承恩欲言又止，终究叩首退下。",
             "nextStep": "END"
@@ -1030,9 +1353,16 @@
             "text": "【拨银外线复核】不可轻信刑讯口供，另派心腹暗桩去关外核实真假！",
             "effects": {
               "budget": -1,
-              "auditKeys": ["liaodong_troops"],
-              "addFlags": ["intel_wu_contact", "intel_wu_verified"],
-              "compass": { "pragmatic": 2 }
+              "auditKeys": [
+                "liaodong_troops"
+              ],
+              "addFlags": [
+                "intel_wu_contact",
+                "intel_wu_verified"
+              ],
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "虽费了一笔暗线密费，但核实了信中印鉴确系盛京旧部所发，辽东虚实已然在握。",
             "nextStep": "END"
@@ -1041,10 +1371,19 @@
             "id": "c2_plan_keep_raw",
             "text": "【直接密存御匣】无风不起浪，抄本朕收下了，绝不可走漏半点风声。",
             "effects": {
-              "auditKeys": ["liaodong_troops"],
-              "addFlags": ["intel_wu_contact", "intel_wu_unverified"],
-              "factions": { "eunuch": 8 },
-              "compass": { "central": 1 }
+              "auditKeys": [
+                "liaodong_troops"
+              ],
+              "addFlags": [
+                "intel_wu_contact",
+                "intel_wu_unverified"
+              ],
+              "factions": {
+                "eunuch": 8
+              },
+              "compass": {
+                "central": 1
+              }
             },
             "outcomeText": "你将东厂抄本收入御匣，辽东军情渐明，只是未经复核的口供究竟有几分分量，尚难预料。",
             "nextStep": "END"
@@ -1055,22 +1394,33 @@
   },
   {
     "id": "t3_tongguan_crisis",
-    "turn": 3,
+    "turn": 7,
     "type": "military",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 35, "y": 57 },
+    "mapPos": {
+      "x": 35,
+      "y": 57
+    },
     "locationName": "潼关前线",
     "title": "军机急报：潼关血战与中原决胜",
     "summary": "盛夏大战打响，孙传庭秦军与李自成主力在潼关外展开决定陕西归属的血战。",
     "entrySteps": [
       {
         "stepId": "s1_after_defeat",
-        "condition": { "requiredFlags": ["tongguan_disaster"] }
+        "condition": {
+          "requiredFlags": [
+            "tongguan_disaster"
+          ]
+        }
       },
       {
         "stepId": "s1_sun_ready",
-        "condition": { "requiredFlags": ["sun_ready"] }
+        "condition": {
+          "requiredFlags": [
+            "sun_ready"
+          ]
+        }
       }
     ],
     "steps": [
@@ -1129,15 +1479,25 @@
           {
             "id": "c3_sun_triumph",
             "text": "【全线反攻，诱敌聚歼！】准孙传庭依计纵兵出击，正面挫败闯贼主力！",
-            "condition": { "requiredFlags": ["sun_ready"] },
+            "condition": {
+              "requiredFlags": [
+                "sun_ready"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {
               "authority": 2,
               "stability": 1,
               "military": 1,
-              "frontlines": { "zhongyuan": 22 },
-              "factions": { "military": 15 },
-              "addFlags": ["tongguan_victory"]
+              "frontlines": {
+                "zhongyuan": 22
+              },
+              "factions": {
+                "military": 15
+              },
+              "addFlags": [
+                "tongguan_victory"
+              ]
             },
             "outcomeText": "捷报飞传紫禁城！养精蓄锐的秦军以火器大破闯军前锋，李自成败退豫西，中原战局一举逆转！",
             "nextStep": "END"
@@ -1147,8 +1507,12 @@
             "text": "【急调内帑增援，死守潼关】不求全歼，务必把闯贼挡在陕西之外！",
             "effects": {
               "budget": -1,
-              "frontlines": { "zhongyuan": 12 },
-              "factions": { "military": 8 }
+              "frontlines": {
+                "zhongyuan": 12
+              },
+              "factions": {
+                "military": 8
+              }
             },
             "outcomeText": "增援粮草星夜运抵，孙传庭死死钉住了潼关雄隘，虽未能反攻，却保住了西北屏障。",
             "nextStep": "END"
@@ -1159,9 +1523,16 @@
             "effects": {
               "authority": -1,
               "military": 1,
-              "frontlines": { "zhongyuan": -6, "liaodong": 4 },
-              "compass": { "pragmatic": 1 },
-              "addFlags": ["tongguan_lost"]
+              "frontlines": {
+                "zhongyuan": -6,
+                "liaodong": 4
+              },
+              "compass": {
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "tongguan_lost"
+              ]
             },
             "outcomeText": "潼关外围失控，但总算保留了一支能战之师退守关中与山西要道。",
             "nextStep": "END"
@@ -1172,11 +1543,14 @@
   },
   {
     "id": "t3_capital_plague",
-    "turn": 3,
+    "turn": 7,
     "type": "dialogue",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 54, "y": 40 },
+    "mapPos": {
+      "x": 54,
+      "y": 40
+    },
     "locationName": "顺天府 · 奉天殿",
     "title": "崇祯大疫：京师疙瘩瘟暗涌",
     "summary": "盛夏酷暑，京师外城突发离奇急症，朝夕之间死者枕藉，顺天府却竭力掩盖。",
@@ -1227,16 +1601,29 @@
           {
             "id": "c3_plague_raid_pharmacy",
             "text": "【抄没囤药大行，精准封控三处漕栈！】顺天府勾结药行发国难财——抄他们的药材施民，立斩瞒疫官吏！",
-            "condition": { "requiredFlags": ["intel_plague_deep"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_plague_deep"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {
               "stability": 2,
               "military": 1,
               "authority": 1,
-              "factions": { "donglin": -8 },
-              "auditKeys": ["capital_plague"],
-              "addFlags": ["plague_controlled"],
-              "compass": { "central": 1, "pragmatic": 2 }
+              "factions": {
+                "donglin": -8
+              },
+              "auditKeys": [
+                "capital_plague"
+              ],
+              "addFlags": [
+                "plague_controlled"
+              ],
+              "compass": {
+                "central": 1,
+                "pragmatic": 2
+              }
             },
             "outcomeText": "当你点出三家大药行与顺天府胥吏的暗账，陈演冷汗直流！未耗太仓分毫便收缴足额药材，精准封控三处疫栈，全城欢呼！",
             "nextStep": "END"
@@ -1244,15 +1631,25 @@
           {
             "id": "c3_plague_smart",
             "text": "【精准封控三处疫栈、灭鼠焚秽】只封最先起疫的宣武、崇文三处漕粮货栈，军民分治施药！",
-            "condition": { "requiredFlags": ["intel_plague_truth"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_plague_truth"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {
               "budget": -1,
               "stability": 2,
               "military": 1,
-              "auditKeys": ["capital_plague"],
-              "addFlags": ["plague_controlled"],
-              "compass": { "pragmatic": 2 }
+              "auditKeys": [
+                "capital_plague"
+              ],
+              "addFlags": [
+                "plague_controlled"
+              ],
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "精准隔离了最早爆发的三处外城货栈，军营未受波及，京师百姓交口称颂天子救命之恩。",
             "nextStep": "END"
@@ -1263,9 +1660,15 @@
             "effects": {
               "budget": -2,
               "stability": 2,
-              "auditKeys": ["capital_plague"],
-              "addFlags": ["plague_controlled"],
-              "compass": { "central": 1 }
+              "auditKeys": [
+                "capital_plague"
+              ],
+              "addFlags": [
+                "plague_controlled"
+              ],
+              "compass": {
+                "central": 1
+              }
             },
             "outcomeText": "虽耗费了宝贵军资，但雷霆防疫遏止了鼠疫蔓延，保住了京师百万军民元气。",
             "nextStep": "END"
@@ -1274,9 +1677,18 @@
             "id": "c3_plague_ignore",
             "text": "【从陈演之议，严禁造谣】大敌当前哪有银子管瘟疫？斥责言官耸人听闻，照常收税！",
             "effects": {
-              "factions": { "donglin": -6 },
-              "addFlags": ["plague_ignored"],
-              "scheduleTriggers": [{ "triggerId": "trig_plague_outbreak", "delayTurns": 1 }]
+              "factions": {
+                "donglin": -6
+              },
+              "addFlags": [
+                "plague_ignored"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_plague_outbreak",
+                  "delayTurns": 1
+                }
+              ]
             },
             "outcomeText": "陈演暗暗松了口气，省下了太仓银两；但夜幕降临后，京师巷陌间的哭声正越传越远……",
             "nextStep": "END"
@@ -1287,18 +1699,25 @@
   },
   {
     "id": "t3_wu_ultimatum",
-    "turn": 3,
+    "turn": 7,
     "type": "military",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 80, "y": 24 },
+    "mapPos": {
+      "x": 80,
+      "y": 24
+    },
     "locationName": "山海关",
     "title": "山海关急递：吴三桂请封平西伯",
     "summary": "吴三桂趁盛夏中原吃紧派心腹入京，索要平西伯爵位与巨额军饷。",
     "entrySteps": [
       {
         "stepId": "s1_defiant",
-        "condition": { "requiredFlags": ["wu_defiance_happened"] }
+        "condition": {
+          "requiredFlags": [
+            "wu_defiance_happened"
+          ]
+        }
       }
     ],
     "steps": [
@@ -1312,7 +1731,11 @@
           {
             "id": "c3_wu_show_verified",
             "text": "「把那封经边关暗桩核实过的盛京蜡丸密信封入密函，单独送给吴总兵！」",
-            "condition": { "requiredFlags": ["intel_wu_verified"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_wu_verified"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {},
             "nextStep": "s2_wu_shocked"
@@ -1320,7 +1743,11 @@
           {
             "id": "c3_wu_show_unverified",
             "text": "「把东厂审出来的盛京蜡丸抄本摔给来使——朕倒要问问吴三桂意欲何为！」",
-            "condition": { "requiredFlags": ["intel_wu_unverified"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_wu_unverified"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {},
             "nextStep": "s2_wu_furious"
@@ -1328,7 +1755,11 @@
           {
             "id": "c3_wu_bluff",
             "text": "「关外八旗近日静得出奇——吴总兵莫非收了盛京什么体面信物，才这么有底气向朕要价？」",
-            "condition": { "forbiddenFlags": ["intel_wu_contact"] },
+            "condition": {
+              "forbiddenFlags": [
+                "intel_wu_contact"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {},
             "nextStep": "s2_wu_bluff_res"
@@ -1351,7 +1782,11 @@
           {
             "id": "c3_wu_defiant_verified",
             "text": "「把边关核实过的盛京密信副本封给吴三桂——叫他看清楚祖大寿的私印！」",
-            "condition": { "requiredFlags": ["intel_wu_verified"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_wu_verified"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {},
             "nextStep": "s2_wu_shocked"
@@ -1359,7 +1794,11 @@
           {
             "id": "c3_wu_defiant_unverified",
             "text": "「把东厂刑讯得来的蜡丸抄本直接摔去山海关！」",
-            "condition": { "requiredFlags": ["intel_wu_unverified"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_wu_unverified"
+              ]
+            },
             "lockedBehavior": "hide",
             "effects": {},
             "nextStep": "s2_wu_furious"
@@ -1384,10 +1823,20 @@
             "text": "【密信留底，冷言敲打】批回八字：「朕信你忠心，好自为之。」不费一银拿捏其七寸，但东厂亦知你按下了通敌案。",
             "effects": {
               "authority": 2,
-              "frontlines": { "liaodong": 16 },
-              "factions": { "military": 8, "eunuch": 8 },
-              "compass": { "central": 1, "pragmatic": 2 },
-              "addFlags": ["wu_tamed"]
+              "frontlines": {
+                "liaodong": 16
+              },
+              "factions": {
+                "military": 8,
+                "eunuch": 8
+              },
+              "compass": {
+                "central": 1,
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "wu_tamed"
+              ]
             },
             "outcomeText": "未费太仓一两现银便镇住了不可一世的吴三桂！他撤回索封之请死守山海关，但王承恩眼里闪过一丝意味深长的笑意。",
             "nextStep": "END"
@@ -1398,10 +1847,19 @@
             "effects": {
               "budget": -1,
               "authority": 1,
-              "frontlines": { "liaodong": 20 },
-              "factions": { "military": 20, "eunuch": -6 },
-              "compass": { "pragmatic": 1 },
-              "addFlags": ["wu_tamed"]
+              "frontlines": {
+                "liaodong": 20
+              },
+              "factions": {
+                "military": 20,
+                "eunuch": -6
+              },
+              "compass": {
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "wu_tamed"
+              ]
             },
             "outcomeText": "吴三桂闻悉陛下亲焚密件，在关头向紫禁城痛哭叩首。虽耗了一笔赏银，关宁铁骑却从此真正归心。",
             "nextStep": "END"
@@ -1420,10 +1878,18 @@
             "text": "【强压质疑，以皇威震慑】少拿袁崇焕压朕！想自证清白，便撤回索封、老实守好山海关！",
             "effects": {
               "authority": -1,
-              "frontlines": { "liaodong": 8 },
-              "factions": { "military": -14 },
-              "compass": { "central": 2 },
-              "addFlags": ["wu_tamed"]
+              "frontlines": {
+                "liaodong": 8
+              },
+              "factions": {
+                "military": -14
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "wu_tamed"
+              ]
             },
             "outcomeText": "吴三桂终究不敢公然抗旨，撤回了索爵要求；但用未经复核的东厂口供敲打边将，让关宁诸将人人自危。",
             "nextStep": "END"
@@ -1434,8 +1900,13 @@
             "effects": {
               "budget": -1,
               "authority": -2,
-              "frontlines": { "liaodong": 10 },
-              "factions": { "eunuch": -10, "military": 6 }
+              "frontlines": {
+                "liaodong": 10
+              },
+              "factions": {
+                "eunuch": -10,
+                "military": 6
+              }
             },
             "outcomeText": "你不得不当众把东厂推出来背锅才稳住山海关，皇权威严因此受损。",
             "nextStep": "END"
@@ -1454,9 +1925,15 @@
             "text": "【见好就收，准发半饷】既然总兵体谅国难，朕拨半饷劳军，爵位留待破清之后！",
             "effects": {
               "budget": -1,
-              "frontlines": { "liaodong": 10 },
-              "factions": { "military": -4 },
-              "compass": { "pragmatic": 1 }
+              "frontlines": {
+                "liaodong": 10
+              },
+              "factions": {
+                "military": -4
+              },
+              "compass": {
+                "pragmatic": 1
+              }
             },
             "outcomeText": "你凭一句不动声色的试探吓退了对方的狮子大开口，省下了一半军饷与爵位，只是吴三桂对你的戒心更深了。",
             "nextStep": "END"
@@ -1466,9 +1943,15 @@
             "text": "【趁势逼退，一文不给】既能守住，便不必再讨银子了，退下！",
             "effects": {
               "authority": 1,
-              "frontlines": { "liaodong": -10 },
-              "factions": { "military": -16 },
-              "compass": { "central": 2 }
+              "frontlines": {
+                "liaodong": -10
+              },
+              "factions": {
+                "military": -16
+              },
+              "compass": {
+                "central": 2
+              }
             },
             "outcomeText": "来使脸色难看地拂袖而去，关宁营中很快传出朝廷猜忌功臣的风言风语。",
             "nextStep": "END"
@@ -1488,9 +1971,16 @@
             "effects": {
               "budget": -2,
               "authority": -1,
-              "frontlines": { "liaodong": 15 },
-              "factions": { "military": 12 },
-              "compass": { "central": -1, "pragmatic": 1 }
+              "frontlines": {
+                "liaodong": 15
+              },
+              "factions": {
+                "military": 12
+              },
+              "compass": {
+                "central": -1,
+                "pragmatic": 1
+              }
             },
             "outcomeText": "虽大出血且助长边将气焰，但山海关防线总算稳如磐石。",
             "nextStep": "END"
@@ -1500,9 +1990,15 @@
             "text": "【断然拒绝】爵位岂容边将讨价还价？斥回其请，另派偏将分其兵权！",
             "effects": {
               "authority": 1,
-              "frontlines": { "liaodong": -14 },
-              "factions": { "military": -20 },
-              "compass": { "central": 2 }
+              "frontlines": {
+                "liaodong": -14
+              },
+              "factions": {
+                "military": -20
+              },
+              "compass": {
+                "central": 2
+              }
             },
             "outcomeText": "保住了朝廷体面，但关宁军心大乱，山海关防务出现致命裂痕。",
             "nextStep": "END"
@@ -1513,11 +2009,14 @@
   },
   {
     "id": "t3_plague_visit",
-    "turn": 3,
+    "turn": 7,
     "type": "visit",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 58, "y": 58 },
+    "mapPos": {
+      "x": 58,
+      "y": 58
+    },
     "locationName": "外城义庄",
     "title": "暗访疫坊：城南鼠患与药行黑幕",
     "summary": "冒着染疫风险亲赴外城义庄与漕粮货栈，看看这场诡病背后究竟藏着什么。",
@@ -1534,9 +2033,17 @@
             "text": "【顺藤摸瓜，密查大药行与顺天府暗账】冒着被巡役撞破的风险潜入药行后门，查清是谁在发国难财。",
             "effects": {
               "sanity": -5,
-              "auditKeys": ["capital_plague"],
-              "addFlags": ["intel_plague_truth", "intel_plague_deep"],
-              "compass": { "central": 1, "pragmatic": 1 }
+              "auditKeys": [
+                "capital_plague"
+              ],
+              "addFlags": [
+                "intel_plague_truth",
+                "intel_plague_deep"
+              ],
+              "compass": {
+                "central": 1,
+                "pragmatic": 1
+              }
             },
             "outcomeText": "你顶着恶臭与险情拿到了三家大药行贿赂顺天府的密单，也摸清了三处疫源货栈的位置；归宫时寒热交作，心神损耗不小。",
             "nextStep": "END"
@@ -1545,10 +2052,16 @@
             "id": "c3_plague_record",
             "text": "【只绘三处疫栈地形，速回宫防疫】人命关天无暇扯皮，记清三处货栈方位便立刻回宫调兵封控。",
             "effects": {
-              "auditKeys": ["capital_plague"],
-              "addFlags": ["intel_plague_truth"],
+              "auditKeys": [
+                "capital_plague"
+              ],
+              "addFlags": [
+                "intel_plague_truth"
+              ],
               "stability": 1,
-              "compass": { "pragmatic": 2 }
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "你亲手摸清了城南三处起疫货栈的准确位置，戳穿了顺天府「偶发风寒」的谎言。",
             "nextStep": "END"
@@ -1559,9 +2072,15 @@
             "effects": {
               "budget": -1,
               "stability": 2,
-              "auditKeys": ["capital_plague"],
-              "addFlags": ["intel_plague_truth"],
-              "compass": { "pragmatic": -1 }
+              "auditKeys": [
+                "capital_plague"
+              ],
+              "addFlags": [
+                "intel_plague_truth"
+              ],
+              "compass": {
+                "pragmatic": -1
+              }
             },
             "outcomeText": "义庄内外药烟升起，百姓泣拜不止；你记下疫源回宫，虽花了一笔急银，城南人心却大为安定。",
             "nextStep": "END"
@@ -1572,18 +2091,25 @@
   },
   {
     "id": "t4_cabinet_shakeup",
-    "turn": 4,
+    "turn": 8,
     "type": "dialogue",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 56, "y": 38 },
+    "mapPos": {
+      "x": 56,
+      "y": 38
+    },
     "locationName": "文渊阁",
     "title": "内阁易相：新首辅之争",
     "summary": "周延儒或已倒台或已失势，陈演与倪元璐两大势力争夺内阁首辅大位。",
     "entrySteps": [
       {
         "stepId": "s1_post_raid",
-        "condition": { "requiredFlags": ["raided_zhou"] }
+        "condition": {
+          "requiredFlags": [
+            "raided_zhou"
+          ]
+        }
       }
     ],
     "steps": [
@@ -1678,9 +2204,16 @@
             "effects": {
               "corruption": -6,
               "authority": 1,
-              "factions": { "donglin": 15, "eunuch": -8 },
-              "compass": { "pragmatic": 2 },
-              "addFlags": ["ni_premier"]
+              "factions": {
+                "donglin": 15,
+                "eunuch": -8
+              },
+              "compass": {
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "ni_premier"
+              ]
             },
             "outcomeText": "倪元璐临危拜相，朝野清流精神一振，六部推诿贪腐之风明显收敛。",
             "nextStep": "END"
@@ -1690,10 +2223,22 @@
             "text": "【顺水推舟，任命陈演为首辅】此刻不宜再掀风波，要个听话圆滑的替朕周旋六部。",
             "effects": {
               "authority": 1,
-              "factions": { "donglin": -6, "clan": 8 },
-              "compass": { "central": -1 },
-              "addFlags": ["chen_yan_promoted"],
-              "scheduleTriggers": [{ "triggerId": "trig_chen_yan_corruption", "delayTurns": 2 }]
+              "factions": {
+                "donglin": -6,
+                "clan": 8
+              },
+              "compass": {
+                "central": -1
+              },
+              "addFlags": [
+                "chen_yan_promoted"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_chen_yan_corruption",
+                  "delayTurns": 2
+                }
+              ]
             },
             "outcomeText": "陈演感恩戴德叩首谢恩，朝堂表面一时平和，但京官私下送礼买官的暗门已悄然打开……",
             "nextStep": "END"
@@ -1705,10 +2250,22 @@
             "effects": {
               "authority": 2,
               "sanity": -10,
-              "factions": { "donglin": -18, "eunuch": 14 },
-              "compass": { "central": 3 },
-              "addFlags": ["eunuch_unchecked"],
-              "scheduleTriggers": [{ "triggerId": "trig_eunuch_overreach", "delayTurns": 2 }]
+              "factions": {
+                "donglin": -18,
+                "eunuch": 14
+              },
+              "compass": {
+                "central": 3
+              },
+              "addFlags": [
+                "eunuch_unchecked"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_eunuch_overreach",
+                  "delayTurns": 2
+                }
+              ]
             },
             "outcomeText": "你一人独揽阁权，圣旨推行迅捷无比，但龙体愈发疲惫，厂卫也借机悄然坐大。",
             "nextStep": "END"
@@ -1719,11 +2276,14 @@
   },
   {
     "id": "t4_zuo_liangyu",
-    "turn": 4,
+    "turn": 8,
     "type": "military",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 52, "y": 72 },
+    "mapPos": {
+      "x": 52,
+      "y": 72
+    },
     "locationName": "武昌行营",
     "title": "襄阳称王与武昌悍将：左良玉坐大",
     "summary": "李自成在襄阳称「新顺王」建制，坐拥湖广重兵的左良玉却按兵不动、狮子大开口。",
@@ -1776,11 +2336,25 @@
             "text": "【封宁南侯，许其就地筹粮】先稳住长江中游，莫逼反了这头猛虎！",
             "effects": {
               "authority": -1,
-              "frontlines": { "zhongyuan": 8 },
-              "factions": { "military": 12 },
-              "compass": { "central": -2, "pragmatic": 1 },
-              "addFlags": ["zuo_appeased"],
-              "scheduleTriggers": [{ "triggerId": "trig_zuo_plunder", "delayTurns": 2 }]
+              "frontlines": {
+                "zhongyuan": 8
+              },
+              "factions": {
+                "military": 12
+              },
+              "compass": {
+                "central": -2,
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "zuo_appeased"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_zuo_plunder",
+                  "delayTurns": 2
+                }
+              ]
             },
             "outcomeText": "左良玉得意受封，暂且按兵保住武昌；但无约束的军阀已悄然张开獠牙……",
             "nextStep": "END"
@@ -1791,10 +2365,19 @@
             "effects": {
               "budget": -1,
               "authority": 1,
-              "frontlines": { "zhongyuan": 10 },
-              "factions": { "military": 4, "donglin": 6 },
-              "compass": { "pragmatic": 1 },
-              "addFlags": ["zuo_checked"]
+              "frontlines": {
+                "zhongyuan": 10
+              },
+              "factions": {
+                "military": 4,
+                "donglin": 6
+              },
+              "compass": {
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "zuo_checked"
+              ]
             },
             "outcomeText": "虽费了些许现银，但总算将左良玉勉强套上朝廷缰绳，稳住了长江防线。",
             "nextStep": "END"
@@ -1804,10 +2387,18 @@
             "text": "【严旨申斥，分拆其部将】绝不养虎为患！令其立刻出兵收复襄阳，否则削职查办！",
             "effects": {
               "authority": 2,
-              "frontlines": { "zhongyuan": -6 },
-              "factions": { "military": -16 },
-              "compass": { "central": 2 },
-              "addFlags": ["zuo_hostile"]
+              "frontlines": {
+                "zhongyuan": -6
+              },
+              "factions": {
+                "military": -16
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "zuo_hostile"
+              ]
             },
             "outcomeText": "朝廷立住了天子威仪，左良玉怒极却不敢公然谋反，只是从此对京师号令阳奉阴违。",
             "nextStep": "END"
@@ -1818,11 +2409,14 @@
   },
   {
     "id": "t4_qing_border_probe",
-    "turn": 4,
+    "turn": 8,
     "type": "military",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 70, "y": 20 },
+    "mapPos": {
+      "x": 70,
+      "y": 20
+    },
     "locationName": "喜峰口长城",
     "title": "秋高马肥：八旗游骑试探蓟镇",
     "summary": "关外八旗精骑沿喜峰口、墙子岭频繁试探长城薄弱处，似欲入塞大掠畿辅。",
@@ -1840,9 +2434,15 @@
             "effects": {
               "budget": -1,
               "military": 1,
-              "frontlines": { "liaodong": 14 },
-              "factions": { "military": 10 },
-              "addFlags": ["jizhen_fortified"]
+              "frontlines": {
+                "liaodong": 14
+              },
+              "factions": {
+                "military": 10
+              },
+              "addFlags": [
+                "jizhen_fortified"
+              ]
             },
             "outcomeText": "周遇吉亲督士卒夜筑炮台，打退了清军多股试探骑兵，蓟镇长城固若金汤。",
             "nextStep": "END"
@@ -1851,9 +2451,13 @@
             "id": "c4_qing_guerrilla",
             "text": "【坚壁清野，节俭守备】太仓紧张，命蓟镇州县收粮入城坚壁，莫轻启野战。",
             "effects": {
-              "frontlines": { "liaodong": 7 },
+              "frontlines": {
+                "liaodong": 7
+              },
               "stability": -1,
-              "compass": { "pragmatic": 1 }
+              "compass": {
+                "pragmatic": 1
+              }
             },
             "outcomeText": "未动国库分毫，凭坚壁清野勉强挡住了清军秋掠，但边民田舍颇有惊扰。",
             "nextStep": "END"
@@ -1864,11 +2468,14 @@
   },
   {
     "id": "t4_macau_envoy",
-    "turn": 4,
+    "turn": 8,
     "type": "secret",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 75, "y": 78 },
+    "mapPos": {
+      "x": 75,
+      "y": 78
+    },
     "locationName": "礼部会同馆",
     "title": "西学东渐：澳门火炮工匠密抵京师",
     "summary": "徐光启旧部牵线，一批澳门西洋铸炮师携新式火炮图纸秘密抵京，工部却争议激烈。",
@@ -1892,10 +2499,20 @@
             "effects": {
               "budget": -1,
               "military": 2,
-              "frontlines": { "liaodong": 6, "zhongyuan": 8 },
-              "factions": { "donglin": -8, "military": 12 },
-              "compass": { "pragmatic": 3 },
-              "addFlags": ["imperial_cannon_foundry"]
+              "frontlines": {
+                "liaodong": 6,
+                "zhongyuan": 8
+              },
+              "factions": {
+                "donglin": -8,
+                "military": 12
+              },
+              "compass": {
+                "pragmatic": 3
+              },
+              "addFlags": [
+                "imperial_cannon_foundry"
+              ]
             },
             "outcomeText": "京师火药局另辟西洋铸炮厂，炉火日夜通明，新式红夷大炮正陆续试铸成型。",
             "nextStep": "END"
@@ -1905,7 +2522,9 @@
             "text": "【只购图纸，由工部自行仿造】省下重金，避免惊动守旧清流。",
             "effects": {
               "military": 1,
-              "compass": { "pragmatic": 1 }
+              "compass": {
+                "pragmatic": 1
+              }
             },
             "outcomeText": "工部虽按图仿制出数门新炮，但因工艺简陋，射程威力终究逊色一筹。",
             "nextStep": "END"
@@ -1925,10 +2544,20 @@
             "effects": {
               "budget": -1,
               "military": 2,
-              "frontlines": { "liaodong": 6, "zhongyuan": 8 },
-              "factions": { "donglin": -6, "military": 12 },
-              "compass": { "pragmatic": 3 },
-              "addFlags": ["imperial_cannon_foundry"]
+              "frontlines": {
+                "liaodong": 6,
+                "zhongyuan": 8
+              },
+              "factions": {
+                "donglin": -6,
+                "military": 12
+              },
+              "compass": {
+                "pragmatic": 3
+              },
+              "addFlags": [
+                "imperial_cannon_foundry"
+              ]
             },
             "outcomeText": "京师西洋炮局正式开炉，第一批新式红夷炮试射轰鸣震彻西郊。",
             "nextStep": "END"
@@ -1938,8 +2567,12 @@
             "text": "【采纳折中，购图仿造】防人之心不可无，购下图纸遣返洋匠，由工部自行试造。",
             "effects": {
               "military": 1,
-              "factions": { "donglin": 5 },
-              "compass": { "pragmatic": 1 }
+              "factions": {
+                "donglin": 5
+              },
+              "compass": {
+                "pragmatic": 1
+              }
             },
             "outcomeText": "守旧派齐声称赞陛下持重，但工部仿制的火炮屡屡炸膛，进展缓慢。",
             "nextStep": "END"

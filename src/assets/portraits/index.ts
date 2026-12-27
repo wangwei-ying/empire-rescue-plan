@@ -1,5 +1,6 @@
 import chenYan from './chen_yan.jpg'
 import donglinScholar from './donglin_scholar.jpg'
+import hongChengchou from './hong_chengchou.jpg'
 import liZicheng from './li_zicheng.jpg'
 import refugeeElder from './refugee_elder.jpg'
 import sunChuanting from './sun_chuanting.jpg'
@@ -22,4 +23,5 @@ export const PORTRAIT_MAP: Record<string, string> = {
   zuo_liangyu: zuoLiangyu,
   zhou_yuji: zhouYuji,
   li_zicheng: liZicheng,
+  hong_chengchou: hongChengchou,
 }

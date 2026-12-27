@@ -1740,10 +1740,10 @@ button {
   opacity: 0.86;
 }
 
-/* 8-Season Countdown Timeline */
+/* 12-Season Countdown Timeline */
 .season-timeline {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 4px;
   padding: 8px 18px 0;
 }

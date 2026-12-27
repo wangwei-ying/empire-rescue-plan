@@ -57,8 +57,8 @@ export function MapStage() {
         </div>
       </div>
 
-      {/* 8-Season Timeline — future chapters remain sealed */}
-      <div className="season-timeline" aria-label="八季时局">
+      {/* 12-Season Timeline — future chapters remain sealed */}
+      <div className="season-timeline" aria-label="十二季时局">
         {pack.config.turnTitles.map((title, idx) => {
           const turnNum = idx + 1
           const status =

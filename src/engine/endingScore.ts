@@ -171,8 +171,8 @@ export const ENDING_META_MAP: Record<string, EndingSummaryMeta> = {
     posthumousTitle: '明思宗 · 殉社稷烈皇帝',
     epicQuote: '「景阳钟响空殿无臣，独登万岁山以身殉二百七十六年社稷。」',
     verdictClose:
-      '八季宵衣旰食终难挽天倾，然天子死社稷、不降不走不割地，那一树古槐之下，终成华夏史册最苍凉的绝唱。',
-    shareHook: '鏖战八季终难挽天倾，景阳钟响，独登万岁山以身殉社稷……',
+      '十二季宵衣旰食终难挽天倾，然天子死社稷、不降不走不割地，那一树古槐之下，终成华夏史册最苍凉的绝唱。',
+    shareHook: '鏖战十二季终难挽天倾，景阳钟响，独登万岁山以身殉社稷……',
   },
   ending_mutiny: {
     groupId: 'mutiny',
@@ -233,7 +233,7 @@ export const CODEX_ENDING_GROUPS: Array<{
   { groupId: 'warlords', title: '藩镇割据 · 晚唐重演', category: '终局', summary: '京师虽存，然左良玉、边镇尾大不掉，号令不出九门。' },
   { groupId: 'puppet', title: '权臣傀儡 · 深宫幽帝', category: '终局', summary: '一路妥协保住社稷，却交出财兵大权沦为虚君。' },
   { groupId: 'alienated', title: '众叛亲离 · 孤君独坐', category: '终局', summary: '极端铁腕熬过外患，却耗尽人心清流，成乾清宫孤影。' },
-  { groupId: 'meishan', title: '煤山悲歌 · 天子死社稷', category: '终局', summary: '苦战八季终难挽天倾，独登万岁山殉社稷。' },
+  { groupId: 'meishan', title: '煤山悲歌 · 天子死社稷', category: '终局', summary: '苦战十二季终难挽天倾，独登万岁山殉社稷。' },
   { groupId: 'mutiny', title: '九边兵变 · 财政崩盘', category: '红线', summary: '国库跌穿 -6，九边断饷焚营哗变。' },
   { groupId: 'puppet_redline', title: '深宫傀儡 · 权臣架空', category: '红线', summary: '中途权威归零，被内阁厂卫联合架空。' },
   { groupId: 'uprising', title: '众叛亲离 · 京师内变', category: '红线', summary: '中途民心归零，京师饥民与兵丁自内破门。' },
@@ -564,7 +564,7 @@ function buildReignChapters(
   }
 
   if (state.resources.sanity <= 40) {
-    civicActs.push(`八季焦劳之间你多次透支龙体燃命批政，终局心神仅剩 ${state.resources.sanity}/100，圣心多疑已深渗骨髓`)
+    civicActs.push(`十二季焦劳之间你多次透支龙体燃命批政，终局心神仅剩 ${state.resources.sanity}/100，圣心多疑已深渗骨髓`)
   } else {
     civicActs.push(`全程克制焦躁、未陷燃命心魔，终局龙体心神仍稳守 ${state.resources.sanity}/100，民心稳定定格 ${state.resources.stability}/10`)
   }
@@ -577,7 +577,7 @@ function buildReignChapters(
 }
 
 /**
- * Side-by-side comparison: Real 1642-1644 Ming History vs. What the Player Changed!
+ * Side-by-side comparison: Real 1640-1644 Ming History vs. What the Player Changed!
  */
 function buildHistoryRewrites(
   state: GameState,
@@ -585,6 +585,64 @@ function buildHistoryRewrites(
   f: Set<string>,
 ): HistoryRewrite[] {
   const list: HistoryRewrite[] = []
+
+  // 0a. 崇祯十三年洛阳福王之变
+  if (f.has('luoyang_saved')) {
+    list.push({
+      topic: '崇祯十三年 · 洛阳福王之变',
+      realHistory: '正史中洛阳福王一毛不拔致守军开城，李自成夺银数百万两赈民、从此势不可挡',
+      yourChange: '本局你铁腕强借福王府半数窖银发饷赈民，保住洛阳重镇、掐断了闯军早期暴富之源',
+      outcome: 'rewritten',
+    })
+  } else if (f.has('luoyang_fell_early')) {
+    list.push({
+      topic: '崇祯十三年 · 洛阳福王之变',
+      realHistory: '正史中福王藏银拒捐致洛阳城破，闯军因夺王府窖银而兵锋暴涨',
+      yourChange: '本局你顾忌宗室体面温言劝捐，未能阻止洛阳城破与闯军坐大',
+      outcome: 'repeated',
+    })
+  }
+
+  // 0b. 崇祯十四年松锦大战与洪承畴
+  if (f.has('songjin_victory')) {
+    list.push({
+      topic: '崇祯十四年 · 松锦十三万大军决战',
+      realHistory: '正史中崇祯严旨催战致笔架山粮绝，十三万关宁大军覆没、洪承畴被俘降清',
+      yourChange: '本局你提前识破笔架山死穴并设下红夷炮伏击，反破八旗精骑、保全洪承畴与辽东主力',
+      outcome: 'rewritten',
+    })
+  } else if (f.has('songjin_preserved')) {
+    list.push({
+      topic: '崇祯十四年 · 松锦十三万大军决战',
+      realHistory: '正史中松锦一战耗尽大明关外数十年家底，洪承畴兵败被俘',
+      yourChange: '本局你准洪承畴稳进保军，奇迹将十万关宁主力安全撤回宁远，保住辽东元气',
+      outcome: 'rewritten',
+    })
+  } else if (f.has('songjin_disaster')) {
+    list.push({
+      topic: '崇祯十四年 · 松锦十三万大军决战',
+      realHistory: '正史中严旨催战致笔架山失守，十三万明军溃散、洪承畴陷落敌手',
+      yourChange: '本局你同样急于求成严旨催战，重演了松锦大溃败的历史惨剧',
+      outcome: 'repeated',
+    })
+  }
+
+  // 0c. 崇祯十四年开封黄河水患
+  if (f.has('kaifeng_saved')) {
+    list.push({
+      topic: '开封危城与黄河大堤',
+      realHistory: '正史中黄河决口淹没古都开封，三十万军民葬身鱼腹、中原化为泽国',
+      yourChange: '本局你严禁掘堤并以重饷强运粮船入城，保住了开封古都与三十万生民',
+      outcome: 'rewritten',
+    })
+  } else if (f.has('kaifeng_flooded')) {
+    list.push({
+      topic: '开封危城与黄河大堤',
+      realHistory: '正史中黄河水灌开封，古都倾覆、百姓十不存一',
+      yourChange: '本局你默许决堤水攻，虽暂退闯军却重演了三十万生灵涂炭之悲剧',
+      outcome: 'repeated',
+    })
+  }
 
   // 1. 首辅周延儒与太仓迷雾
   if (f.has('raided_zhou')) {
@@ -708,13 +766,13 @@ function buildHistoryRewrites(
   } else if (ending.triggerOnRedLine) {
     list.push({
       topic: '大明二百七十六年国祚',
-      realHistory: '正史中崇祯苦撑至崇祯十七年三月（第 8 季）方告覆灭',
+      realHistory: '正史中崇祯苦撑至崇祯十七年三月（第 12 季）方告覆灭',
       yourChange: `本局因红线崩盘提前止步于第 ${state.turn} 季，帝国比正史更早倾覆`,
       outcome: 'repeated',
     })
   }
 
-  return list.slice(0, 6)
+  return list.slice(0, 8)
 }
 
 function buildCharacterFates(
@@ -726,6 +784,30 @@ function buildCharacterFates(
   const isCollapse = ending.triggerOnRedLine || ending.id === 'ending_meishan_final'
   const isSouth =
     ending.id === 'ending_southern_ming_retreat' || ending.id === 'ending_southern_ming'
+
+  // 0. 洪承畴
+  if (f.has('songjin_victory') && !isCollapse) {
+    fates.push({
+      name: '洪承畴',
+      title: '蓟辽总督 · 松锦大捷统帅',
+      fate: '松锦一役凭笔架山红夷炮伏击大破八旗，保全十三万关宁虎师，战后晋封「辽国公」，成为大明北疆铁壁，彻底改写了降清污名。',
+      tone: 'positive',
+    })
+  } else if (f.has('hong_survived') && !isCollapse) {
+    fates.push({
+      name: '洪承畴',
+      title: '蓟辽总督 · 兵部尚书',
+      fate: '松山危局中奉旨率车营血战断后，硬生生将十万关宁精锐带回宁远，而后统筹九边防务、保住大明辽东元气。',
+      tone: 'positive',
+    })
+  } else if (f.has('songjin_disaster')) {
+    fates.push({
+      name: '洪承畴',
+      title: '前蓟辽总督',
+      fate: '笔架山粮绝后兵败松山被俘，大明关外数十年家底一朝丧尽，成为后世史家最痛心的转折点。',
+      tone: 'negative',
+    })
+  }
 
   // 1. 孙传庭
   if (f.has('luoyang_recovered') && !isCollapse) {
@@ -814,7 +896,7 @@ function buildCharacterFates(
       title: '司礼监秉笔太监',
       fate: isCollapse
         ? '在京师乱局中拼死护卫乾清宫门，最终倒在乱兵刀锋之下。'
-        : '始终侍立御前奔走传旨，见证了这八季春秋每一道惊雷落笔。',
+        : '始终侍立御前奔走传旨，见证了这十二季春秋每一道惊雷落笔。',
       tone: isCollapse ? 'negative' : 'neutral',
     })
   }
@@ -945,8 +1027,8 @@ export function evaluateEnding(
     groupId: ending.id,
     groupName: ending.title,
     posthumousTitle: '大明思宗皇帝',
-    epicQuote: '「八季春秋尘埃落定，功过是非留待青史评说。」',
-    verdictClose: '八季惊涛骇浪至此收官，功过留待后人评说。',
+    epicQuote: '「十二季春秋尘埃落定，功过是非留待青史评说。」',
+    verdictClose: '十二季惊涛骇浪至此收官，功过留待后人评说。',
     shareHook: `我打出了《${ending.title}》结局！`,
   }
 
@@ -1068,7 +1150,7 @@ export function evaluateEnding(
   let calibrated = rawDims.reduce((sum, d) => sum + d.score, 0)
 
   if (ending.triggerOnRedLine) {
-    calibrated = Math.min(calibrated, Math.round(18 + state.turn * 4.5))
+    calibrated = Math.min(calibrated, Math.round(18 + (state.turn / pack.config.maxTurns) * 34))
   } else if (isZhongxing) {
     calibrated = Math.max(84, Math.min(100, calibrated + 3))
   } else if (ending.id === 'ending_southern_ming_retreat' || ending.id === 'ending_southern_ming') {

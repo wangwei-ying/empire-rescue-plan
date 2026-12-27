@@ -23,7 +23,7 @@ import {
 } from './sound'
 import { resolveTurn } from './turnResolver'
 
-const STORAGE_KEY = 'empire-rescue-plan:save:v4'
+const STORAGE_KEY = 'empire-rescue-plan:save:v5'
 
 export interface TranscriptEntry {
   kind: 'npc' | 'player' | 'narration'
@@ -245,8 +245,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       dossierOpen: false,
       toast: {
         id: ++toastCounter,
-        title: '重开八季大明战役',
-        detail: '崇祯十五年冬，万历以来的积弊尽在眼前。',
+        title: '重开十二季大明战役',
+        detail: '崇祯十三年秋，洛阳危局与松锦烽烟尽在眼前。',
         tone: 'info',
       },
     })

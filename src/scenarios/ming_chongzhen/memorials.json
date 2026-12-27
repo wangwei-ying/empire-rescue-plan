@@ -1,7 +1,397 @@
 [
   {
-    "id": "m1_henan_relief",
+    "id": "mp1_fawang_relief",
     "turn": 1,
+    "title": "河南按察司请开常平仓赈济豫西疏",
+    "sender": "河南按察司",
+    "senderTitle": "地方提刑官",
+    "faction": "donglin",
+    "urgency": "urgent",
+    "content": "豫西赤地千里、蝗旱蔽日，民间易子而食。恳请特旨开常平仓平粜赈粥，以遏饥民成群投闯。",
+    "options": {
+      "approve": {
+        "label": "准开义仓",
+        "stampText": "准奏 · 开仓",
+        "effects": {
+          "budget": -1,
+          "stability": 2,
+          "frontlines": {
+            "zhongyuan": 6
+          },
+          "factions": {
+            "donglin": 6
+          },
+          "compass": {
+            "pragmatic": 1
+          }
+        },
+        "resultSummary": "开仓施粥耗银一笔，却稳住了中原数州饥民，延缓闯军扩编。"
+      },
+      "reject": {
+        "label": "留粮充军",
+        "stampText": "驳回 · 留军",
+        "effects": {
+          "budget": 1,
+          "stability": -1,
+          "frontlines": {
+            "zhongyuan": -5
+          },
+          "compass": {
+            "central": 1
+          }
+        },
+        "resultSummary": "存粮留作军资，豫西流离百姓怨声四起。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "authority": -1
+        },
+        "resultSummary": "压案不批，地方官不敢擅自开仓，灾情暗自蔓延。"
+      }
+    }
+  },
+  {
+    "id": "mp1_yang_bonus",
+    "turn": 1,
+    "title": "兵部请拨内帑补发湖广剿饷疏",
+    "sender": "兵部尚书",
+    "senderTitle": "中枢兵政",
+    "faction": "military",
+    "urgency": "normal",
+    "content": "杨嗣昌督师十面张网，川鄂将士转战千里、欠饷逾季。请特拨现银犒赏军前，以免边将懈战。",
+    "options": {
+      "approve": {
+        "label": "准拨犒饷",
+        "stampText": "准奏 · 犒军",
+        "effects": {
+          "budget": -1,
+          "military": 1,
+          "frontlines": {
+            "zhongyuan": 5
+          },
+          "factions": {
+            "military": 8
+          }
+        },
+        "resultSummary": "银车发往夷陵大营，湖广官兵军心一振。"
+      },
+      "reject": {
+        "label": "令督师自筹",
+        "stampText": "驳回",
+        "effects": {
+          "factions": {
+            "military": -6
+          },
+          "frontlines": {
+            "zhongyuan": -4
+          }
+        },
+        "resultSummary": "省下现银，前线诸将怨言顿生、追剿渐趋敷衍。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "authority": -1
+        },
+        "resultSummary": "兵部悬案待决，湖广军情渐失先机。"
+      }
+    }
+  },
+  {
+    "id": "mp2_liao_grain",
+    "turn": 2,
+    "title": "天津登莱海运辽粮疏",
+    "sender": "天津巡抚",
+    "senderTitle": "海运督臣",
+    "faction": "military",
+    "urgency": "urgent",
+    "content": "锦州被围，陆路转运屡遭八旗游骑袭扰。恳请增派登莱沙船由海路直运米豆赴宁远松山，以续十三万大军军粮。",
+    "options": {
+      "approve": {
+        "label": "准增海运",
+        "stampText": "准奏 · 海运",
+        "effects": {
+          "budget": -1,
+          "frontlines": {
+            "liaodong": 8
+          },
+          "factions": {
+            "military": 8
+          },
+          "compass": {
+            "pragmatic": 1
+          }
+        },
+        "resultSummary": "百余艘沙船冒风北航，松山前线粮饷顿见宽裕。"
+      },
+      "reject": {
+        "label": "仍行陆运",
+        "stampText": "驳回",
+        "effects": {
+          "frontlines": {
+            "liaodong": -6
+          },
+          "factions": {
+            "military": -6
+          }
+        },
+        "resultSummary": "省下雇船费，关外陆路粮车屡被清军游骑截烧。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "corruption": 2
+        },
+        "resultSummary": "拖延误事，海运沙船坐耗港费、粮草延误。"
+      }
+    }
+  },
+  {
+    "id": "mp2_prison_sun",
+    "turn": 2,
+    "title": "都察院请核查关宁虚冒兵额疏",
+    "sender": "左都御史",
+    "senderTitle": "风宪之长",
+    "faction": "donglin",
+    "urgency": "normal",
+    "content": "辽东岁耗饷银数百万，然边镇吃空饷积弊甚深。请遣御史随军清点关宁实额，以刹贪风。",
+    "options": {
+      "approve": {
+        "label": "准清虚额",
+        "stampText": "准奏 · 核兵",
+        "effects": {
+          "corruption": -5,
+          "budget": 1,
+          "factions": {
+            "donglin": 8,
+            "military": -8
+          },
+          "compass": {
+            "central": 1
+          }
+        },
+        "resultSummary": "核出虚报兵额追回岁银，虽令部分边将不悦，却刹住了军中贪风。"
+      },
+      "reject": {
+        "label": "战前勿扰军",
+        "stampText": "驳回 · 缓查",
+        "effects": {
+          "factions": {
+            "military": 8,
+            "donglin": -6
+          },
+          "corruption": 2
+        },
+        "resultSummary": "保住大战前夕将帅体面，关宁军心安定，虚冒积弊依旧。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "authority": -1
+        },
+        "resultSummary": "搁置不议，言官与边将各自腹诽。"
+      }
+    }
+  },
+  {
+    "id": "mp3_border_reward",
+    "turn": 3,
+    "title": "礼部请优恤松锦阵亡将士疏",
+    "sender": "礼部尚书",
+    "senderTitle": "典制重臣",
+    "faction": "military",
+    "urgency": "normal",
+    "content": "松锦血战惨烈，阵亡将士骸骨曝于霜雪。请颁特旨从优抚恤遗属、建祠致祭，以固九边死战之心。",
+    "options": {
+      "approve": {
+        "label": "准予优恤",
+        "stampText": "准奏 · 优恤",
+        "effects": {
+          "budget": -1,
+          "stability": 1,
+          "military": 1,
+          "factions": {
+            "military": 10,
+            "donglin": 5
+          }
+        },
+        "resultSummary": "圣恩广布九边，阵亡将士遗孤感泣，边军士气重振。"
+      },
+      "reject": {
+        "label": "减半抚恤",
+        "stampText": "减半",
+        "effects": {
+          "factions": {
+            "military": -10
+          },
+          "stability": -1
+        },
+        "resultSummary": "虽省少许银两，却寒透了关宁老兵之心。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "authority": -1,
+          "factions": {
+            "military": -5
+          }
+        },
+        "resultSummary": "抚恤无期，九边军营渐生怨望。"
+      }
+    }
+  },
+  {
+    "id": "mp3_kaifeng_grain",
+    "turn": 3,
+    "title": "户部请截留南漕十万石急救中原疏",
+    "sender": "户部侍郎",
+    "senderTitle": "度支要员",
+    "faction": "donglin",
+    "urgency": "urgent",
+    "content": "河南开封与周边州县粮价飞涨，若不截留部分南漕北上之粮就近拨济中原，恐致豫地尽陷。",
+    "options": {
+      "approve": {
+        "label": "准截南漕",
+        "stampText": "准奏 · 济豫",
+        "effects": {
+          "budget": -1,
+          "stability": 1,
+          "frontlines": {
+            "zhongyuan": 8
+          },
+          "compass": {
+            "pragmatic": 1
+          }
+        },
+        "resultSummary": "南漕粮船改道济豫，中原军民暂免断炊之危。"
+      },
+      "reject": {
+        "label": "全数运京",
+        "stampText": "驳回 · 运京",
+        "effects": {
+          "budget": 1,
+          "frontlines": {
+            "zhongyuan": -6
+          },
+          "stability": -1
+        },
+        "resultSummary": "京师太仓略充，中原前线缺粮窘迫。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "corruption": 2
+        },
+        "resultSummary": "粮船滞泊运河月余，腐损偷盗严重。"
+      }
+    }
+  },
+  {
+    "id": "mp4_city_defense",
+    "turn": 4,
+    "title": "兵部请修缮京师外城火炮台疏",
+    "sender": "京营提督",
+    "senderTitle": "禁军统帅",
+    "faction": "military",
+    "urgency": "urgent",
+    "content": "清军借墙子岭入塞震惊京畿，外城垛口火炮台年久失修。恳请拨银修筑炮台、备齐铅子火药，以防不测。",
+    "options": {
+      "approve": {
+        "label": "准修炮台",
+        "stampText": "准奏 · 固防",
+        "effects": {
+          "budget": -1,
+          "military": 1,
+          "frontlines": {
+            "liaodong": 5
+          },
+          "factions": {
+            "military": 6
+          }
+        },
+        "resultSummary": "京师外城炮台焕然一新，守城火器战力悄然提升。"
+      },
+      "reject": {
+        "label": "暂缓兴工",
+        "stampText": "驳回",
+        "effects": {
+          "military": -1,
+          "factions": {
+            "military": -5
+          }
+        },
+        "resultSummary": "省下工费，但外城城防隐患依旧。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "authority": -1
+        },
+        "resultSummary": "工部与兵部互相推诿，冬前寸砖未动。"
+      }
+    }
+  },
+  {
+    "id": "mp4_salt_arrears",
+    "turn": 4,
+    "title": "两淮巡盐御史请宽限盐商积欠疏",
+    "sender": "两淮巡盐御史",
+    "senderTitle": "江南财赋官",
+    "faction": "donglin",
+    "urgency": "normal",
+    "content": "今岁战火阻滞漕路，两淮盐商声称周转艰难，恳请朝廷宽限今秋盐课，来年再行补缴。",
+    "options": {
+      "approve": {
+        "label": "准予宽限",
+        "stampText": "准奏 · 缓课",
+        "effects": {
+          "budget": -1,
+          "factions": {
+            "donglin": 10
+          },
+          "compass": {
+            "central": -1
+          }
+        },
+        "resultSummary": "江南盐商与清流一片颂声，然太仓岁入再添缺口。"
+      },
+      "reject": {
+        "label": "严催足额",
+        "stampText": "驳回 · 严催",
+        "effects": {
+          "budget": 2,
+          "corruption": -3,
+          "factions": {
+            "donglin": -10
+          },
+          "compass": {
+            "central": 1,
+            "pragmatic": 1
+          }
+        },
+        "resultSummary": "盐商不敢再装穷，乖乖补齐今秋盐银入库，东林颇有微词。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "corruption": 3
+        },
+        "resultSummary": "不置可否之间，官商默契瓜分了半数盐课。"
+      }
+    }
+  },
+  {
+    "id": "m1_henan_relief",
+    "turn": 5,
     "title": "河南请缓征灾区田赋疏",
     "sender": "河南巡抚",
     "senderTitle": "封疆大吏",
@@ -12,26 +402,58 @@
       "approve": {
         "label": "准奏缓征",
         "stampText": "准奏 · 缓征",
-        "effects": { "budget": -1, "stability": 2, "frontlines": { "zhongyuan": 8 }, "factions": { "donglin": 8 }, "compass": { "pragmatic": 1 }, "addFlags": ["henan_tax_relief"] },
+        "effects": {
+          "budget": -1,
+          "stability": 2,
+          "frontlines": {
+            "zhongyuan": 8
+          },
+          "factions": {
+            "donglin": 8
+          },
+          "compass": {
+            "pragmatic": 1
+          },
+          "addFlags": [
+            "henan_tax_relief"
+          ]
+        },
         "resultSummary": "减免灾赋略损现银，却稳住了中原民心与防线。"
       },
       "reject": {
         "label": "驳回照征",
         "stampText": "驳回 · 照征",
-        "effects": { "budget": 1, "stability": -2, "frontlines": { "zhongyuan": -8 }, "factions": { "donglin": -6 }, "compass": { "central": 1 } },
+        "effects": {
+          "budget": 1,
+          "stability": -2,
+          "frontlines": {
+            "zhongyuan": -8
+          },
+          "factions": {
+            "donglin": -6
+          },
+          "compass": {
+            "central": 1
+          }
+        },
         "resultSummary": "榨出些许军饷，豫地怨声载道、流寇趁机扩编。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1, "factions": { "donglin": -5 } },
+        "effects": {
+          "authority": -1,
+          "factions": {
+            "donglin": -5
+          }
+        },
         "resultSummary": "压案不批，地方官无所适从，朝野私议优柔。"
       }
     }
   },
   {
     "id": "m1_eunuch_supervise",
-    "turn": 1,
+    "turn": 5,
     "title": "司礼监请设京营监军疏",
     "sender": "司礼监",
     "senderTitle": "内廷近侍",
@@ -42,26 +464,50 @@
       "approve": {
         "label": "准设监军",
         "stampText": "准奏 · 监军",
-        "effects": { "corruption": -5, "factions": { "eunuch": 12, "military": -10, "donglin": -8 }, "compass": { "central": 1 }, "addFlags": ["ky_eunuch_guard"] },
+        "effects": {
+          "corruption": -5,
+          "factions": {
+            "eunuch": 12,
+            "military": -10,
+            "donglin": -8
+          },
+          "compass": {
+            "central": 1
+          },
+          "addFlags": [
+            "ky_eunuch_guard"
+          ]
+        },
         "resultSummary": "内臣进驻压低贪墨，但武将与文官群起不满。"
       },
       "reject": {
         "label": "不准干军",
         "stampText": "驳回",
-        "effects": { "factions": { "military": 8, "eunuch": -8, "donglin": 6 }, "compass": { "central": -1 } },
+        "effects": {
+          "factions": {
+            "military": 8,
+            "eunuch": -8,
+            "donglin": 6
+          },
+          "compass": {
+            "central": -1
+          }
+        },
         "resultSummary": "维护将领体面、军心稍安，吃空饷积弊依旧。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "暂搁此议，内廷与兵部各自猜忌。"
       }
     }
   },
   {
     "id": "m2_sea_ban",
-    "turn": 2,
+    "turn": 6,
     "title": "福建请暂开月港海禁疏",
     "sender": "福建巡抚",
     "senderTitle": "东南督抚",
@@ -72,26 +518,47 @@
       "approve": {
         "label": "准开市舶",
         "stampText": "准奏 · 通商",
-        "effects": { "budget": 2, "factions": { "donglin": -6 }, "compass": { "pragmatic": 2 }, "addFlags": ["fujian_port_open"] },
+        "effects": {
+          "budget": 2,
+          "factions": {
+            "donglin": -6
+          },
+          "compass": {
+            "pragmatic": 2
+          },
+          "addFlags": [
+            "fujian_port_open"
+          ]
+        },
         "resultSummary": "洋税白银入库解燃眉之急，守旧礼官略有非议。"
       },
       "reject": {
         "label": "严守海禁",
         "stampText": "驳回 · 严禁",
-        "effects": { "authority": 1, "factions": { "donglin": 6 }, "compass": { "pragmatic": -2 } },
+        "effects": {
+          "authority": 1,
+          "factions": {
+            "donglin": 6
+          },
+          "compass": {
+            "pragmatic": -2
+          }
+        },
         "resultSummary": "重申祖制赢得礼法派赞誉，白银仍从私港流失。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "corruption": 3 },
+        "effects": {
+          "corruption": 3
+        },
         "resultSummary": "不置可否，地方官商默契加大私市抽成。"
       }
     }
   },
   {
     "id": "m2_mint_coin",
-    "turn": 2,
+    "turn": 6,
     "title": "户部请铸当十大钱补饷疏",
     "sender": "户部宝泉局",
     "senderTitle": "度支衙门",
@@ -102,26 +569,46 @@
       "approve": {
         "label": "准铸大钱",
         "stampText": "准奏 · 铸钱",
-        "effects": { "budget": 3, "corruption": 5, "compass": { "pragmatic": 1 }, "addFlags": ["minted_debased_coin"], "scheduleTriggers": [{ "triggerId": "trig_coin_inflation", "delayTurns": 1 }] },
+        "effects": {
+          "budget": 3,
+          "corruption": 5,
+          "compass": {
+            "pragmatic": 1
+          },
+          "addFlags": [
+            "minted_debased_coin"
+          ],
+          "scheduleTriggers": [
+            {
+              "triggerId": "trig_coin_inflation",
+              "delayTurns": 1
+            }
+          ]
+        },
         "resultSummary": "太仓立得现资！但劣币入市，市井暗流已生。"
       },
       "reject": {
         "label": "严禁劣币",
         "stampText": "驳回",
-        "effects": { "stability": 1, "authority": 1 },
+        "effects": {
+          "stability": 1,
+          "authority": 1
+        },
         "resultSummary": "守住市井信用、粮价暂稳，军饷须另觅财源。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "未下决断，户部只得继续拆东墙补西墙。"
       }
     }
   },
   {
     "id": "m3_purge_corrupt",
-    "turn": 3,
+    "turn": 7,
     "title": "弹劾漕运总督贪墨军粮疏",
     "sender": "都察院",
     "senderTitle": "风宪言官",
@@ -132,26 +619,46 @@
       "approve": {
         "label": "斩立决抄家",
         "stampText": "着即正法",
-        "effects": { "corruption": -8, "budget": 1, "authority": 1, "factions": { "donglin": -10, "eunuch": 6 }, "compass": { "central": 2 } },
+        "effects": {
+          "corruption": -8,
+          "budget": 1,
+          "authority": 1,
+          "factions": {
+            "donglin": -10,
+            "eunuch": 6
+          },
+          "compass": {
+            "central": 2
+          }
+        },
         "resultSummary": "雷霆斩贪官抄赃银，官场震悚、贪墨大降！"
       },
       "reject": {
         "label": "罚俸留任",
         "stampText": "姑宽留任",
-        "effects": { "corruption": 5, "authority": -1, "factions": { "donglin": 10 } },
+        "effects": {
+          "corruption": 5,
+          "authority": -1,
+          "factions": {
+            "donglin": 10
+          }
+        },
         "resultSummary": "保住内阁颜面，百官见陛下心软贪风更炽。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1, "stability": -1 },
+        "effects": {
+          "authority": -1,
+          "stability": -1
+        },
         "resultSummary": "弹劾石沉大海，京师流言四起、军民寒心。"
       }
     }
   },
   {
     "id": "m3_medical_relief",
-    "turn": 3,
+    "turn": 7,
     "title": "太医院请开四城施药棚疏",
     "sender": "太医院",
     "senderTitle": "御医衙门",
@@ -162,26 +669,37 @@
       "approve": {
         "label": "准开施药棚",
         "stampText": "准奏 · 施药",
-        "effects": { "budget": -1, "stability": 2, "sanity": 5, "factions": { "clan": 6 } },
+        "effects": {
+          "budget": -1,
+          "stability": 2,
+          "sanity": 5,
+          "factions": {
+            "clan": 6
+          }
+        },
         "resultSummary": "官药棚遍布四城，疫病恐慌稍歇、民心大安。"
       },
       "reject": {
         "label": "军需为重",
         "stampText": "驳回",
-        "effects": { "stability": -1 },
+        "effects": {
+          "stability": -1
+        },
         "resultSummary": "省下药材银两，然外城穷民怨气加重。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "施药搁置，太医院只得专供宫廷勋贵。"
       }
     }
   },
   {
     "id": "m4_sell_titles",
-    "turn": 4,
+    "turn": 8,
     "title": "户部请开捐纳虚衔疏",
     "sender": "户部",
     "senderTitle": "度支重臣",
@@ -192,26 +710,43 @@
       "approve": {
         "label": "准开捐纳",
         "stampText": "准奏 · 捐纳",
-        "effects": { "budget": 2, "corruption": 4, "authority": -1, "compass": { "pragmatic": 1 } },
+        "effects": {
+          "budget": 2,
+          "corruption": 4,
+          "authority": -1,
+          "compass": {
+            "pragmatic": 1
+          }
+        },
         "resultSummary": "富户出银买虚衔补太仓，然仕途名器贬值。"
       },
       "reject": {
         "label": "严斥卖官",
         "stampText": "严斥驳回",
-        "effects": { "authority": 1, "factions": { "donglin": 8 }, "compass": { "pragmatic": -1 } },
+        "effects": {
+          "authority": 1,
+          "factions": {
+            "donglin": 8
+          },
+          "compass": {
+            "pragmatic": -1
+          }
+        },
         "resultSummary": "保住科举清誉，士林赞誉但军饷缺口依旧。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "corruption": 2 },
+        "effects": {
+          "corruption": 2
+        },
         "resultSummary": "悬而未决，吏部胥吏趁机暗中收贿。"
       }
     }
   },
   {
     "id": "m4_south_grain_escort",
-    "turn": 4,
+    "turn": 8,
     "title": "兵部请派精兵护漕疏",
     "sender": "兵部",
     "senderTitle": "军务衙门",
@@ -222,26 +757,40 @@
       "approve": {
         "label": "派兵护漕",
         "stampText": "准奏 · 护漕",
-        "effects": { "budget": 1, "stability": 1, "frontlines": { "zhongyuan": 5 }, "factions": { "military": 6 } },
+        "effects": {
+          "budget": 1,
+          "stability": 1,
+          "frontlines": {
+            "zhongyuan": 5
+          },
+          "factions": {
+            "military": 6
+          }
+        },
         "resultSummary": "漕船顺利抵通州，京师冬粮平稳、贼骑退却。"
       },
       "reject": {
         "label": "京营不动",
         "stampText": "驳回",
-        "effects": { "budget": -1, "stability": -1 },
+        "effects": {
+          "budget": -1,
+          "stability": -1
+        },
         "resultSummary": "漕船沿途遭劫，京师冬粮缺口致米价微涨。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "护漕令未下，地方卫所各自观望。"
       }
     }
   },
   {
     "id": "m5_mine_silver",
-    "turn": 5,
+    "turn": 9,
     "title": "工部请复开官银矿疏",
     "sender": "工部",
     "senderTitle": "工务衙门",
@@ -252,26 +801,43 @@
       "approve": {
         "label": "准开官矿",
         "stampText": "准奏 · 开矿",
-        "effects": { "budget": 2, "stability": -1, "factions": { "eunuch": 8, "donglin": -8 }, "compass": { "pragmatic": 2 } },
+        "effects": {
+          "budget": 2,
+          "stability": -1,
+          "factions": {
+            "eunuch": 8,
+            "donglin": -8
+          },
+          "compass": {
+            "pragmatic": 2
+          }
+        },
         "resultSummary": "官矿解现银之渴，清流痛斥「重蹈万历矿监覆辙」。"
       },
       "reject": {
         "label": "勿扰地方",
         "stampText": "驳回",
-        "effects": { "stability": 1, "factions": { "donglin": 8 } },
+        "effects": {
+          "stability": 1,
+          "factions": {
+            "donglin": 8
+          }
+        },
         "resultSummary": "避免矿税扰民风波，士林称善。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "奏折压案，矿务不了了之。"
       }
     }
   },
   {
     "id": "m5_burn_palace_gold",
-    "turn": 5,
+    "turn": 9,
     "title": "内库请熔宫中金银器充饷疏",
     "sender": "司礼监内库",
     "senderTitle": "宫廷库藏",
@@ -282,26 +848,43 @@
       "approve": {
         "label": "准熔宫器",
         "stampText": "准奏 · 节用",
-        "effects": { "budget": 2, "stability": 1, "authority": 1, "factions": { "clan": -6, "military": 8 } },
+        "effects": {
+          "budget": 2,
+          "stability": 1,
+          "authority": 1,
+          "factions": {
+            "clan": -6,
+            "military": 8
+          }
+        },
         "resultSummary": "中宫熔器充饷传遍天下，军民动容、太仓添水。"
       },
       "reject": {
         "label": "礼器不可毁",
         "stampText": "驳回",
-        "effects": { "factions": { "clan": 10 }, "compass": { "pragmatic": -1 } },
+        "effects": {
+          "factions": {
+            "clan": 10
+          },
+          "compass": {
+            "pragmatic": -1
+          }
+        },
         "resultSummary": "保全皇家礼制体面，但前线仍苦等粮饷。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "未做批复，宫中上下人心惶惶。"
       }
     }
   },
   {
     "id": "m6_pardon_prisoners",
-    "turn": 6,
+    "turn": 10,
     "title": "刑部请释诏狱宿将戴罪立功疏",
     "sender": "刑部",
     "senderTitle": "法司重臣",
@@ -312,26 +895,48 @@
       "approve": {
         "label": "特赦效命",
         "stampText": "特赦 · 效命",
-        "effects": { "military": 2, "frontlines": { "zhongyuan": 8 }, "factions": { "military": 12, "donglin": -6 }, "compass": { "pragmatic": 2 } },
+        "effects": {
+          "military": 2,
+          "frontlines": {
+            "zhongyuan": 8
+          },
+          "factions": {
+            "military": 12,
+            "donglin": -6
+          },
+          "compass": {
+            "pragmatic": 2
+          }
+        },
         "resultSummary": "百战老将泣血出狱直奔前线，边军战力大振！"
       },
       "reject": {
         "label": "军法如山",
         "stampText": "驳回 · 严法",
-        "effects": { "authority": 1, "factions": { "military": -10 }, "compass": { "central": 1 } },
+        "effects": {
+          "authority": 1,
+          "factions": {
+            "military": -10
+          },
+          "compass": {
+            "central": 1
+          }
+        },
         "resultSummary": "维持铁面军法，但军中将领愈发人人自危。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "狱中老将望穿秋水，战机白白流逝。"
       }
     }
   },
   {
     "id": "m6_censor_rumors",
-    "turn": 6,
+    "turn": 10,
     "title": "兵马司请严禁京师茶楼议政疏",
     "sender": "五城兵马司",
     "senderTitle": "京师治安",
@@ -342,26 +947,46 @@
       "approve": {
         "label": "严缉奸细",
         "stampText": "准奏 · 严缉",
-        "effects": { "authority": 1, "stability": -1, "factions": { "eunuch": 8, "donglin": -6 }, "compass": { "central": 1 } },
+        "effects": {
+          "authority": 1,
+          "stability": -1,
+          "factions": {
+            "eunuch": 8,
+            "donglin": -6
+          },
+          "compass": {
+            "central": 1
+          }
+        },
         "resultSummary": "抓出数名大顺细作，但坊间气氛愈发压抑。"
       },
       "reject": {
         "label": "改贴安民榜",
         "stampText": "驳回 · 安民",
-        "effects": { "stability": 1, "factions": { "donglin": 6 }, "compass": { "central": -1 } },
+        "effects": {
+          "stability": 1,
+          "factions": {
+            "donglin": 6
+          },
+          "compass": {
+            "central": -1
+          }
+        },
         "resultSummary": "严惩囤粮奸商、张贴安民榜，市井情绪平复。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "stability": -1 },
+        "effects": {
+          "stability": -1
+        },
         "resultSummary": "流言愈演愈烈，京城人心浮躁。"
       }
     }
   },
   {
     "id": "m7_conscript_militia",
-    "turn": 7,
+    "turn": 11,
     "title": "京营请抽壮丁协守九门疏",
     "sender": "京营总督",
     "senderTitle": "京师防务",
@@ -372,26 +997,48 @@
       "approve": {
         "label": "抽丁协防",
         "stampText": "准奏 · 协防",
-        "effects": { "military": 2, "stability": -2, "frontlines": { "zhongyuan": 10, "liaodong": 6 }, "factions": { "military": 8 }, "compass": { "central": 1 } },
+        "effects": {
+          "military": 2,
+          "stability": -2,
+          "frontlines": {
+            "zhongyuan": 10,
+            "liaodong": 6
+          },
+          "factions": {
+            "military": 8
+          },
+          "compass": {
+            "central": 1
+          }
+        },
         "resultSummary": "九门兵力陡增，但强拉壮丁令京师民心剧震。"
       },
       "reject": {
         "label": "以银募义勇",
         "stampText": "改行募勇",
-        "effects": { "budget": -1, "military": 1, "stability": 1, "frontlines": { "zhongyuan": 6 } },
+        "effects": {
+          "budget": -1,
+          "military": 1,
+          "stability": 1,
+          "frontlines": {
+            "zhongyuan": 6
+          }
+        },
         "resultSummary": "花银招募京城义勇守城，既添兵力又保民心。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "守城大计悬而未决，京营上下愈发焦躁。"
       }
     }
   },
   {
     "id": "m7_transfer_nanjing_silver",
-    "turn": 7,
+    "turn": 11,
     "title": "南京户部请示江南急银去向疏",
     "sender": "南京户部",
     "senderTitle": "留都度支",
@@ -402,26 +1049,48 @@
       "approve": {
         "label": "火速北运",
         "stampText": "急运北京",
-        "effects": { "budget": 3, "frontlines": { "zhongyuan": 4 }, "factions": { "donglin": -6 } },
+        "effects": {
+          "budget": 3,
+          "frontlines": {
+            "zhongyuan": 4
+          },
+          "factions": {
+            "donglin": -6
+          }
+        },
         "resultSummary": "救命银冲破险阻运抵京师，解三月决战之急！"
       },
       "reject": {
         "label": "留存南京",
         "stampText": "留存南京",
-        "effects": { "stability": 1, "factions": { "donglin": 12, "clan": 8 }, "compass": { "pragmatic": 1 }, "addFlags": ["nanjing_treasury_secured"] },
+        "effects": {
+          "stability": 1,
+          "factions": {
+            "donglin": 12,
+            "clan": 8
+          },
+          "compass": {
+            "pragmatic": 1
+          },
+          "addFlags": [
+            "nanjing_treasury_secured"
+          ]
+        },
         "resultSummary": "南京留都府库充盈，为南渡后手打下坚实根基。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "银船滞留扬州迟迟未动，错失时机。"
       }
     }
   },
   {
     "id": "m8_open_granary",
-    "turn": 8,
+    "turn": 12,
     "title": "顺天府请开官仓安抚京民疏",
     "sender": "顺天府尹",
     "senderTitle": "京畿长官",
@@ -432,26 +1101,40 @@
       "approve": {
         "label": "开仓安民",
         "stampText": "开仓安民",
-        "effects": { "budget": -1, "stability": 3, "frontlines": { "zhongyuan": 6 } },
+        "effects": {
+          "budget": -1,
+          "stability": 3,
+          "frontlines": {
+            "zhongyuan": 6
+          }
+        },
         "resultSummary": "满城粥香四溢，京师百姓纷纷自发上城助守！"
       },
       "reject": {
         "label": "专供军粮",
         "stampText": "专供军粮",
-        "effects": { "military": 1, "stability": -2, "frontlines": { "zhongyuan": 4 } },
+        "effects": {
+          "military": 1,
+          "stability": -2,
+          "frontlines": {
+            "zhongyuan": 4
+          }
+        },
         "resultSummary": "守城将士吃上饱饭，但城内百姓愈发绝望。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "stability": -1 },
+        "effects": {
+          "stability": -1
+        },
         "resultSummary": "粮价继续飙升，外城已有饿民闹事。"
       }
     }
   },
   {
     "id": "m8_reward_defenders",
-    "turn": 8,
+    "turn": 12,
     "title": "兵部请颁九门死战重赏格疏",
     "sender": "兵部",
     "senderTitle": "中枢军政",
@@ -462,19 +1145,36 @@
       "approve": {
         "label": "准颁重赏",
         "stampText": "准颁重赏",
-        "effects": { "budget": -1, "military": 2, "frontlines": { "zhongyuan": 10, "liaodong": 8 }, "factions": { "military": 14 } },
+        "effects": {
+          "budget": -1,
+          "military": 2,
+          "frontlines": {
+            "zhongyuan": 10,
+            "liaodong": 8
+          },
+          "factions": {
+            "military": 14
+          }
+        },
         "resultSummary": "重赏贴满九门，将士磨刀霍霍、士气飙至顶峰！"
       },
       "reject": {
         "label": "忠义励军",
         "stampText": "忠义励军",
-        "effects": { "authority": 1, "factions": { "military": -8 } },
+        "effects": {
+          "authority": 1,
+          "factions": {
+            "military": -8
+          }
+        },
         "resultSummary": "省下银两，但饥寒士卒对空口大义反应寥寥。"
       },
       "table": {
         "label": "留中不发",
         "stampText": "留中",
-        "effects": { "authority": -1 },
+        "effects": {
+          "authority": -1
+        },
         "resultSummary": "赏格未颁，城头士卒人心浮躁。"
       }
     }

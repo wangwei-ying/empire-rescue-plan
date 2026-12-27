@@ -132,7 +132,7 @@ export function renderEndingPoster(
     decreeStripH = 18 + decreeLines.length * 20 + 12
   }
 
-  const rewritesToShow = evaluation.historyRewrites.slice(0, 5)
+  const rewritesToShow = evaluation.historyRewrites.slice(0, 6)
   const rewriteLayouts = rewritesToShow.map((rw) => {
     mctx.font = `500 13.5px ${SANS}`
     const origLines = wrapLines(mctx, `正史：${rw.realHistory}`, INNER_W - 18, 2)
@@ -147,8 +147,8 @@ export function renderEndingPoster(
     rewriteLayouts.reduce((sum, item) => sum + item.blockH, 0) +
     10
 
-  // Card 4: Character Fates (Top 4)
-  const fatesToShow = evaluation.characterFates.slice(0, 4)
+  // Card 4: Character Fates (Top 5)
+  const fatesToShow = evaluation.characterFates.slice(0, 5)
   mctx.font = `500 14.5px ${SANS}`
   const fateLayouts = fatesToShow.map((cf) => {
     const lines = wrapLines(mctx, cf.fate, INNER_W - 16, 3)

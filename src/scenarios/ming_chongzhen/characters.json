@@ -86,5 +86,13 @@
     "faction": "civilian",
     "portraitKey": "li_zicheng",
     "bio": "自驿卒崛起的流寇首领，凭「均田免赋」号召席卷中原，乃大明腹心之患。"
+  },
+  {
+    "id": "hong_chengchou",
+    "name": "洪承畴",
+    "title": "蓟辽总督 · 兵部尚书",
+    "faction": "military",
+    "portraitKey": "hong_chengchou",
+    "bio": "统率十三万关宁大军驰援锦州的帝国重臣，主张步步为营以车营火器消耗八旗，唯恐朝廷催战过急断送粮道。"
   }
 ]

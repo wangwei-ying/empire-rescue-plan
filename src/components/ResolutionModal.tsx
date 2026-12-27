@@ -137,7 +137,7 @@ export function ResolutionModal() {
               <div className="trigger-alert-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <AlertOctagon size={16} />
                 {state.turn >= state.maxTurns
-                  ? '八季甲申倒计时终结 · 进入大明国运总清算'
+                  ? '十二季大明救亡终结 · 进入国运总清算'
                   : '触及帝国崩盘红线 · 进入终局清算'}
               </div>
             </div>

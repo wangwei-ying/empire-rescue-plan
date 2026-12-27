@@ -203,7 +203,7 @@ export function EndingModal() {
             <div>{ending.epilogue}</div>
           </div>
 
-          {/* 第二幕：八季逐季大事纪（第 1 季～第 N 季全记录） */}
+          {/* 第二幕：十二季逐季大事纪（第 1 季～第 N 季全记录） */}
           <div className="ledger-box">
             <h4>
               <CalendarClock size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
