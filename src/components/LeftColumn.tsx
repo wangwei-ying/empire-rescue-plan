@@ -4,7 +4,11 @@ import { useGameStore } from '../engine/store'
 
 const INTEL_LABELS: Record<string, string> = {
   intel_luoyang_gold: '洛阳福王窖银票根',
+  clan_backroom_deal: '坤宁宫勋戚免丈密约',
+  zhou_kui_watched: '周奎皇店暗账名单',
   intel_songjin_supply: '笔架山粮道军情',
+  sun_imperial_oath: '诏狱君臣击掌密誓',
+  doctrine_firearms: '辽东车营火器兵制',
   intel_t5_foreshadow: '通州漕船私票暗线',
   zhou_file_clean: '太仓真账（已核）',
   zhou_file_tainted: '东厂首辅密档（未核）',
@@ -17,6 +21,7 @@ const INTEL_LABELS: Record<string, string> = {
   imperial_cannon_foundry: '西洋红夷铸炮局',
   intel_shanxi_verified: '晋北通敌实名册',
   intel_shanxi_plot: '晋北密档',
+  raided_li_supply: '晋北焚毁闯军前锋粮囤',
   sun_ready: '秦兵整练成型',
   wu_tamed: '吴三桂受掣肘',
   prince_sent_south: '东宫密遣南下',

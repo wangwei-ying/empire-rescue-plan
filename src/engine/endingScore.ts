@@ -982,17 +982,17 @@ function buildDecadeAftermath(
   }
 
   const threads: string[] = []
-  if (f.has('decree_sea_trade_active')) {
-    threads.push('《开海通商诏》彻底撕开百年海禁，闽粤市舶白银滚滚入库，大明商船与武装福船重新纵横东亚与南洋航线')
+  if (f.has('decree_sea_trade_active') || f.has('silver_bank_active')) {
+    threads.push('开海通商与大明官银票号彻底改写晚明财税血脉，白银与官票信用贯通南北，太仓摆脱了旧式田赋桎梏')
   }
-  if (f.has('imperial_cannon_foundry') || f.has('western_cannons_active') || f.has('new_army_active')) {
-    threads.push('京师西洋炮局与新式火器营薪火相传，红夷重炮与线列火铳兵制彻底改写了东亚野战攻防格局')
+  if (f.has('imperial_cannon_foundry') || f.has('western_cannons_active') || f.has('new_army_active') || f.has('imperial_academy_active')) {
+    threads.push('京师西洋炮局、火器讲武堂与新式火器营薪火相传，红夷重炮与线列火铳彻底改写了东亚野战攻防格局')
   }
   if (f.has('bill_land_active') || f.has('salt_reformed') || f.has('commerce_tax_active')) {
-    threads.push('清丈隐田、商税钞关与票盐新法虽触怒旧贵，却在十年之内重塑了帝国的近代财政血脉')
+    threads.push('清丈隐田、商税钞关与票盐新法虽触怒旧贵，却在十年之内重塑了帝国的近代财政根基')
   }
-  if (f.has('amnesty_active')) {
-    threads.push('招抚屯田之策令数十万流离饥民重归桑梓，中原焦土渐起万里炊烟')
+  if (f.has('amnesty_active') || f.has('grain_reserve_active')) {
+    threads.push('常平义仓与招抚屯田之策令数十万流离饥民重归桑梓，中原焦土渐起万里炊烟')
   }
 
   const decreeNote =

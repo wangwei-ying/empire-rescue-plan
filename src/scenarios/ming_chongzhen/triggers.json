@@ -414,5 +414,93 @@
         "clan": -10
       }
     }
+  },
+  {
+    "id": "trig_clan_deal_exposed",
+    "title": "外戚密约走漏 · 勋戚大肆兼并民田",
+    "category": "backlash",
+    "condition": {
+      "requiredFlags": [
+        "clan_backroom_deal"
+      ],
+      "excludedFlags": [
+        "broke_clan_deal"
+      ]
+    },
+    "narrative": "京师坊间疯传国丈周奎凭宫中暗许的「三年免丈」特权强占畿辅良田，御史连章弹劾外戚干政，朝野清流震怒！",
+    "effects": {
+      "authority": -1,
+      "stability": -1,
+      "factions": {
+        "donglin": -14
+      },
+      "addFlags": [
+        "clan_scandal_exposed"
+      ]
+    }
+  },
+  {
+    "id": "trig_sun_oath_payoff",
+    "title": "诏狱君臣誓言传遍关中 · 秦兵死战",
+    "category": "frontline",
+    "condition": {
+      "requiredFlags": [
+        "sun_imperial_oath"
+      ]
+    },
+    "narrative": "陛下亲赴诏狱与孙传庭击掌立誓之佳话传遍秦晋军营！三万秦军感念圣恩，操练昼夜不息，中原防线固若金汤！",
+    "effects": {
+      "military": 1,
+      "frontlines": {
+        "zhongyuan": 10
+      },
+      "factions": {
+        "military": 8
+      },
+      "addFlags": [
+        "sun_oath_fulfilled"
+      ]
+    }
+  },
+  {
+    "id": "trig_silver_bank_run",
+    "title": "江南私号联手挤兑大明官银票",
+    "category": "backlash",
+    "condition": {
+      "requiredFlags": [
+        "silver_bank_active"
+      ],
+      "maxResources": {
+        "authority": 6
+      }
+    },
+    "narrative": "苏州与两淮私营票号暗中囤积官银票并在同日发起挤兑风潮！因朝廷威望不足以震慑商帮，太仓被迫紧急调银平抑。",
+    "effects": {
+      "budget": -2,
+      "stability": -1,
+      "addFlags": [
+        "bank_run_happened"
+      ]
+    }
+  },
+  {
+    "id": "trig_chen_pact_leak",
+    "title": "次辅卖官暗网曝光",
+    "category": "backlash",
+    "condition": {
+      "requiredFlags": [
+        "chen_secret_pact"
+      ]
+    },
+    "narrative": "陈演仗着御前暗许在吏部大开卖官方便之门，京师流言四起，官僚贪墨损耗悄然攀升。",
+    "effects": {
+      "corruption": 6,
+      "factions": {
+        "donglin": -8
+      },
+      "addFlags": [
+        "chen_corruption_exposed"
+      ]
+    }
   }
 ]

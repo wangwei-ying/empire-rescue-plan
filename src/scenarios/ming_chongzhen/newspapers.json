@@ -619,5 +619,73 @@
     "headline": "王承恩披甲守宫门，山海关外八旗蠢动",
     "subhead": "内廷卫士已尽数配发刀甲",
     "body": "宫门守卫已交司礼监亲自点验，九门与山海关急报正源源不断送入乾清宫御案。"
+  },
+  {
+    "id": "news_p2_eunuch_kui_deal",
+    "turn": 2,
+    "outlet": "eunuch_intel",
+    "outletName": "《东厂内参》",
+    "stanceLabel": "司礼监密件 · 余波",
+    "priority": 10,
+    "condition": {
+      "requiredFlags": [
+        "clan_backroom_deal"
+      ]
+    },
+    "headline": "国丈府借免丈特权连夜圈地三千亩",
+    "subhead": "笔架山粮草危机暗涌，盛京亦有议和风声",
+    "body": "番役密报：周奎自偏阁密谈后气焰大涨，私下派家丁强购通州民田，恐招御史弹劾；另探知松山十三万明军粮草全系于笔架山。",
+    "marginalNote": "注：密约虽解燃眉银荒，后患已悄然生根。"
+  },
+  {
+    "id": "news_p3_jiangnan_sun_oath",
+    "turn": 3,
+    "outlet": "jiangnan",
+    "outletName": "《江南清议》",
+    "stanceLabel": "东林士林 · 盛赞",
+    "priority": 10,
+    "condition": {
+      "requiredFlags": [
+        "sun_imperial_oath"
+      ]
+    },
+    "headline": "天子夜访诏狱与孙传庭击掌立誓，士林动容！",
+    "subhead": "清流同时要求清查松锦百万军费黑洞",
+    "body": "清议盛赞陛下礼贤下士、亲许秦军自主练兵，颇有汉武雄风；然对兵部转运军饷虚冒仍紧追不放。",
+    "marginalNote": "注：君臣同心之风已起，中原士气焕然一新。"
+  },
+  {
+    "id": "news_p4_official_firearms",
+    "turn": 4,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径 · 捷报",
+    "priority": 10,
+    "condition": {
+      "requiredFlags": [
+        "doctrine_firearms"
+      ]
+    },
+    "headline": "清军入塞遭车营火器迎头痛击，周延儒请缨督师",
+    "subhead": "辽东火器车营新制初显神威",
+    "body": "官报称蓟州长城虽遇八旗游骑试探，幸赖朝廷早定车营火器兵制，各地边堡得以死守；首辅周延儒趁机上疏请缨出京督师。",
+    "marginalNote": "注：周延儒请缨意在邀功还是实心抗敌？"
+  },
+  {
+    "id": "news_t11_official_li_supply",
+    "turn": 11,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径 · 捷报",
+    "priority": 12,
+    "condition": {
+      "requiredFlags": [
+        "raided_li_supply"
+      ]
+    },
+    "headline": "锦衣卫奇袭焚毁闯军十万石军粮！",
+    "subhead": "李自成大军缺粮躁进，宁武关决战在即",
+    "body": "官报欢呼：我朝暗桩循西郊密使行踪潜入晋北，一把烈火烧绝大顺前锋粮囤，闯军攻城势头大受遏制！",
+    "marginalNote": "注：粮荒逼迫李自成孤注一掷猛攻宁武关。"
   }
 ]

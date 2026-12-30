@@ -835,7 +835,7 @@
     },
     "locationName": "西郊古刹",
     "title": "秘会闯使：李自成「裂土分王」密书",
-    "summary": "一名自称大顺军师亲信的密使潜入西郊，递上李自成亲笔条件：西北裂土封王、犒银百万，便止兵退回陕西。",
+    "summary": "大顺军师亲信潜入西郊古刹，递上李自成亲笔条件：西北裂土封王、犒银百万，便止兵合御满清。",
     "steps": [
       {
         "stepId": "s1",
@@ -845,8 +845,29 @@
         "text": "（密使奉上大顺烫金密函，不卑不亢朗声道）大顺皇帝有言：若肯册封西北王、裂陕晋归顺、赐犒银百万，大顺愿替大明出关御清！否则百万顺军踏平三关，玉石俱焚，请圣上三思！",
         "choices": [
           {
+            "id": "c6_li_probe_motive",
+            "text": "「李自成号称百万雄师，若真稳操胜券，何必趁寒冬密派使者来讨一纸大明封号？」",
+            "effects": {},
+            "nextStep": "s2_summit"
+          },
+          {
+            "id": "c6_li_probe_qing",
+            "text": "「联手御清？你家闯王是怕打下空城北京后，反被关外八旗坐收渔利吧！」",
+            "effects": {},
+            "nextStep": "s2_summit"
+          }
+        ]
+      },
+      {
+        "stepId": "s2_summit",
+        "speaker": "li_zicheng",
+        "mood": "solemn",
+        "moodLabel": "神色微变",
+        "text": "（密使眼神一凛，压低声音）陛下果然洞若观火。实话讲，大顺虽克秦晋，然粮草拉得太长、关外八旗虎视眈眈，闯王确不愿与京营死拼两败俱伤。大明若肯让步，南北犹可各安；若执意死战，下月宁武关见分晓！",
+        "choices": [
+          {
             "id": "c6_li_reject_execute",
-            "text": "【撕碎密函，斩使祭旗！】天子绝不与乱贼议和！传首九门以明死战之志！",
+            "text": "【撕碎密函，斩使祭旗！】天子绝不与乱贼裂土！传首九门以明死战之志！",
             "effects": {
               "authority": 2,
               "military": 1,
@@ -882,6 +903,29 @@
               ]
             },
             "outcomeText": "你借虚与委蛇的书信往来迷惑了闯军前锋，为晋北与京师争取了宝贵的布防时间。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c6_li_counter_probe",
+            "text": "【暗遣死士尾随断粮】「既知其粮线过长，放走密使、命锦衣卫暗尾出关烧毁闯军前锋粮囤！」",
+            "effects": {
+              "budget": -1,
+              "frontlines": {
+                "zhongyuan": 12
+              },
+              "factions": {
+                "eunuch": 6,
+                "military": 6
+              },
+              "compass": {
+                "pragmatic": 2,
+                "central": 1
+              },
+              "addFlags": [
+                "raided_li_supply"
+              ]
+            },
+            "outcomeText": "锦衣卫循密使暗道潜入晋北，一把大火烧毁大顺前锋十万石军粮，李自成攻势大挫！",
             "nextStep": "END"
           }
         ]
@@ -1189,7 +1233,60 @@
     "locationName": "京师勋戚府",
     "title": "最后筹饷：京城豪门的末日赌局",
     "summary": "战火已近京畿，最后一次向满城勋戚高官摊派守城军饷。",
+    "entrySteps": [
+      {
+        "stepId": "s1_backroom_call",
+        "condition": {
+          "requiredFlags": [
+            "clan_backroom_deal"
+          ]
+        }
+      }
+    ],
     "steps": [
+      {
+        "stepId": "s1_backroom_call",
+        "speaker": "zhou_kui",
+        "mood": "arrogant",
+        "moodLabel": "冷笑亮约",
+        "text": "陛下莫忘了崇祯十三年秋坤宁宫偏阁之约！当年老臣替陛下凑银救国，陛下可是亲口应过免动勋戚庄田窖银的！如今大敌临城，陛下难道要翻脸毁约不成？",
+        "choices": [
+          {
+            "id": "c7_break_deal_raid",
+            "text": "【撕毁旧约，破门搜窖！】社稷都要亡了还谈什么密约！锦衣卫破门，起出窖银救北京！",
+            "effects": {
+              "budget": 4,
+              "authority": -1,
+              "stability": 1,
+              "factions": {
+                "clan": -30,
+                "donglin": -6
+              },
+              "compass": {
+                "central": 3,
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "broke_clan_deal"
+              ]
+            },
+            "outcomeText": "你亲手撕碎了崇祯十三年的密约，锦衣卫从周府地窖起出巨额纹银，周奎瘫倒在地直呼天子寡恩。",
+            "nextStep": "END"
+          },
+          {
+            "id": "c7_honor_deal_spare",
+            "text": "【守约退让】「君无戏言……朕不动你庄田地窖，你自愿捐多少便算多少。」",
+            "effects": {
+              "budget": 1,
+              "factions": {
+                "clan": 10
+              }
+            },
+            "outcomeText": "周奎冷笑着只交出几千两碎银，当年那笔密室交易终究在危急时刻反噬了太仓。",
+            "nextStep": "END"
+          }
+        ]
+      },
       {
         "stepId": "s1",
         "speaker": "zhou_kui",
@@ -1457,7 +1554,49 @@
     "locationName": "北京九门",
     "title": "北京九门：甲申国运决死时刻",
     "summary": "三月十九前夜，北京九门城头烽火映红夜空，你的最后一道守城命令将刻入青史。",
+    "entrySteps": [
+      {
+        "stepId": "s1_hong_reinforce",
+        "condition": {
+          "requiredFlags": [
+            "hong_survived"
+          ]
+        }
+      }
+    ],
     "steps": [
+      {
+        "stepId": "s1_hong_reinforce",
+        "speaker": "hong_chengchou",
+        "mood": "fierce",
+        "moodLabel": "率松锦老兵驰援",
+        "text": "（当年你在松锦亲手保下的老督师洪承畴，白发披甲疾步登上正阳门！）陛下！崇祯十四年松山一战蒙陛下力排清议护住三军性命，老臣今日带松锦精锐炮营入卫京师，誓与紫禁城共存亡！",
+        "choices": [
+          {
+            "id": "c8_hong_praise",
+            "text": "「好一个大明忠臣！有洪爱卿松锦老兵压阵，今夜九门固若金汤！」",
+            "effects": {
+              "frontlines": {
+                "liaodong": 8,
+                "zhongyuan": 8
+              },
+              "military": 1
+            },
+            "nextStep": "s1"
+          },
+          {
+            "id": "c8_hong_assign_gates",
+            "text": "「爱卿即刻接掌德胜门与正阳门炮阵！王承恩，传朕最终守城密旨！」",
+            "effects": {
+              "frontlines": {
+                "zhongyuan": 10
+              },
+              "authority": 1
+            },
+            "nextStep": "s1"
+          }
+        ]
+      },
       {
         "stepId": "s1",
         "speaker": "wang_chengen",

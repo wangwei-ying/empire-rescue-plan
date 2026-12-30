@@ -3,13 +3,27 @@
     "id": "decree_audit_bureau",
     "name": "锦衣卫清查太仓诏",
     "category": "secret",
-    "cost": { "authority": 2, "budget": 0 },
+    "cost": {
+      "authority": 2,
+      "budget": 0
+    },
     "immediateEffects": {
       "corruption": -12,
-      "factions": { "eunuch": 12, "donglin": -12 },
-      "compass": { "central": 2 },
-      "auditKeys": ["budget", "henan_famine", "liaodong_troops"],
-      "addFlags": ["decree_audited_all"]
+      "factions": {
+        "eunuch": 12,
+        "donglin": -12
+      },
+      "compass": {
+        "central": 2
+      },
+      "auditKeys": [
+        "budget",
+        "henan_famine",
+        "liaodong_troops"
+      ],
+      "addFlags": [
+        "decree_audited_all"
+      ]
     },
     "perTurnEffects": {},
     "backlashWarning": "东林清流痛斥厂卫干政。",
@@ -19,14 +33,32 @@
     "id": "decree_land_survey",
     "name": "清丈田亩诏",
     "category": "economy",
-    "cost": { "authority": 3, "budget": 0 },
-    "immediateEffects": {
-      "factions": { "donglin": -20, "clan": -20 },
-      "compass": { "central": 2, "pragmatic": 1 },
-      "addFlags": ["bill_land_active"],
-      "scheduleTriggers": [{ "triggerId": "trig_land_survey_revolt", "delayTurns": 2 }]
+    "cost": {
+      "authority": 3,
+      "budget": 0
     },
-    "perTurnEffects": { "budget": 2 },
+    "immediateEffects": {
+      "factions": {
+        "donglin": -20,
+        "clan": -20
+      },
+      "compass": {
+        "central": 2,
+        "pragmatic": 1
+      },
+      "addFlags": [
+        "bill_land_active"
+      ],
+      "scheduleTriggers": [
+        {
+          "triggerId": "trig_land_survey_revolt",
+          "delayTurns": 2
+        }
+      ]
+    },
+    "perTurnEffects": {
+      "budget": 2
+    },
     "backlashWarning": "触动士绅与宗室隐田，2 季后反扑。",
     "desc": "清丈天下豪强与藩王隐田，每季稳增国库收入。"
   },
@@ -34,13 +66,24 @@
     "id": "decree_sea_trade",
     "name": "开海通商诏",
     "category": "economy",
-    "cost": { "authority": 2, "budget": 0 },
-    "immediateEffects": {
-      "factions": { "donglin": -8 },
-      "compass": { "pragmatic": 2 },
-      "addFlags": ["decree_sea_trade_active"]
+    "cost": {
+      "authority": 2,
+      "budget": 0
     },
-    "perTurnEffects": { "budget": 2 },
+    "immediateEffects": {
+      "factions": {
+        "donglin": -8
+      },
+      "compass": {
+        "pragmatic": 2
+      },
+      "addFlags": [
+        "decree_sea_trade_active"
+      ]
+    },
+    "perTurnEffects": {
+      "budget": 2
+    },
     "backlashWarning": "礼法派指责违背祖制海禁。",
     "desc": "开放闽粤市舶抽税，每季稳定增收国库。"
   },
@@ -48,12 +91,22 @@
     "id": "decree_clan_loan",
     "name": "强制宗室借贷诏",
     "category": "economy",
-    "cost": { "authority": 2, "budget": 0 },
+    "cost": {
+      "authority": 2,
+      "budget": 0
+    },
     "immediateEffects": {
       "budget": 3,
-      "factions": { "clan": -25 },
-      "compass": { "central": 1, "pragmatic": 1 },
-      "addFlags": ["forced_clan_loan"]
+      "factions": {
+        "clan": -25
+      },
+      "compass": {
+        "central": 1,
+        "pragmatic": 1
+      },
+      "addFlags": [
+        "forced_clan_loan"
+      ]
     },
     "perTurnEffects": {},
     "backlashWarning": "京师勋戚与宗室极度不满。",
@@ -63,14 +116,26 @@
     "id": "decree_reform_salt",
     "name": "整顿两淮盐政诏",
     "category": "economy",
-    "cost": { "authority": 3, "budget": 0 },
+    "cost": {
+      "authority": 3,
+      "budget": 0
+    },
     "immediateEffects": {
       "corruption": -10,
-      "factions": { "donglin": -15 },
-      "compass": { "pragmatic": 1, "central": 1 },
-      "addFlags": ["salt_reformed"]
+      "factions": {
+        "donglin": -15
+      },
+      "compass": {
+        "pragmatic": 1,
+        "central": 1
+      },
+      "addFlags": [
+        "salt_reformed"
+      ]
     },
-    "perTurnEffects": { "budget": 1 },
+    "perTurnEffects": {
+      "budget": 1
+    },
     "backlashWarning": "断江南官商财路，文官掣肘。",
     "desc": "废纲盐改票盐，永久降 10% 贪墨并每季增收。"
   },
@@ -78,14 +143,31 @@
     "id": "decree_tax_commerce",
     "name": "江南商税钞关诏",
     "category": "economy",
-    "cost": { "authority": 2, "budget": 0 },
-    "immediateEffects": {
-      "factions": { "donglin": -18 },
-      "compass": { "pragmatic": 2, "central": 1 },
-      "addFlags": ["commerce_tax_active"],
-      "scheduleTriggers": [{ "triggerId": "trig_merchant_boycott", "delayTurns": 2 }]
+    "cost": {
+      "authority": 2,
+      "budget": 0
     },
-    "perTurnEffects": { "budget": 2 },
+    "immediateEffects": {
+      "factions": {
+        "donglin": -18
+      },
+      "compass": {
+        "pragmatic": 2,
+        "central": 1
+      },
+      "addFlags": [
+        "commerce_tax_active"
+      ],
+      "scheduleTriggers": [
+        {
+          "triggerId": "trig_merchant_boycott",
+          "delayTurns": 2
+        }
+      ]
+    },
+    "perTurnEffects": {
+      "budget": 2
+    },
     "backlashWarning": "江南商帮恐联手罢市抵制。",
     "desc": "于运河钞关向丝瓷豪商抽税，大拓长效财源。"
   },
@@ -93,13 +175,24 @@
     "id": "decree_confiscate_corrupt",
     "name": "抄没京师巨贪诏",
     "category": "secret",
-    "cost": { "authority": 2, "budget": 0 },
+    "cost": {
+      "authority": 2,
+      "budget": 0
+    },
     "immediateEffects": {
       "budget": 4,
       "corruption": -8,
-      "factions": { "donglin": -22, "eunuch": 14, "clan": -10 },
-      "compass": { "central": 3 },
-      "addFlags": ["purged_capital_corrupt"]
+      "factions": {
+        "donglin": -22,
+        "eunuch": 14,
+        "clan": -10
+      },
+      "compass": {
+        "central": 3
+      },
+      "addFlags": [
+        "purged_capital_corrupt"
+      ]
     },
     "perTurnEffects": {},
     "backlashWarning": "百官人人自危，东林勋戚离心。",
@@ -109,14 +202,26 @@
     "id": "decree_new_army",
     "name": "京营火器整编诏",
     "category": "military",
-    "cost": { "authority": 2, "budget": 2 },
+    "cost": {
+      "authority": 2,
+      "budget": 2
+    },
     "immediateEffects": {
       "military": 2,
-      "factions": { "military": 10 },
-      "compass": { "pragmatic": 1 },
-      "addFlags": ["new_army_active"]
+      "factions": {
+        "military": 10
+      },
+      "compass": {
+        "pragmatic": 1
+      },
+      "addFlags": [
+        "new_army_active"
+      ]
     },
-    "perTurnEffects": { "liaodong": 5, "zhongyuan": 5 },
+    "perTurnEffects": {
+      "liaodong": 5,
+      "zhongyuan": 5
+    },
     "backlashWarning": "初期烧银较重。",
     "desc": "铸红夷大炮整编勇卫营，立升军备并每季稳固双线。"
   },
@@ -124,13 +229,25 @@
     "id": "decree_fortify_passes",
     "name": "固守居庸宁武诏",
     "category": "military",
-    "cost": { "authority": 1, "budget": 2 },
-    "immediateEffects": {
-      "frontlines": { "zhongyuan": 12, "liaodong": 8 },
-      "factions": { "military": 8 },
-      "addFlags": ["passes_fortified"]
+    "cost": {
+      "authority": 1,
+      "budget": 2
     },
-    "perTurnEffects": { "zhongyuan": 4 },
+    "immediateEffects": {
+      "frontlines": {
+        "zhongyuan": 12,
+        "liaodong": 8
+      },
+      "factions": {
+        "military": 8
+      },
+      "addFlags": [
+        "passes_fortified"
+      ]
+    },
+    "perTurnEffects": {
+      "zhongyuan": 4
+    },
     "backlashWarning": "修城耗银，主战派颇有微词。",
     "desc": "抢修居庸、宁武与山海炮台，大幅迟滞敌军推进。"
   },
@@ -138,15 +255,30 @@
     "id": "decree_western_cannons",
     "name": "西洋火炮雇佣诏",
     "category": "military",
-    "cost": { "authority": 1, "budget": 3 },
+    "cost": {
+      "authority": 1,
+      "budget": 3
+    },
     "immediateEffects": {
       "military": 2,
-      "frontlines": { "liaodong": 10, "zhongyuan": 10 },
-      "factions": { "donglin": -10, "military": 12 },
-      "compass": { "pragmatic": 2 },
-      "addFlags": ["western_cannons_active"]
+      "frontlines": {
+        "liaodong": 10,
+        "zhongyuan": 10
+      },
+      "factions": {
+        "donglin": -10,
+        "military": 12
+      },
+      "compass": {
+        "pragmatic": 2
+      },
+      "addFlags": [
+        "western_cannons_active"
+      ]
     },
-    "perTurnEffects": { "liaodong": 4 },
+    "perTurnEffects": {
+      "liaodong": 4
+    },
     "backlashWarning": "守旧礼官斥责「借夷守华」。",
     "desc": "重金聘澳门葡人炮手协防九门与山海关。"
   },
@@ -154,14 +286,27 @@
     "id": "decree_amnesty_rebels",
     "name": "招抚流民屯田诏",
     "category": "court",
-    "cost": { "authority": 2, "budget": 1 },
+    "cost": {
+      "authority": 2,
+      "budget": 1
+    },
     "immediateEffects": {
       "stability": 2,
-      "factions": { "military": -8, "donglin": 6 },
-      "compass": { "pragmatic": 1, "central": -1 },
-      "addFlags": ["amnesty_active"]
+      "factions": {
+        "military": -8,
+        "donglin": 6
+      },
+      "compass": {
+        "pragmatic": 1,
+        "central": -1
+      },
+      "addFlags": [
+        "amnesty_active"
+      ]
     },
-    "perTurnEffects": { "zhongyuan": 6 },
+    "perTurnEffects": {
+      "zhongyuan": 6
+    },
     "backlashWarning": "主战武将不满「姑息乱贼」。",
     "desc": "许胁从流民归农免赋，瓦解闯军兵源、稳固中原。"
   },
@@ -169,12 +314,19 @@
     "id": "decree_plague_quarantine",
     "name": "京师防疫施药诏",
     "category": "court",
-    "cost": { "authority": 1, "budget": 2 },
+    "cost": {
+      "authority": 1,
+      "budget": 2
+    },
     "immediateEffects": {
       "stability": 2,
       "sanity": 10,
-      "auditKeys": ["capital_plague"],
-      "addFlags": ["plague_controlled"]
+      "auditKeys": [
+        "capital_plague"
+      ],
+      "addFlags": [
+        "plague_controlled"
+      ]
     },
     "perTurnEffects": {},
     "backlashWarning": "封坊停市令商户略有怨言。",
@@ -184,12 +336,22 @@
     "id": "decree_imperial_guard",
     "name": "天子亲兵宿卫诏",
     "category": "court",
-    "cost": { "authority": 0, "budget": 2 },
+    "cost": {
+      "authority": 0,
+      "budget": 2
+    },
     "immediateEffects": {
       "authority": 2,
-      "factions": { "eunuch": 8, "donglin": -6 },
-      "compass": { "central": 2 },
-      "addFlags": ["imperial_guard_active"]
+      "factions": {
+        "eunuch": 8,
+        "donglin": -6
+      },
+      "compass": {
+        "central": 2
+      },
+      "addFlags": [
+        "imperial_guard_active"
+      ]
     },
     "perTurnEffects": {},
     "backlashWarning": "清流讥讽天子以兵威压百官。",
@@ -199,12 +361,27 @@
     "id": "decree_secret_network",
     "name": "三关密探清奸诏",
     "category": "secret",
-    "cost": { "authority": 2, "budget": 1 },
+    "cost": {
+      "authority": 2,
+      "budget": 1
+    },
     "immediateEffects": {
-      "auditKeys": ["shanxi_loyalty", "liaodong_troops"],
-      "factions": { "eunuch": 12, "military": -6 },
-      "compass": { "central": 1 },
-      "addFlags": ["shanxi_spies_cleared", "intel_shanxi_plot", "intel_shanxi_verified"]
+      "auditKeys": [
+        "shanxi_loyalty",
+        "liaodong_troops"
+      ],
+      "factions": {
+        "eunuch": 12,
+        "military": -6
+      },
+      "compass": {
+        "central": 1
+      },
+      "addFlags": [
+        "shanxi_spies_cleared",
+        "intel_shanxi_plot",
+        "intel_shanxi_verified"
+      ]
     },
     "perTurnEffects": {},
     "backlashWarning": "边镇武将深感芒刺在背。",
@@ -214,12 +391,23 @@
     "id": "decree_self_blame",
     "name": "颁行罪己诏",
     "category": "court",
-    "cost": { "authority": 2, "budget": 0 },
+    "cost": {
+      "authority": 2,
+      "budget": 0
+    },
     "immediateEffects": {
       "stability": 2,
-      "factions": { "donglin": 18, "clan": 10 },
-      "compass": { "central": -2, "pragmatic": -1 },
-      "addFlags": ["issued_self_blame"]
+      "factions": {
+        "donglin": 18,
+        "clan": 10
+      },
+      "compass": {
+        "central": -2,
+        "pragmatic": -1
+      },
+      "addFlags": [
+        "issued_self_blame"
+      ]
     },
     "perTurnEffects": {},
     "backlashWarning": "折损皇权威严，主战派寒心。",
@@ -229,18 +417,150 @@
     "id": "decree_personal_command",
     "name": "御驾亲征誓师诏",
     "category": "military",
-    "cost": { "authority": 3, "budget": 1 },
+    "cost": {
+      "authority": 3,
+      "budget": 1
+    },
     "immediateEffects": {
       "military": 2,
       "stability": 1,
       "sanity": -15,
-      "frontlines": { "liaodong": 8, "zhongyuan": 12 },
-      "factions": { "military": 18, "donglin": -12 },
-      "compass": { "central": 3 },
-      "addFlags": ["emperor_personal_command"]
+      "frontlines": {
+        "liaodong": 8,
+        "zhongyuan": 12
+      },
+      "factions": {
+        "military": 18,
+        "donglin": -12
+      },
+      "compass": {
+        "central": 3
+      },
+      "addFlags": [
+        "emperor_personal_command"
+      ]
     },
     "perTurnEffects": {},
     "backlashWarning": "劳顿剧损龙体，文官跪谏阻拦。",
     "desc": "天子披甲登城誓师，大幅提振六军与双线战力。"
+  },
+  {
+    "id": "decree_imperial_academy",
+    "name": "火器讲武堂诏",
+    "category": "military",
+    "cost": {
+      "authority": 2,
+      "budget": 2
+    },
+    "immediateEffects": {
+      "military": 1,
+      "corruption": -4,
+      "factions": {
+        "military": 10,
+        "donglin": -4
+      },
+      "compass": {
+        "pragmatic": 2
+      },
+      "addFlags": [
+        "imperial_academy_active"
+      ]
+    },
+    "perTurnEffects": {
+      "military": 1,
+      "liaodong": 3,
+      "zhongyuan": 3
+    },
+    "backlashWarning": "守旧文官讥讽重武轻文。",
+    "desc": "设立大明火器讲武堂，批量培养新式炮官与火铳将才，每季稳固双线战力。"
+  },
+  {
+    "id": "decree_grain_reserve",
+    "name": "京畿常平义仓诏",
+    "category": "court",
+    "cost": {
+      "authority": 2,
+      "budget": 2
+    },
+    "immediateEffects": {
+      "stability": 2,
+      "factions": {
+        "donglin": 8
+      },
+      "compass": {
+        "pragmatic": 1,
+        "central": 1
+      },
+      "addFlags": [
+        "grain_reserve_active"
+      ]
+    },
+    "perTurnEffects": {
+      "stability": 1
+    },
+    "backlashWarning": "需持续占用部分漕粮额度。",
+    "desc": "沿京杭运河与京师外城设官办常平义仓，平抑粮价、每季稳增民心。"
+  },
+  {
+    "id": "decree_secret_cabinet",
+    "name": "御前军机密房诏",
+    "category": "secret",
+    "cost": {
+      "authority": 3,
+      "budget": 0
+    },
+    "immediateEffects": {
+      "authority": 1,
+      "factions": {
+        "donglin": -16,
+        "eunuch": 8,
+        "military": 6
+      },
+      "compass": {
+        "central": 3
+      },
+      "addFlags": [
+        "secret_cabinet_active"
+      ]
+    },
+    "perTurnEffects": {
+      "authority": 1
+    },
+    "backlashWarning": "东林清流痛斥架空内阁祖制。",
+    "desc": "在乾清宫旁设精干军机密房直发密旨，绕开六部推诿，每季稳增皇权。"
+  },
+  {
+    "id": "decree_silver_bank",
+    "name": "大明官银票号诏",
+    "category": "economy",
+    "cost": {
+      "authority": 3,
+      "budget": 1
+    },
+    "immediateEffects": {
+      "corruption": -6,
+      "factions": {
+        "donglin": -14,
+        "clan": -8
+      },
+      "compass": {
+        "pragmatic": 3,
+        "central": 1
+      },
+      "addFlags": [
+        "silver_bank_active"
+      ],
+      "scheduleTriggers": [
+        {
+          "triggerId": "trig_silver_bank_run",
+          "delayTurns": 2
+        }
+      ]
+    },
+    "perTurnEffects": {
+      "budget": 2
+    },
+    "backlashWarning": "触动江南私营票号利益，2 季后恐遭挤兑。",
+    "desc": "以国家信用发行官办银票统筹南北调饷，大幅压低贪墨并每季增收太仓。"
   }
 ]

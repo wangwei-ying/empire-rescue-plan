@@ -61,8 +61,8 @@ describe('Empire Rescue Plan Complete 12-Turn Campaign Engine', () => {
   it('validates all 12 turns have 0-AP mandatory nodes, memorials, and 3 newspapers', () => {
     expect(mingChongzhenPack.config.maxTurns).toBe(12)
     expect(mingChongzhenPack.characters.length).toBe(12)
-    expect(mingChongzhenPack.nodes.length).toBe(44)
-    expect(mingChongzhenPack.decrees.length).toBe(16)
+    expect(mingChongzhenPack.nodes.length).toBe(48)
+    expect(mingChongzhenPack.decrees.length).toBe(20)
     expect(mingChongzhenPack.memorials.length).toBe(24)
 
     for (let t = 1; t <= 12; t++) {
