@@ -3382,3 +3382,633 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================================================
+   SUZERAIN FULL-BLEED CARTOGRAPHY & SLIDE-OVER DRAWER UI OVERHAUL
+   ===================================================================== */
+
+.suzerain-title {
+  background:
+    radial-gradient(circle at 26% 36%, rgba(20, 14, 10, 0.72), rgba(14, 10, 8, 0.92)),
+    var(--title-map-bg) center / cover no-repeat;
+}
+
+.suzerain-title .scenario-card.active {
+  background: rgba(24, 18, 14, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(195, 154, 84, 0.36);
+}
+
+.scenario-short-desc {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: #e6d4b3;
+}
+
+/* Slim Suzerain TopBar */
+.suzerain-topbar {
+  padding: 6px 14px;
+  gap: 12px;
+  min-height: 52px;
+  background: linear-gradient(180deg, rgba(32, 24, 19, 0.97) 0%, rgba(22, 16, 13, 0.97) 100%);
+  border-bottom: 1px solid rgba(195, 154, 84, 0.32);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.imperial-seal.compact {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+.brand-cluster {
+  min-width: auto;
+  gap: 9px;
+}
+
+.brand-season-line {
+  font-size: 13.5px;
+  color: var(--ink-light);
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.brand-chapter {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.season-pips {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.season-pip {
+  width: 9px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(195, 154, 84, 0.22);
+  transition: background 0.25s ease;
+}
+
+.season-pip.done {
+  background: #4e9987;
+}
+
+.season-pip.current {
+  width: 14px;
+  background: var(--cinnabar-bright);
+  box-shadow: 0 0 6px rgba(196, 55, 44, 0.65);
+}
+
+.season-pip-num {
+  font-size: 10px;
+  color: var(--ink-light-muted);
+  margin-left: 4px;
+  font-family: var(--font-sans);
+}
+
+/* Compact 4-Resource Meters */
+.resource-strip.compact {
+  gap: 7px;
+  max-width: 470px;
+}
+
+.resource-pill.compact {
+  min-width: 84px;
+  padding: 4px 8px;
+  gap: 3px;
+  border-radius: 6px;
+}
+
+.res-inline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.resource-pill.compact .resource-name {
+  font-size: 11px;
+  color: var(--ink-light-muted);
+}
+
+.resource-pill.compact .resource-value {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.vital-cluster.compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 248, 235, 0.04);
+  border: 1px solid var(--border-dark);
+}
+
+.ap-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.sanity-compact {
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+.burn-btn.compact {
+  padding: 3px 7px;
+  font-size: 11px;
+  gap: 3px;
+}
+
+.desktop-drawer-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-right: 6px;
+  margin-right: 2px;
+  border-right: 1px solid var(--border-dark);
+}
+
+.drawer-trigger {
+  position: relative;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.drawer-trigger.active {
+  background: rgba(166, 43, 34, 0.28);
+  border-color: var(--cinnabar-bright);
+  color: #fff4ec;
+}
+
+.inline-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--cinnabar-bright);
+  color: #fff;
+  font-size: 10px;
+  font-family: var(--font-sans);
+  margin-left: 2px;
+}
+
+/* Full-Bleed Suzerain Map Workspace */
+.suzerain-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  background: #1a1410;
+}
+
+.suzerain-stage .pane-center {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.suzerain-map-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: radial-gradient(circle at center, #292018 0%, #15100c 100%);
+  overflow: hidden;
+}
+
+.map-viewport-scroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px 12px;
+  overflow: hidden;
+}
+
+/* Aspect-locked 16:9 Imperial Atlas Container */
+.map-atlas-frame {
+  position: relative;
+  width: min(100%, calc((100vh - 76px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(195, 154, 84, 0.42);
+  background: #e9d9ba;
+}
+
+.map-artwork-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+}
+
+.map-overlay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.threat-arc {
+  animation: threatDash 2.8s linear infinite;
+}
+
+@keyframes threatDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+/* Suzerain Map Pins */
+.suzerain-pin {
+  gap: 3px;
+}
+
+.suzerain-pin .pin-medallion {
+  width: 38px;
+  height: 38px;
+  box-shadow:
+    0 5px 16px rgba(20, 10, 6, 0.55),
+    0 0 0 2.5px rgba(253, 246, 233, 0.9);
+}
+
+.suzerain-pin .pin-label.compact {
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: rgba(24, 17, 13, 0.9);
+  border: 1px solid rgba(195, 154, 84, 0.52);
+  color: #fdf5e6;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.suzerain-pin .pin-label.compact.completed {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+/* Floating Bottom-Left Frontline Mini-HUD */
+.map-float-frontlines {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  width: 192px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(22, 16, 13, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(195, 154, 84, 0.36);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 14;
+}
+
+.float-fl-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 34px;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--ink-light);
+}
+
+.float-fl-row strong {
+  text-align: right;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.float-fl-track {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.float-fl-corr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-top: 1px solid rgba(195, 154, 84, 0.2);
+  font-size: 11px;
+  color: var(--ink-light-muted);
+}
+
+/* Floating Bottom-Center Suzerain Action Dock */
+.suzerain-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 7px 10px 7px 14px;
+  border-radius: 99px;
+  background: rgba(22, 16, 13, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(195, 154, 84, 0.44);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  gap: 12px;
+  z-index: 14;
+}
+
+.dock-status.compact {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-light);
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(255, 248, 235, 0.08);
+  border: 1px solid rgba(195, 154, 84, 0.24);
+  white-space: nowrap;
+}
+
+.dock-chip.clickable {
+  border-color: rgba(196, 55, 44, 0.65);
+  background: rgba(166, 43, 34, 0.24);
+  color: #ffe3de;
+}
+
+.dock-chip.clickable:hover {
+  background: rgba(166, 43, 34, 0.42);
+}
+
+.dock-chip.ready {
+  color: #9be0ce;
+  border-color: rgba(91, 164, 146, 0.45);
+  background: rgba(47, 97, 86, 0.24);
+}
+
+.dock-next-btn {
+  padding: 7px 16px;
+  border-radius: 99px;
+  font-size: 13px;
+}
+
+/* Desktop Slide-Over Drawers */
+.drawer-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 7, 5, 0.42);
+  z-index: 24;
+  animation: fadeIn 0.16s ease;
+}
+
+.suzerain-stage .drawer-panel {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 336px;
+  max-width: 88vw;
+  z-index: 28;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.22s linear;
+  box-shadow: 0 0 42px rgba(0, 0, 0, 0.68);
+}
+
+.suzerain-stage .drawer-panel.left {
+  left: 0;
+  transform: translateX(-105%);
+}
+
+.suzerain-stage .drawer-panel.right {
+  right: 0;
+  transform: translateX(105%);
+}
+
+.suzerain-stage .drawer-panel.drawer-open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.drawer-panel .side-column {
+  height: 100%;
+  background: rgba(25, 19, 15, 0.97);
+  backdrop-filter: blur(10px);
+}
+
+.drawer-panel .side-column.right .tab-bar {
+  display: flex;
+  align-items: center;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.drawer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.drawer-close-btn {
+  padding: 4px 6px;
+}
+
+.tab-close {
+  margin: 4px 6px 4px 0;
+  flex-shrink: 0;
+}
+
+.resource-pill.compact .resource-value {
+  white-space: nowrap;
+}
+
+.decree-card.compact {
+  padding: 9px 10px;
+  gap: 5px;
+}
+
+.decree-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.faction-row.compact {
+  padding: 8px 10px;
+  gap: 3px;
+}
+
+.faction-hint-line {
+  font-size: 11px;
+  color: #bcae98;
+}
+
+@media (max-width: 1180px) {
+  .btn-txt-hide-sm {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .desktop-drawer-group,
+  .drawer-scrim,
+  .drawer-close-btn,
+  .map-float-frontlines,
+  .season-pips {
+    display: none !important;
+  }
+
+  .suzerain-topbar {
+    padding: 6px 10px;
+    gap: 6px;
+    min-height: 0;
+  }
+
+  .suzerain-topbar .topbar-actions .icon-btn {
+    padding: 5px 6px;
+    min-width: 26px;
+    min-height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .suzerain-topbar .topbar-actions .icon-btn svg {
+    display: block !important;
+  }
+
+  .suzerain-topbar .resource-pill.compact {
+    min-width: 0;
+    padding: 4px 6px;
+  }
+
+  .suzerain-topbar .resource-pill.compact .resource-name {
+    font-size: 10.5px;
+  }
+
+  .suzerain-topbar .resource-pill.compact .resource-value {
+    font-size: 13.5px;
+  }
+
+  .suzerain-topbar .sanity-compact {
+    display: inline;
+    font-size: 10.5px;
+  }
+
+  .suzerain-stage {
+    flex-direction: column;
+  }
+
+  .suzerain-stage .pane-slot {
+    display: none;
+    position: static;
+    transform: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .suzerain-stage .pane-slot.mobile-active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map-viewport-scroll {
+    flex: 0 0 auto;
+    padding: 6px 8px 4px;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .map-atlas-frame {
+    width: 100%;
+    min-width: 356px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .suzerain-pin .pin-medallion {
+    width: 28px;
+    height: 28px;
+  }
+
+  .suzerain-pin .pin-label.compact {
+    font-size: 9.5px;
+    padding: 1px 5px;
+  }
+
+  .mobile-node-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 10px 66px;
+    gap: 6px;
+  }
+
+  .suzerain-dock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    border-radius: 10px;
+    padding: 7px 10px;
+    justify-content: space-between;
+  }
+}

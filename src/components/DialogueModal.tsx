@@ -53,9 +53,8 @@ export function DialogueModal() {
           <div className="speaker-meta-wrap">
             <h3 className="speaker-name">{speaker?.name ?? step.speaker}</h3>
             <div className="speaker-title">{speaker?.title}</div>
-            <span className="mood-pill">神态：{step.moodLabel}</span>
+            <span className="mood-pill">{step.moodLabel}</span>
           </div>
-          {speaker?.bio && <p className="speaker-bio">{speaker.bio}</p>}
         </aside>
 
         <section className="dialogue-content-col paper-surface">

@@ -6,8 +6,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 62,
-      "y": 24
+      "x": 57,
+      "y": 23
     },
     "locationName": "乾清宫偏殿",
     "title": "乾清宫密室：太仓底簿与东厂密呈",
@@ -191,8 +191,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 45,
-      "y": 43
+      "x": 50,
+      "y": 32
     },
     "locationName": "奉天殿",
     "title": "奉天殿大朝：太仓迷雾与首辅试探",
@@ -466,8 +466,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 81,
-      "y": 32
+      "x": 66,
+      "y": 20
     },
     "locationName": "山海关 · 兵部急递",
     "title": "兵部军机：关宁铁骑三月缺饷",
@@ -620,8 +620,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 45,
-      "y": 64
+      "x": 51,
+      "y": 46
     },
     "locationName": "正阳门外粥棚",
     "title": "微服暗访：雪夜粥棚与血字催票",
@@ -978,8 +978,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 69,
-      "y": 69
+      "x": 66,
+      "y": 76
     },
     "locationName": "内阁暖阁 · 江南使团",
     "title": "暖阁交锋：江南士绅请命与商税博弈",
@@ -1123,8 +1123,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 50,
-      "y": 42
+      "x": 53,
+      "y": 34
     },
     "locationName": "皇极殿偏殿",
     "title": "勋戚劝捐宴：国丈周奎哭穷记",
@@ -1245,8 +1245,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 69,
-      "y": 28
+      "x": 62,
+      "y": 24
     },
     "locationName": "东厂秘档库",
     "title": "东厂密档：盛京蜡丸真伪之谜",
@@ -1399,8 +1399,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 35,
-      "y": 57
+      "x": 36,
+      "y": 55
     },
     "locationName": "潼关前线",
     "title": "军机急报：潼关血战与中原决胜",
@@ -1549,7 +1549,7 @@
     "apCost": 0,
     "mapPos": {
       "x": 54,
-      "y": 40
+      "y": 29
     },
     "locationName": "顺天府 · 奉天殿",
     "title": "崇祯大疫：京师疙瘩瘟暗涌",
@@ -1704,8 +1704,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 80,
-      "y": 24
+      "x": 65,
+      "y": 19
     },
     "locationName": "山海关",
     "title": "山海关急递：吴三桂请封平西伯",
@@ -2014,8 +2014,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 58,
-      "y": 58
+      "x": 56,
+      "y": 43
     },
     "locationName": "外城义庄",
     "title": "暗访疫坊：城南鼠患与药行黑幕",
@@ -2096,8 +2096,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 56,
-      "y": 38
+      "x": 55,
+      "y": 30
     },
     "locationName": "文渊阁",
     "title": "内阁易相：新首辅之争",
@@ -2281,8 +2281,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 52,
-      "y": 72
+      "x": 48,
+      "y": 75
     },
     "locationName": "武昌行营",
     "title": "襄阳称王与武昌悍将：左良玉坐大",
@@ -2414,7 +2414,7 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 70,
+      "x": 63,
       "y": 20
     },
     "locationName": "喜峰口长城",
@@ -2473,7 +2473,7 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 75,
+      "x": 66,
       "y": 78
     },
     "locationName": "礼部会同馆",

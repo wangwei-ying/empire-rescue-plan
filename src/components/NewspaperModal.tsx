@@ -30,14 +30,14 @@ export function NewspaperModal() {
         <header className="newspaper-masthead">
           <div>
             <h2 className="masthead-title">
-              <Newspaper size={20} style={{ verticalAlign: '-3px', marginRight: 7 }} />
-              大明晨间邸报
+              <Newspaper size={18} style={{ verticalAlign: '-3px', marginRight: 7 }} />
+              大明邸报
             </h2>
             <div className="masthead-sub">
-              {turnDate} · 第 {state.turn}/{state.maxTurns} 季《{turnTitle}》 — 三方口径各异，真假圣心自断
+              {turnDate} · 第 {state.turn}/{state.maxTurns} 季 · 《{turnTitle}》
             </div>
           </div>
-          <div className="imperial-seal" style={{ width: 38, height: 38, fontSize: 12 }}>
+          <div className="imperial-seal compact" style={{ fontSize: 11 }}>
             御览
           </div>
         </header>
@@ -69,7 +69,7 @@ export function NewspaperModal() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
                   <span className="outlet-name">{article.outletName}</span>
                   {article.priority >= 10 && (
-                    <span className="reactive-news-pill">前事余波</span>
+                    <span className="reactive-news-pill">余波</span>
                   )}
                 </div>
                 <span className="outlet-stance">{article.stanceLabel}</span>
@@ -84,10 +84,7 @@ export function NewspaperModal() {
           ))}
         </div>
 
-        <footer className="modal-footer-paper">
-          <span className="desktop-only-hint" style={{ fontSize: 12.5, color: 'var(--ink-secondary)' }}>
-            比对三报矛盾，优先查清迷雾再做朝堂决断。
-          </span>
+        <footer className="modal-footer-paper" style={{ justifyContent: 'flex-end' }}>
           <button
             id="btn-close-newspaper"
             type="button"

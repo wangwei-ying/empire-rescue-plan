@@ -18,6 +18,7 @@ import { useGameStore } from './engine/store'
 import { mingChongzhenPack } from './scenarios/ming_chongzhen'
 
 export type MobileTab = 'map' | 'memorials' | 'decrees' | 'court'
+export type DesktopDrawer = 'none' | 'memorials' | 'decrees' | 'court'
 
 export function App() {
   const initScenario = useGameStore((s) => s.initScenario)
@@ -27,6 +28,7 @@ export function App() {
   const toast = useGameStore((s) => s.toast)
   const clearToast = useGameStore((s) => s.clearToast)
   const [mobileTab, setMobileTab] = useState<MobileTab>('map')
+  const [desktopDrawer, setDesktopDrawer] = useState<DesktopDrawer>('none')
 
   useEffect(() => {
     initScenario(mingChongzhenPack)
@@ -34,7 +36,7 @@ export function App() {
 
   useEffect(() => {
     if (!toast) return
-    const timer = window.setTimeout(() => clearToast(), 4200)
+    const timer = window.setTimeout(() => clearToast(), 3800)
     return () => window.clearTimeout(timer)
   }, [toast, clearToast])
 
@@ -48,28 +50,66 @@ export function App() {
       ? getPendingMandatoryCount(state, pack)
       : { pendingNodes: 0, pendingMemorials: 0, total: 0 }
 
+  const toggleDesktopDrawer = (target: Exclude<DesktopDrawer, 'none'>) => {
+    setDesktopDrawer((cur) => (cur === target ? 'none' : target))
+  }
+
   return (
     <div className={`app-shell ${isParanoid ? 'paranoia-mode' : ''}`}>
-      <TopBar />
+      <TopBar
+        desktopDrawer={desktopDrawer}
+        onToggleDrawer={toggleDesktopDrawer}
+        pendingMemorials={pending.pendingMemorials}
+      />
 
-      <div className={`workspace-grid mobile-tab-${mobileTab}`}>
-        <div className={`pane-slot pane-left ${mobileTab === 'memorials' ? 'mobile-active' : ''}`}>
-          <LeftColumn />
-        </div>
+      <div className={`suzerain-stage mobile-tab-${mobileTab}`}>
+        {/* Full-Bleed Ming Empire Map Hero */}
         <div className={`pane-slot pane-center ${mobileTab === 'map' ? 'mobile-active' : ''}`}>
-          <MapStage />
+          <MapStage
+            onOpenMemorials={() => {
+              setDesktopDrawer('memorials')
+              setMobileTab('memorials')
+            }}
+          />
         </div>
+
+        {/* Click-away scrim when a desktop slide-over drawer is open */}
+        {desktopDrawer !== 'none' && (
+          <div
+            className="drawer-scrim"
+            aria-hidden="true"
+            onClick={() => setDesktopDrawer('none')}
+          />
+        )}
+
+        {/* Left Slide-Over Drawer: Memorials & Active Intel */}
         <div
-          className={`pane-slot pane-right ${mobileTab === 'decrees' || mobileTab === 'court' ? 'mobile-active' : ''}`}
+          className={`pane-slot pane-left drawer-panel left ${desktopDrawer === 'memorials' ? 'drawer-open' : ''} ${mobileTab === 'memorials' ? 'mobile-active' : ''}`}
+        >
+          <LeftColumn onClose={() => setDesktopDrawer('none')} />
+        </div>
+
+        {/* Right Slide-Over Drawer: Royal Decrees & Court Factions */}
+        <div
+          className={`pane-slot pane-right drawer-panel right ${desktopDrawer === 'decrees' || desktopDrawer === 'court' ? 'drawer-open' : ''} ${mobileTab === 'decrees' || mobileTab === 'court' ? 'mobile-active' : ''}`}
         >
           <RightColumn
             forcedTab={
-              mobileTab === 'decrees'
+              desktopDrawer === 'decrees'
                 ? 'decrees'
-                : mobileTab === 'court'
+                : desktopDrawer === 'court'
                   ? 'factions'
-                  : undefined
+                  : mobileTab === 'decrees'
+                    ? 'decrees'
+                    : mobileTab === 'court'
+                      ? 'factions'
+                      : undefined
             }
+            onSwitchTab={(next) => {
+              setDesktopDrawer(next === 'decrees' ? 'decrees' : 'court')
+              setMobileTab(next === 'decrees' ? 'decrees' : 'court')
+            }}
+            onClose={() => setDesktopDrawer('none')}
           />
         </div>
       </div>
@@ -88,7 +128,7 @@ export function App() {
               <span className="nav-badge">{pending.pendingNodes}</span>
             )}
           </span>
-          <span>沙盘</span>
+          <span>舆图</span>
         </button>
 
         <button

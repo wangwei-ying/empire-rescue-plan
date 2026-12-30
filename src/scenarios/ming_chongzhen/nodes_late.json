@@ -6,8 +6,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 28,
-      "y": 53
+      "x": 32,
+      "y": 52
     },
     "locationName": "关中 · 西安",
     "title": "岁末大转折：关中存亡定势",
@@ -127,8 +127,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 52,
-      "y": 42
+      "x": 55,
+      "y": 31
     },
     "locationName": "奉天殿",
     "title": "奉天殿请缨：阁臣督师还是悍将挂帅",
@@ -257,8 +257,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 64,
-      "y": 56
+      "x": 61,
+      "y": 62
     },
     "locationName": "宗人府",
     "title": "宗人府密议：东南诸王窖银",
@@ -317,8 +317,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 43,
-      "y": 23
+      "x": 45,
+      "y": 25
     },
     "locationName": "北镇抚司",
     "title": "北镇抚司：酷刑口供与晋北名册",
@@ -439,8 +439,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 38,
-      "y": 42
+      "x": 42,
+      "y": 41
     },
     "locationName": "黄河渡口 · 太原",
     "title": "甲申正月：闯军建号大顺，挥师渡河",
@@ -619,8 +619,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 54,
-      "y": 33
+      "x": 55,
+      "y": 28
     },
     "locationName": "奉天殿",
     "title": "甲申大辩：天子守国门还是密遣南迁",
@@ -763,8 +763,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 72,
-      "y": 54
+      "x": 61,
+      "y": 42
     },
     "locationName": "京师三大营",
     "title": "校场噪饷：整顿三大营",
@@ -830,8 +830,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 36,
-      "y": 64
+      "x": 43,
+      "y": 57
     },
     "locationName": "西郊古刹",
     "title": "秘会闯使：李自成「裂土分王」密书",
@@ -895,8 +895,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 42,
-      "y": 31
+      "x": 43,
+      "y": 33
     },
     "locationName": "宁武关",
     "title": "二月血战：周遇吉死守宁武关",
@@ -1031,8 +1031,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 81,
-      "y": 24
+      "x": 66,
+      "y": 19
     },
     "locationName": "山海关 · 宁远",
     "title": "致命抉择：急调吴三桂入卫京师？",
@@ -1183,8 +1183,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 57,
-      "y": 46
+      "x": 55,
+      "y": 31
     },
     "locationName": "京师勋戚府",
     "title": "最后筹饷：京城豪门的末日赌局",
@@ -1238,8 +1238,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 53,
-      "y": 73
+      "x": 49,
+      "y": 75
     },
     "locationName": "长江 · 武昌",
     "title": "飞檄勤王：左良玉会北上吗？",
@@ -1334,8 +1334,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 36,
-      "y": 29
+      "x": 48,
+      "y": 24
     },
     "locationName": "居庸关",
     "title": "甲申三月：居庸关终极决战",
@@ -1451,8 +1451,8 @@
     "mandatory": true,
     "apCost": 0,
     "mapPos": {
-      "x": 58,
-      "y": 40
+      "x": 56,
+      "y": 30
     },
     "locationName": "北京九门",
     "title": "北京九门：甲申国运决死时刻",
@@ -1540,7 +1540,7 @@
     "apCost": 0,
     "mapPos": {
       "x": 52,
-      "y": 64
+      "y": 44
     },
     "locationName": "乾清宫",
     "title": "乾清宫终局策：大明的下一个十年",
@@ -1594,8 +1594,8 @@
     "mandatory": false,
     "apCost": 1,
     "mapPos": {
-      "x": 82,
-      "y": 29
+      "x": 66,
+      "y": 19
     },
     "locationName": "山海关外",
     "title": "山海终局防：绝不放八旗入关",

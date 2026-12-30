@@ -5,7 +5,10 @@
     "type": "secret",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 50, "y": 54 },
+    "mapPos": {
+      "x": 52,
+      "y": 53
+    },
     "locationName": "开封密驿",
     "title": "开封暗桩：洛阳金车与河南隐灾",
     "summary": "锦衣卫密探回报：河南奇荒人相食，地方官却报「灾情已缓」，更有人目击福王府深夜以粮车伪装往城外密窖运银。",
@@ -22,9 +25,15 @@
             "text": "「拨一笔暗饷，命不隶东厂的驿丞去邙山渡口复核车辙与税票，务求真凭实据！」",
             "effects": {
               "budget": -1,
-              "auditKeys": ["henan_famine"],
-              "addFlags": ["intel_luoyang_gold"],
-              "compass": { "pragmatic": 2 }
+              "auditKeys": [
+                "henan_famine"
+              ],
+              "addFlags": [
+                "intel_luoyang_gold"
+              ],
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "五日后暗桩带回渡口官印票根：福王府确实窖藏巨银不发，河南灾情亦远比巡抚所报惨烈十倍！",
             "nextStep": "END"
@@ -33,10 +42,20 @@
             "id": "cp1_spy_torture",
             "text": "「不必拖延！让锦衣卫连夜拿了福王府采办管事严刑拷问，坐实口供再说！」",
             "effects": {
-              "auditKeys": ["henan_famine"],
-              "addFlags": ["intel_luoyang_gold", "luoyang_intel_tainted"],
-              "factions": { "eunuch": 8, "clan": -10 },
-              "compass": { "central": 2 }
+              "auditKeys": [
+                "henan_famine"
+              ],
+              "addFlags": [
+                "intel_luoyang_gold",
+                "luoyang_intel_tainted"
+              ],
+              "factions": {
+                "eunuch": 8,
+                "clan": -10
+              },
+              "compass": {
+                "central": 2
+              }
             },
             "outcomeText": "管事在诏狱画押招供，虽坐实福王藏银，却也惊动京师宗室勋戚，一时人心惶惶。",
             "nextStep": "END"
@@ -51,7 +70,10 @@
     "type": "dialogue",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 45, "y": 58 },
+    "mapPos": {
+      "x": 43,
+      "y": 57
+    },
     "locationName": "奉天殿",
     "title": "奉天殿廷议：洛阳福王与豫西奇荒",
     "summary": "崇祯十三年秋，李自成入豫打出「均田免赋」，直逼洛阳。城内福王坐拥良田二万顷却哭穷拒发军饷，朝堂吵成一团。",
@@ -66,15 +88,30 @@
           {
             "id": "cp1_fw_show_proof",
             "text": "【拍案亮证】把邙山渡口运银票根甩到阶下：「皇叔哭穷？先借王府半数窖银募兵赈民，谁敢阻挠按抗旨论！」",
-            "condition": { "requiredFlags": ["intel_luoyang_gold"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_luoyang_gold"
+              ]
+            },
             "effects": {
               "budget": 3,
               "authority": 1,
               "stability": 1,
-              "frontlines": { "zhongyuan": 12 },
-              "factions": { "clan": -16, "military": 8 },
-              "compass": { "central": 2, "pragmatic": 2 },
-              "addFlags": ["luoyang_saved", "fawang_taxed"]
+              "frontlines": {
+                "zhongyuan": 12
+              },
+              "factions": {
+                "clan": -16,
+                "military": 8
+              },
+              "compass": {
+                "central": 2,
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "luoyang_saved",
+                "fawang_taxed"
+              ]
             },
             "outcomeText": "铁证如山，周奎与宗室面如土色！密使星夜驰赴洛阳开王府银库发饷赈民，守军士气大振，闯军合围受挫！",
             "nextStep": "END"
@@ -85,10 +122,20 @@
             "effects": {
               "budget": 2,
               "authority": 1,
-              "frontlines": { "zhongyuan": 8 },
-              "factions": { "clan": -20, "donglin": -6 },
-              "compass": { "central": 3 },
-              "addFlags": ["luoyang_saved", "fawang_taxed"]
+              "frontlines": {
+                "zhongyuan": 8
+              },
+              "factions": {
+                "clan": -20,
+                "donglin": -6
+              },
+              "compass": {
+                "central": 3
+              },
+              "addFlags": [
+                "luoyang_saved",
+                "fawang_taxed"
+              ]
             },
             "outcomeText": "虽无密账铁证，天子雷霆震怒仍逼得福王咬牙吐出巨银，洛阳城防得以补足，但皇室宗亲怨声四起。",
             "nextStep": "END"
@@ -98,10 +145,22 @@
             "text": "【温言劝捐】「皇叔年迈，不便强逼。遣礼部大员温言劝谕王府自愿助饷，以保宗室体面。」",
             "effects": {
               "authority": -1,
-              "factions": { "clan": 12, "donglin": 6 },
-              "compass": { "central": -2 },
-              "addFlags": ["fawang_unconstrained"],
-              "scheduleTriggers": [{ "triggerId": "trig_luoyang_fall", "delayTurns": 1 }]
+              "factions": {
+                "clan": 12,
+                "donglin": 6
+              },
+              "compass": {
+                "central": -2
+              },
+              "addFlags": [
+                "fawang_unconstrained"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_luoyang_fall",
+                  "delayTurns": 1
+                }
+              ]
             },
             "outcomeText": "周奎千恩万谢退下。可福王只象征性捐出几千两碎银，洛阳守军欠饷断粮，一场大祸已悄然逼近……",
             "nextStep": "END"
@@ -116,7 +175,10 @@
     "type": "military",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 42, "y": 72 },
+    "mapPos": {
+      "x": 46,
+      "y": 74
+    },
     "locationName": "文华殿军机",
     "title": "川鄂军机：十面张网与左良玉抗命",
     "summary": "督师杨嗣昌在湖广苦追张献忠，悍将左良玉在玛瑙山大捷后竟拥兵自重、屡次违抗调令，川鄂战局摇摇欲坠。",
@@ -135,10 +197,19 @@
               "budget": -1,
               "authority": 1,
               "military": 1,
-              "frontlines": { "zhongyuan": 6 },
-              "factions": { "military": 4 },
-              "compass": { "central": 1, "pragmatic": 1 },
-              "addFlags": ["yang_supported"]
+              "frontlines": {
+                "zhongyuan": 6
+              },
+              "factions": {
+                "military": 4
+              },
+              "compass": {
+                "central": 1,
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "yang_supported"
+              ]
             },
             "outcomeText": "实饷与严旨并下，左良玉虽心有不甘，暂且收敛骄气配合堵截，湖广战局稳住阵脚。",
             "nextStep": "END"
@@ -148,10 +219,20 @@
             "text": "「战场靠的是能打的悍将！暂且顺着左良玉，加封平贼将军爵赏，许其便宜行事。」",
             "effects": {
               "authority": -1,
-              "frontlines": { "zhongyuan": 4 },
-              "factions": { "military": 12, "donglin": -8 },
-              "compass": { "central": -2, "pragmatic": 1 },
-              "addFlags": ["zuo_emboldened"]
+              "frontlines": {
+                "zhongyuan": 4
+              },
+              "factions": {
+                "military": 12,
+                "donglin": -8
+              },
+              "compass": {
+                "central": -2,
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "zuo_emboldened"
+              ]
             },
             "outcomeText": "左良玉眉开眼笑领命，暂时拦住了流寇南下，但军阀尾大不掉的种子已然埋下。",
             "nextStep": "END"
@@ -161,9 +242,16 @@
             "text": "「十年剿贼越剿越多！令湖广河南一面守隘、一面行招抚屯田之策，分化饥民！」",
             "effects": {
               "stability": 2,
-              "factions": { "donglin": 8, "military": -8 },
-              "compass": { "pragmatic": 2 },
-              "addFlags": ["early_amnesty_policy"]
+              "factions": {
+                "donglin": 8,
+                "military": -8
+              },
+              "compass": {
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "early_amnesty_policy"
+              ]
             },
             "outcomeText": "招抚榜文贴满豫鄂乡间，数万裹挟饥民弃械返乡，流寇扩编势头明显减缓。",
             "nextStep": "END"
@@ -178,7 +266,10 @@
     "type": "secret",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 74, "y": 24 },
+    "mapPos": {
+      "x": 63,
+      "y": 24
+    },
     "locationName": "兵部密室",
     "title": "关外暗棋：笔架山粮道与盛京秘信",
     "summary": "崇祯十四年春，皇太极亲围锦州！兵部密报既指出洪承畴大军粮草全系于笔架山一隅，又转递来盛京「私下议和」的试探口风。",
@@ -195,9 +286,15 @@
             "text": "「盛京议和绝不可轻信！立刻遣密使星夜出关勘察笔架山地形与清军骑兵动向，先保住大军粮道！」",
             "effects": {
               "budget": -1,
-              "auditKeys": ["liaodong_troops"],
-              "addFlags": ["intel_songjin_supply"],
-              "compass": { "pragmatic": 2 }
+              "auditKeys": [
+                "liaodong_troops"
+              ],
+              "addFlags": [
+                "intel_songjin_supply"
+              ],
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "密使冒险潜过松山夜探敌营，果然发现多尔衮正集结精骑准备偷袭笔架山粮囤！你抢先握住了破局关键！",
             "nextStep": "END"
@@ -206,11 +303,24 @@
             "id": "cp2_allow_secret_talks",
             "text": "「两线作战太耗国力……暗准兵部密派使者与盛京试探议和，此事绝不可让外朝清流知晓！」",
             "effects": {
-              "frontlines": { "liaodong": 8 },
-              "factions": { "donglin": -10 },
-              "compass": { "pragmatic": 3 },
-              "addFlags": ["secret_peace_talks"],
-              "scheduleTriggers": [{ "triggerId": "trig_peace_talk_leak", "delayTurns": 1 }]
+              "frontlines": {
+                "liaodong": 8
+              },
+              "factions": {
+                "donglin": -10
+              },
+              "compass": {
+                "pragmatic": 3
+              },
+              "addFlags": [
+                "secret_peace_talks"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_peace_talk_leak",
+                  "delayTurns": 1
+                }
+              ]
             },
             "outcomeText": "密使趁夜悄然北上，关外八旗攻势略缓，但紫禁城没有不透风的墙，这步险棋随时可能引爆朝堂风暴。",
             "nextStep": "END"
@@ -225,7 +335,10 @@
     "type": "military",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 82, "y": 19 },
+    "mapPos": {
+      "x": 70,
+      "y": 16
+    },
     "locationName": "平台召对",
     "title": "松锦大战前夜：洪承畴步步为营之议",
     "summary": "皇太极重兵合围锦州！蓟辽总督洪承畴统率关宁八大总兵十三万大军集结宁远，究竟是准其步步为营，还是严旨速战解围？",
@@ -240,14 +353,27 @@
           {
             "id": "cp2_hong_guard_grain",
             "text": "【亮出敌情，重兵护粮】「朕已探知多尔衮欲袭笔架山！准你步步为营，另调三万精锐车营专守笔架山粮道，待八旗来袭反打伏击！」",
-            "condition": { "requiredFlags": ["intel_songjin_supply"] },
+            "condition": {
+              "requiredFlags": [
+                "intel_songjin_supply"
+              ]
+            },
             "effects": {
               "budget": -2,
               "military": 2,
-              "frontlines": { "liaodong": 14 },
-              "factions": { "military": 14 },
-              "compass": { "pragmatic": 2 },
-              "addFlags": ["songjin_cautious", "bijiashan_guarded"]
+              "frontlines": {
+                "liaodong": 14
+              },
+              "factions": {
+                "military": 14
+              },
+              "compass": {
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "songjin_cautious",
+                "bijiashan_guarded"
+              ]
             },
             "outcomeText": "洪承畴闻言大喜拜伏：「陛下竟连笔架山死穴都已洞悉！臣必在松山布下火器口袋，叫皇太极有来无回！」",
             "nextStep": "END"
@@ -257,10 +383,19 @@
             "text": "【准其稳进】「将在外君命有所不受！朕顶住兵部清议，准你稳步筑垒推进，不可轻冒孤险。」",
             "effects": {
               "budget": -1,
-              "frontlines": { "liaodong": 6 },
-              "factions": { "military": 10, "donglin": -6 },
-              "compass": { "pragmatic": 1 },
-              "addFlags": ["songjin_cautious"]
+              "frontlines": {
+                "liaodong": 6
+              },
+              "factions": {
+                "military": 10,
+                "donglin": -6
+              },
+              "compass": {
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "songjin_cautious"
+              ]
             },
             "outcomeText": "洪承畴如释重负领旨出关，关宁八镇军心稳固，缓缓向松山推进。",
             "nextStep": "END"
@@ -271,11 +406,25 @@
             "effects": {
               "authority": 1,
               "budget": 1,
-              "frontlines": { "liaodong": -6 },
-              "factions": { "military": -14, "donglin": 8 },
-              "compass": { "central": 2 },
-              "addFlags": ["songjin_rushed"],
-              "scheduleTriggers": [{ "triggerId": "trig_songjin_disaster", "delayTurns": 1 }]
+              "frontlines": {
+                "liaodong": -6
+              },
+              "factions": {
+                "military": -14,
+                "donglin": 8
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "songjin_rushed"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_songjin_disaster",
+                  "delayTurns": 1
+                }
+              ]
             },
             "outcomeText": "洪承畴脸色惨白叩首领命，只得仓促撤下后队粮防，催动十三万大军冒进松山……",
             "nextStep": "END"
@@ -290,7 +439,10 @@
     "type": "dialogue",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 52, "y": 54 },
+    "mapPos": {
+      "x": 50,
+      "y": 54
+    },
     "locationName": "乾清宫暖阁",
     "title": "中原急报：起复孙传庭与开封防务",
     "summary": "闯军在河南越聚越多，兵锋直指省会开封！尚书房急议是否立刻从诏狱起复铁血名将孙传庭整编秦兵。",
@@ -308,10 +460,19 @@
             "effects": {
               "budget": -1,
               "military": 1,
-              "frontlines": { "zhongyuan": 10 },
-              "factions": { "military": 10, "donglin": 6 },
-              "compass": { "pragmatic": 2 },
-              "addFlags": ["sun_recalled_early"]
+              "frontlines": {
+                "zhongyuan": 10
+              },
+              "factions": {
+                "military": 10,
+                "donglin": 6
+              },
+              "compass": {
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "sun_recalled_early"
+              ]
             },
             "outcomeText": "孙传庭奉旨出狱，跪辞午门时立誓「不灭闯贼不还朝」，秦地旧部闻风归附，大明中原重添柱石！",
             "nextStep": "END"
@@ -322,9 +483,16 @@
             "effects": {
               "budget": 1,
               "stability": -1,
-              "frontlines": { "zhongyuan": -6 },
-              "factions": { "clan": -8, "donglin": -6 },
-              "compass": { "central": 1 }
+              "frontlines": {
+                "zhongyuan": -6
+              },
+              "factions": {
+                "clan": -8,
+                "donglin": -6
+              },
+              "compass": {
+                "central": 1
+              }
             },
             "outcomeText": "开封官民只得苦苦自守，中原错失了提前练兵的黄金半载，闯军气焰愈发嚣张。",
             "nextStep": "END"
@@ -339,18 +507,29 @@
     "type": "military",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 84, "y": 17 },
+    "mapPos": {
+      "x": 69,
+      "y": 16
+    },
     "locationName": "松山前线",
     "title": "松锦决战：十三万关宁大军生死时刻",
     "summary": "崇祯十四年冬，大雪封关！皇太极亲率八旗主力在松山与笔架山发起总攻，大明关外数十年家底在此一战！",
     "entrySteps": [
       {
         "stepId": "s1_victory",
-        "condition": { "requiredFlags": ["bijiashan_guarded"] }
+        "condition": {
+          "requiredFlags": [
+            "bijiashan_guarded"
+          ]
+        }
       },
       {
         "stepId": "s1_stalemate",
-        "condition": { "requiredFlags": ["songjin_cautious"] }
+        "condition": {
+          "requiredFlags": [
+            "songjin_cautious"
+          ]
+        }
       }
     ],
     "steps": [
@@ -367,10 +546,20 @@
             "effects": {
               "authority": 2,
               "military": 2,
-              "frontlines": { "liaodong": 16 },
-              "factions": { "military": 15, "donglin": 8 },
-              "compass": { "pragmatic": 2 },
-              "addFlags": ["songjin_victory", "hong_survived"]
+              "frontlines": {
+                "liaodong": 16
+              },
+              "factions": {
+                "military": 15,
+                "donglin": 8
+              },
+              "compass": {
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "songjin_victory",
+                "hong_survived"
+              ]
             },
             "outcomeText": "捷报传遍京师，万民欢呼！洪承畴稳守松锦、关宁十三万大军完好无损，大明彻底改写了松锦覆灭的国运！",
             "nextStep": "END"
@@ -381,10 +570,19 @@
             "effects": {
               "budget": -1,
               "authority": 1,
-              "frontlines": { "liaodong": 12 },
-              "factions": { "military": 10 },
-              "compass": { "central": 2 },
-              "addFlags": ["songjin_victory", "hong_survived"]
+              "frontlines": {
+                "liaodong": 12
+              },
+              "factions": {
+                "military": 10
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "songjin_victory",
+                "hong_survived"
+              ]
             },
             "outcomeText": "明军追击斩获甚众，虽略损粮草，仍大挫满清锐气，松锦防线屹立不倒！",
             "nextStep": "END"
@@ -403,10 +601,20 @@
             "text": "「存人失地，人地皆存！准你有序撤出松山，保全十三万关宁主力与你性命退守宁远！」",
             "effects": {
               "authority": -1,
-              "frontlines": { "liaodong": 4 },
-              "factions": { "military": 12, "donglin": -6 },
-              "compass": { "pragmatic": 3 },
-              "addFlags": ["hong_survived", "songjin_preserved"]
+              "frontlines": {
+                "liaodong": 4
+              },
+              "factions": {
+                "military": 12,
+                "donglin": -6
+              },
+              "compass": {
+                "pragmatic": 3
+              },
+              "addFlags": [
+                "hong_survived",
+                "songjin_preserved"
+              ]
             },
             "outcomeText": "洪承畴率车营血战断后，硬生生把十万精锐安全带回宁远与山海关！虽丢锦州外堡，大明辽东主力竟奇迹保全！",
             "nextStep": "END"
@@ -417,10 +625,19 @@
             "effects": {
               "budget": -2,
               "military": 1,
-              "frontlines": { "liaodong": 8 },
-              "factions": { "military": 6 },
-              "compass": { "central": 2 },
-              "addFlags": ["hong_survived", "songjin_preserved"]
+              "frontlines": {
+                "liaodong": 8
+              },
+              "factions": {
+                "military": 6
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "hong_survived",
+                "songjin_preserved"
+              ]
             },
             "outcomeText": "天津海运粮船冒冰抵岸，洪承畴死守松山挡住八旗过冬攻势，虽耗银惨重，却保住了辽东半壁不崩。",
             "nextStep": "END"
@@ -439,10 +656,18 @@
             "text": "「既往不咎！立刻拨银重编宁远残部，拜吴三桂总领山海关防务，绝不让八旗入关半步！」",
             "effects": {
               "budget": -1,
-              "frontlines": { "liaodong": 4 },
-              "factions": { "military": 8 },
-              "compass": { "pragmatic": 1 },
-              "addFlags": ["songjin_disaster"]
+              "frontlines": {
+                "liaodong": 4
+              },
+              "factions": {
+                "military": 8
+              },
+              "compass": {
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "songjin_disaster"
+              ]
             },
             "outcomeText": "吴三桂感激涕零重整关宁铁骑，宁远与山海关勉强稳住防线，但洪承畴陷落敌手的消息已震撼朝野。",
             "nextStep": "END"
@@ -452,10 +677,19 @@
             "text": "「临阵先逃岂能轻饶？革去败将职衔以正军法，严令诸镇自筹粮草死守山海！」",
             "effects": {
               "authority": 1,
-              "frontlines": { "liaodong": -4 },
-              "factions": { "military": -12, "donglin": 6 },
-              "compass": { "central": 2 },
-              "addFlags": ["songjin_disaster"]
+              "frontlines": {
+                "liaodong": -4
+              },
+              "factions": {
+                "military": -12,
+                "donglin": 6
+              },
+              "compass": {
+                "central": 2
+              },
+              "addFlags": [
+                "songjin_disaster"
+              ]
             },
             "outcomeText": "军法虽立，辽东边将却人人自危、怨望渐生，山海关防务愈发吃紧。",
             "nextStep": "END"
@@ -470,14 +704,21 @@
     "type": "dialogue",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 60, "y": 30 },
+    "mapPos": {
+      "x": 55,
+      "y": 28
+    },
     "locationName": "午门朝堂",
     "title": "午门风波：军费清查与主和疑云",
     "summary": "松锦战火刚歇，东林清流便联名上疏，弹劾兵部虚报军费，更有言官风闻朝廷暗通盛京议和，午门一片哗然。",
     "entrySteps": [
       {
         "stepId": "s1_leak",
-        "condition": { "requiredFlags": ["secret_peace_talks"] }
+        "condition": {
+          "requiredFlags": [
+            "secret_peace_talks"
+          ]
+        }
       }
     ],
     "steps": [
@@ -493,10 +734,20 @@
             "text": "【断尾求生】「竟敢私通敌酋！将经办尚书下诏狱问斩，昭告天下大明绝不议和！」",
             "effects": {
               "authority": 1,
-              "frontlines": { "liaodong": -6 },
-              "factions": { "donglin": 12, "military": -8 },
-              "compass": { "central": 1, "pragmatic": -2 },
-              "addFlags": ["peace_envoy_executed"]
+              "frontlines": {
+                "liaodong": -6
+              },
+              "factions": {
+                "donglin": 12,
+                "military": -8
+              },
+              "compass": {
+                "central": 1,
+                "pragmatic": -2
+              },
+              "addFlags": [
+                "peace_envoy_executed"
+              ]
             },
             "outcomeText": "人头落地平息了清流怒火，但关外议和窗口彻底关闭，满朝再无一人敢为陛下担政治骂名。",
             "nextStep": "END"
@@ -507,10 +758,19 @@
             "effects": {
               "authority": -1,
               "stability": 1,
-              "frontlines": { "liaodong": 8 },
-              "factions": { "donglin": -14, "military": 8 },
-              "compass": { "pragmatic": 3 },
-              "addFlags": ["emperor_owned_truce"]
+              "frontlines": {
+                "liaodong": 8
+              },
+              "factions": {
+                "donglin": -14,
+                "military": 8
+              },
+              "compass": {
+                "pragmatic": 3
+              },
+              "addFlags": [
+                "emperor_owned_truce"
+              ]
             },
             "outcomeText": "满朝清流骇然失声，虽骂声滚滚，却也因你敢作敢当换来了关外短暂喘息与大臣实心办事的底气。",
             "nextStep": "END"
@@ -530,8 +790,13 @@
             "effects": {
               "budget": 2,
               "corruption": -6,
-              "factions": { "donglin": 8, "military": -4 },
-              "compass": { "pragmatic": 2 }
+              "factions": {
+                "donglin": 8,
+                "military": -4
+              },
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "清查一月揪出十余名吃空饷的转运郎中，追回巨银并显著压低了官僚贪墨损耗。",
             "nextStep": "END"
@@ -540,9 +805,13 @@
             "id": "cp3_keep_quiet",
             "text": "「大敌当前不宜大动干戈，令兵部自查自纠即可，先稳住前线转运不断。」",
             "effects": {
-              "factions": { "military": 6 },
+              "factions": {
+                "military": 6
+              },
               "corruption": 3,
-              "compass": { "central": -1 }
+              "compass": {
+                "central": -1
+              }
             },
             "outcomeText": "兵部上下暗松一口气，转运暂未中断，但军费黑洞继续吞噬着大明太仓。",
             "nextStep": "END"
@@ -557,7 +826,10 @@
     "type": "visit",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 54, "y": 56 },
+    "mapPos": {
+      "x": 51,
+      "y": 55
+    },
     "locationName": "开封南门",
     "title": "开封危城：黄河大堤的生死抉择",
     "summary": "闯军三度合围开封，城中易子而食！开封巡抚派密使潜出城外，竟请旨「掘开黄河大堤以水攻淹退闯军」。",
@@ -575,10 +847,18 @@
             "effects": {
               "budget": -2,
               "stability": 2,
-              "frontlines": { "zhongyuan": 8 },
-              "factions": { "donglin": 8 },
-              "compass": { "pragmatic": 1 },
-              "addFlags": ["kaifeng_saved"]
+              "frontlines": {
+                "zhongyuan": 8
+              },
+              "factions": {
+                "donglin": 8
+              },
+              "compass": {
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "kaifeng_saved"
+              ]
             },
             "outcomeText": "死令传抵开封，大堤保住，援军浴血护送粮船入城！三十万开封军民齐呼万岁，中原民心大振！",
             "nextStep": "END"
@@ -588,11 +868,25 @@
             "text": "「开封一旦落入闯贼手中则中原尽失……密复巡抚，危急时刻便宜行事，务必阻退闯军！」",
             "effects": {
               "stability": -2,
-              "frontlines": { "zhongyuan": 6 },
-              "factions": { "donglin": -10 },
-              "compass": { "central": 2, "pragmatic": 1 },
-              "addFlags": ["kaifeng_flooded"],
-              "scheduleTriggers": [{ "triggerId": "trig_kaifeng_flood", "delayTurns": 1 }]
+              "frontlines": {
+                "zhongyuan": 6
+              },
+              "factions": {
+                "donglin": -10
+              },
+              "compass": {
+                "central": 2,
+                "pragmatic": 1
+              },
+              "addFlags": [
+                "kaifeng_flooded"
+              ],
+              "scheduleTriggers": [
+                {
+                  "triggerId": "trig_kaifeng_flood",
+                  "delayTurns": 1
+                }
+              ]
             },
             "outcomeText": "秋汛之夜黄河决口，浊浪滔天吞没古都开封！闯军虽被迫退却，数十万生灵葬身鱼腹，惨声震动天下……",
             "nextStep": "END"
@@ -607,7 +901,10 @@
     "type": "military",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 67, "y": 24 },
+    "mapPos": {
+      "x": 62,
+      "y": 21
+    },
     "locationName": "蓟州长城",
     "title": "壬午入塞：清军破关与周延儒请缨",
     "summary": "崇祯十五年秋，清将阿巴泰绕道墙子岭突破长城大举入塞劫掠京畿山东！新复任的首辅周延儒竟主动请缨出京「督师抗清」。",
@@ -626,10 +923,19 @@
               "budget": -1,
               "authority": 1,
               "military": 1,
-              "frontlines": { "liaodong": 10 },
-              "factions": { "military": 12, "donglin": -6 },
-              "compass": { "pragmatic": 2 },
-              "addFlags": ["renwu_repelled"]
+              "frontlines": {
+                "liaodong": 10
+              },
+              "factions": {
+                "military": 12,
+                "donglin": -6
+              },
+              "compass": {
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "renwu_repelled"
+              ]
             },
             "outcomeText": "虎将周遇吉率精骑在蓟州峡谷伏击八旗归师，夺回被掠百姓数万、马匹数千，京畿士民拍手称快！",
             "nextStep": "END"
@@ -639,10 +945,18 @@
             "text": "「首辅既有一腔忠勇，朕准你赴通州督师！赐尚方剑与犒军银，务必立功而还。」",
             "effects": {
               "budget": -2,
-              "frontlines": { "liaodong": -6 },
-              "factions": { "donglin": 12 },
-              "compass": { "central": -1 },
-              "addFlags": ["zhou_fake_victory"]
+              "frontlines": {
+                "liaodong": -6
+              },
+              "factions": {
+                "donglin": 12
+              },
+              "compass": {
+                "central": -1
+              },
+              "addFlags": [
+                "zhou_fake_victory"
+              ]
             },
             "outcomeText": "周延儒出京后每日饮宴作乐、对清军避而不战，反收买塘报虚称大捷！这笔欺君血账，来冬必将算清……",
             "nextStep": "END"
@@ -652,9 +966,15 @@
             "text": "「敌军流窜劫掠难久留，严令京营紧守北京九门、各州县坚壁清野，切勿轻出野战！」",
             "effects": {
               "stability": -1,
-              "frontlines": { "liaodong": 2 },
-              "factions": { "military": -4 },
-              "compass": { "central": 1 }
+              "frontlines": {
+                "liaodong": 2
+              },
+              "factions": {
+                "military": -4
+              },
+              "compass": {
+                "central": 1
+              }
             },
             "outcomeText": "北京九门安然无恙，但畿南与山东州县惨遭洗劫，民间怨声四起。",
             "nextStep": "END"
@@ -669,7 +989,10 @@
     "type": "secret",
     "mandatory": false,
     "apCost": 1,
-    "mapPos": { "x": 65, "y": 32 },
+    "mapPos": {
+      "x": 61,
+      "y": 34
+    },
     "locationName": "通州漕仓",
     "title": "通州夜查：秋漕短少与苏州票号暗线",
     "summary": "大运河秋漕抵京竟短少近三成！你微服密令亲信夜查通州粮船底单，发现户部与苏州大票号的惊人勾连。",
@@ -687,8 +1010,12 @@
             "effects": {
               "corruption": -5,
               "authority": 1,
-              "addFlags": ["intel_t5_foreshadow"],
-              "compass": { "pragmatic": 2 }
+              "addFlags": [
+                "intel_t5_foreshadow"
+              ],
+              "compass": {
+                "pragmatic": 2
+              }
             },
             "outcomeText": "暗桩悄然布控京师与苏州票号，户部与内阁毫不知情，一张针对太仓巨贪的大网已在寒冬前悄然收紧。",
             "nextStep": "END"
@@ -699,8 +1026,13 @@
             "effects": {
               "budget": 2,
               "corruption": -4,
-              "factions": { "donglin": -10, "eunuch": 6 },
-              "compass": { "central": 2 }
+              "factions": {
+                "donglin": -10,
+                "eunuch": 6
+              },
+              "compass": {
+                "central": 2
+              }
             },
             "outcomeText": "通州码头连夜戒严，追回不少私银解了燃眉之急，但也打草惊蛇令幕后大鱼迅速销毁了部分旧账。",
             "nextStep": "END"
@@ -715,7 +1047,10 @@
     "type": "dialogue",
     "mandatory": true,
     "apCost": 0,
-    "mapPos": { "x": 58, "y": 29 },
+    "mapPos": {
+      "x": 52,
+      "y": 28
+    },
     "locationName": "乾清宫",
     "title": "崇祯十五年深秋：入冬前帝国筹策",
     "summary": "壬午风波暂歇，寒冬将至。辽东、中原与太仓三线同时吃紧，你在乾清宫长明灯下敲定入冬前的头号国策重心。",
@@ -733,8 +1068,14 @@
             "effects": {
               "authority": 1,
               "corruption": -4,
-              "factions": { "eunuch": 6, "donglin": -4 },
-              "compass": { "central": 1, "pragmatic": 1 }
+              "factions": {
+                "eunuch": 6,
+                "donglin": -4
+              },
+              "compass": {
+                "central": 1,
+                "pragmatic": 1
+              }
             },
             "outcomeText": "你把朱笔重重落在太仓月报之上，满朝贪墨之徒浑然不知，崇祯十五年冬的惊雷即将劈落。",
             "nextStep": "END"
@@ -745,9 +1086,16 @@
             "effects": {
               "budget": -1,
               "military": 1,
-              "frontlines": { "liaodong": 5, "zhongyuan": 5 },
-              "factions": { "military": 8 },
-              "compass": { "pragmatic": 1 }
+              "frontlines": {
+                "liaodong": 5,
+                "zhongyuan": 5
+              },
+              "factions": {
+                "military": 8
+              },
+              "compass": {
+                "pragmatic": 1
+              }
             },
             "outcomeText": "一车车棉甲火药趁大雪封路前运抵两线，边军将士士气大振。",
             "nextStep": "END"
@@ -758,8 +1106,13 @@
             "effects": {
               "budget": -1,
               "stability": 2,
-              "factions": { "donglin": 6 },
-              "compass": { "central": -1, "pragmatic": 1 }
+              "factions": {
+                "donglin": 6
+              },
+              "compass": {
+                "central": -1,
+                "pragmatic": 1
+              }
             },
             "outcomeText": "正阳门外升起袅袅炊烟，无数流民免于冻馁，也为朝廷保住了珍贵的京畿安宁。",
             "nextStep": "END"
