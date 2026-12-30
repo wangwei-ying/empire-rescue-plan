@@ -687,5 +687,217 @@
     "subhead": "李自成大军缺粮躁进，宁武关决战在即",
     "body": "官报欢呼：我朝暗桩循西郊密使行踪潜入晋北，一把烈火烧绝大顺前锋粮囤，闯军攻城势头大受遏制！",
     "marginalNote": "注：粮荒逼迫李自成孤注一掷猛攻宁武关。"
+  },
+  {
+    "id": "news_p4_official_songjin",
+    "turn": 4,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径",
+    "priority": 14,
+    "condition": {
+      "requiredFlags": [
+        "songjin_victory"
+      ]
+    },
+    "headline": "松锦大捷后八旗偷袭墙子岭！周延儒请缨督师",
+    "subhead": "清将阿巴泰孤军入塞报复劫掠，京师九门戒严",
+    "body": "关外虽获松锦大捷，皇太极不甘惨败竟遣阿巴泰率偏师绕过宁锦防线、破墙子岭入塞劫掠京畿；首辅周延儒趁机上疏请赐尚方剑出京督师。",
+    "marginalNote": "注：清军此番乃报复性流窜劫掠，周延儒请缨究竟是真抗清还是借机敛财？"
+  },
+  {
+    "id": "news_t4_official_tongguan",
+    "turn": 8,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径 · 捷报余音",
+    "priority": 12,
+    "condition": {
+      "requiredFlags": [
+        "tongguan_victory"
+      ]
+    },
+    "headline": "潼关大捷震动天下！闯贼南遁襄阳，左良玉拥兵索爵",
+    "subhead": "文渊阁急议新首辅，湖广藩镇暗流涌动",
+    "body": "秦军潼关破贼后李自成主力折损南遁襄阳，然武昌悍将左良玉竟夸大残寇声势、拥兵二十万上疏索封宁南侯；内阁首辅大位亦迎来决争。"
+  },
+  {
+    "id": "news_t5_jiangnan_luoyang_saved",
+    "turn": 9,
+    "outlet": "jiangnan",
+    "outletName": "《江南清议》",
+    "stanceLabel": "东林士林",
+    "priority": 10,
+    "condition": {
+      "requiredFlags": [
+        "luoyang_saved"
+      ]
+    },
+    "headline": "书生领兵能克敌乎？东南诸王仍闭门藏银",
+    "subhead": "洛阳助饷保城在前，宗室岂可一毛不拔",
+    "body": "坊间窃议李建泰素不知兵，此行恐意在离京避祸；清议更直言当年洛阳福王出银方保中原无虞，如今东南诸王坐拥巨富岂能推诿国难。"
+  },
+  {
+    "id": "news_t6_official_shaanxi_held",
+    "turn": 10,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径",
+    "priority": 12,
+    "condition": {
+      "requiredFlags": [
+        "shaanxi_held"
+      ],
+      "excludedFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "闯军西进关中受挫，竟改道孟津踏冰渡河犯晋！",
+    "subhead": "晋北急报震动奉天殿，朝堂激辩南迁还是死守",
+    "body": "孙传庭虽保住西安未落贼手，然李自成改从豫北孟津踏冰北渡黄河直扑山西；礼部抛出「密遣太子监国南京」之议，满朝立分两派。"
+  },
+  {
+    "id": "news_t6_official_chuang_crushed",
+    "turn": 10,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径 · 举国欢腾",
+    "priority": 20,
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "惊天大捷！孙传庭合围击溃李自成主力，中原底定！",
+    "subhead": "闯贼残部遁入秦巴深山，大明终可举国北顾山海关",
+    "body": "崇祯十七年正月捷报响彻紫禁城！去冬秦军雪夜合围打垮李自成中军，中原大寇覆灭；唯关外摄政王多尔衮惊闻变局，正急调八旗主力压向山海关！"
+  },
+  {
+    "id": "news_t6_jiangnan_chuang_crushed",
+    "turn": 10,
+    "outlet": "jiangnan",
+    "outletName": "《江南清议》",
+    "stanceLabel": "东林士林 · 盛赞休兵",
+    "priority": 20,
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "流寇既平，恳请陛下即刻罢除剿饷与民休息！",
+    "subhead": "中原复耕在即，军政路线成奉天殿新焦点",
+    "body": "江南士林欢呼中原大捷、京师无虞！清流普遍呼吁趁胜减免三饷休养生息，然辽东边将却力主集举国财力先平山海关外八旗。"
+  },
+  {
+    "id": "news_t6_eunuch_chuang_crushed",
+    "turn": 10,
+    "outlet": "eunuch_intel",
+    "outletName": "《东厂内参》",
+    "stanceLabel": "司礼监密件",
+    "priority": 20,
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "多尔衮惊闻闯贼覆灭！关外驿馆惊现盛京议和密使",
+    "subhead": "三大营校场仍因旧欠鼓噪，义州清军暗囤十万攻城粮",
+    "body": "盛京听闻李自成败亡大为震动，多尔衮一面密遣使者试探「划关互市」，一面却在义州秘密囤积粮草，似欲开春搏命一战！"
+  },
+  {
+    "id": "news_t7_official_chuang_crushed",
+    "turn": 11,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径 · 关外急报",
+    "priority": 20,
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "二月山海关血战！多尔衮亲率十二万八旗孤注一掷猛攻长城",
+    "subhead": "中原既定无后顾之忧，秦军关宁合兵迎击满清总攻",
+    "body": "多尔衮深知大明平定中原后国力日复、再拖三年清廷必亡，竟于二月倾巢猛攻山海关与喜峰口！虎将周遇吉与关宁铁骑正浴血阻敌。"
+  },
+  {
+    "id": "news_t7_jiangnan_chuang_crushed",
+    "turn": 11,
+    "outlet": "jiangnan",
+    "outletName": "《江南清议》",
+    "stanceLabel": "东林士林 · 警惕骄镇",
+    "priority": 20,
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "内寇已除须防骄镇！士林吁请节制关宁、收编左良玉",
+    "subhead": "北伐军资缺口尚存，京师勋戚仍捂紧私库",
+    "body": "清议指出中原平定后最忌晚唐藩镇重演：武昌左良玉拒交兵符、辽西吴三桂独请总督，朝廷须以制度收束兵权，并筹足关外破清军资。"
+  },
+  {
+    "id": "news_t7_eunuch_chuang_crushed",
+    "turn": 11,
+    "outlet": "eunuch_intel",
+    "outletName": "《东厂内参》",
+    "stanceLabel": "司礼监密件",
+    "priority": 20,
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "山海关外炮火连天！武昌左良玉密备江船恐生异心",
+    "subhead": "多尔衮已押上满清全部家底，此役胜则百年无北患",
+    "body": "山海关火药消耗极巨，新式红夷重炮若能压上必重创八旗；另探武昌左良玉见闯贼已灭顿生兔死狗烹之惧，需速派钦差处置。"
+  },
+  {
+    "id": "news_t8_official_chuang_crushed",
+    "turn": 12,
+    "outlet": "official",
+    "outletName": "《京师官报》",
+    "stanceLabel": "内阁口径 · 百年一战",
+    "priority": 20,
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "甲申三月：山海关外终极决战！大明秦军关宁合兵破清",
+    "subhead": "京师安稳如磐，午门静候捷报与献俘大典",
+    "body": "中原平定、九门无惊！大明集结十五万秦军、关宁与火器车营于山海关外迎战多尔衮主力，一战定下华夏百年命运！"
+  },
+  {
+    "id": "news_t8_jiangnan_chuang_crushed",
+    "turn": 12,
+    "outlet": "jiangnan",
+    "outletName": "《江南清议》",
+    "stanceLabel": "东林士林 · 史官执笔",
+    "priority": 20,
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "中原烽烟尽散！天下瞩目山海关决战与中兴新政",
+    "subhead": "江南税赋源源北上，四海同望大明再造盛世",
+    "body": "没有城破危局，唯有破清凯歌在望！史官已在文渊阁磨墨待书，看天子于甲申三月为大明下一个十年立下何等千秋国策。"
+  },
+  {
+    "id": "news_t8_eunuch_chuang_crushed",
+    "turn": 12,
+    "outlet": "eunuch_intel",
+    "outletName": "《东厂内参》",
+    "stanceLabel": "司礼监密件",
+    "priority": 20,
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "headline": "王承恩亲检午门受俘仪仗，川北残寇尚待最后扫平",
+    "subhead": "京师百官暗中角力战后权柄，宫禁戒备未敢稍懈",
+    "body": "京师安宁如常，唯有秦巴川北尚余张献忠与零星闯贼残党待清；司礼监正严盯各派重臣动向，静候陛下收官定鼎。"
   }
 ]

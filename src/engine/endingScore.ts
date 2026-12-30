@@ -84,6 +84,15 @@ export interface EndingEvaluation {
 }
 
 export const ENDING_META_MAP: Record<string, EndingSummaryMeta> = {
+  ending_zhongxing_total: {
+    groupId: 'zhongxing',
+    groupName: '大明再造 · 荡平寇虏',
+    posthumousTitle: '明毅宗 · 荡寇中兴武皇帝',
+    epicQuote: '「先灭闯逆于中原，再破八旗于山海，亲手重写十七世纪华夏史！」',
+    verdictClose:
+      '非但未演煤山悲歌，更先破李自成于中原、再集全国精锐大破多尔衮八旗于山海关外，彻底改写晚明三十年国运，功业直追洪武永乐！',
+    shareHook: '彻底逆天改命！我提前荡平李自成、山海关外击溃多尔衮，打出最高结局《大明再造 · 荡平寇虏》！',
+  },
   ending_zhongxing: {
     groupId: 'zhongxing',
     groupName: '铁血中兴 · 崇祯中兴',
@@ -663,8 +672,16 @@ function buildHistoryRewrites(
     })
   }
 
-  // 2. 孙传庭与潼关决战
-  if (f.has('tongguan_victory')) {
+  // 2. 孙传庭与潼关决战 / 彻底剿灭李自成
+  if (f.has('li_zicheng_crushed')) {
+    list.push({
+      topic: '孙传庭秦军与中原彻底平闯',
+      realHistory: '正史中孙传庭覆没于郏县，李自成攻占西安建国「大顺」并破宁武关直捣北京',
+      yourChange:
+        '本局你力排众议托付秦军，先赢潼关大捷、复于隆冬雪夜合围彻底击溃李自成主力——「大顺建国」与闯军围京根本未曾发生！',
+      outcome: 'rewritten',
+    })
+  } else if (f.has('tongguan_victory')) {
     list.push({
       topic: '孙传庭秦军与潼关之战',
       realHistory: '正史中崇祯听信言官连番催战，致孙传庭冒雨出关、秦兵覆没于郏县',
@@ -701,8 +718,17 @@ function buildHistoryRewrites(
     })
   }
 
-  // 4. 澳门火炮与宁武关周遇吉
-  if (f.has('ningwu_victory') || f.has('zhou_yuji_survived')) {
+  // 4. 澳门火炮与山海关 / 宁武关决战
+  if (f.has('shanhai_victory') || f.has('liaoxi_grand_victory')) {
+    list.push({
+      topic: '山海关外大破多尔衮八旗',
+      realHistory: '正史中甲申四月吴三桂开山海关降清，多尔衮八旗铁骑长驱直入问鼎中原',
+      yourChange: f.has('imperial_cannon_foundry')
+        ? '本局你先灭李自成、再凭西洋红夷重炮与秦军关宁合兵痛击多尔衮，彻底粉碎清军入关之梦'
+        : '本局你平定中原后举国北顾，在山海关外硬生生打退多尔衮十二万八旗总攻',
+      outcome: 'rewritten',
+    })
+  } else if (f.has('ningwu_victory') || f.has('zhou_yuji_survived')) {
     list.push({
       topic: '宁武关血战与虎将周遇吉',
       realHistory: '正史中崇祯十七年二月周遇吉孤军无援战死宁武关，晋北门户洞开',
@@ -957,13 +983,17 @@ function buildCharacterFates(
   if (state.turn >= 6 && !isCollapse) {
     fates.push({
       name: '李自成',
-      title: '大顺闯王',
-      fate: f.has('juyong_grand_victory')
-        ? '居庸关中军大帐被红夷炮轰碎后仓皇西遁秦岭，大顺基业一朝瓦解，再难威胁京畿。'
-        : isSouth
-          ? '虽率军入主残破的燕京，却立刻直面关外八旗重兵与江南明朝水师的南北夹击。'
-          : '屡攻北京九门不下、粮草渐竭，被迫退回山西陕西与明军陷入漫长拉锯。',
-      tone: f.has('juyong_grand_victory') ? 'positive' : 'neutral',
+      title: f.has('li_zicheng_crushed') ? '败亡闯首' : '大顺闯王',
+      fate: f.has('li_zicheng_crushed')
+        ? f.has('chuang_wiped_out')
+          ? '崇祯十六年冬主力在豫陕遭孙传庭合围歼灭，残党次年正月在秦巴深山被彻底荡平，一生未能踏入西安与北京一步。'
+          : '崇祯十六年冬主力遭孙传庭秦军合围击溃，仅率千余残骑遁入秦巴深山苟延残喘，再无力称帝渡河。'
+        : f.has('juyong_grand_victory')
+          ? '居庸关中军大帐被红夷炮轰碎后仓皇西遁秦岭，大顺基业一朝瓦解，再难威胁京畿。'
+          : isSouth
+            ? '虽率军入主残破的燕京，却立刻直面关外八旗重兵与江南明朝水师的南北夹击。'
+            : '屡攻北京九门不下、粮草渐竭，被迫退回山西陕西与明军陷入漫长拉锯。',
+      tone: f.has('li_zicheng_crushed') || f.has('juyong_grand_victory') ? 'positive' : 'neutral',
     })
   }
 
@@ -991,8 +1021,8 @@ function buildDecadeAftermath(
   if (f.has('bill_land_active') || f.has('salt_reformed') || f.has('commerce_tax_active')) {
     threads.push('清丈隐田、商税钞关与票盐新法虽触怒旧贵，却在十年之内重塑了帝国的近代财政根基')
   }
-  if (f.has('amnesty_active') || f.has('grain_reserve_active')) {
-    threads.push('常平义仓与招抚屯田之策令数十万流离饥民重归桑梓，中原焦土渐起万里炊烟')
+  if (f.has('amnesty_active') || f.has('grain_reserve_active') || f.has('postwar_amnesty')) {
+    threads.push('常平义仓、罢免三饷与招抚屯田之策令数十万流离饥民重归桑梓，中原焦土渐起万里炊烟')
   }
 
   const decreeNote =
@@ -1005,12 +1035,12 @@ function buildDecadeAftermath(
     return `【后世三十年 · 金陵再造】崇祯十七年至四十七年，大明于南京留都站稳脚跟。${decreeNote}${extra}长江南北形成长期对峙之势，史称「后明中兴之基」，华夏衣冠与海贸火器在江南绵延生根，静待北伐中原之日。`
   }
 
-  if (ending.id === 'ending_zhongxing') {
+  if (ending.id === 'ending_zhongxing_total' || ending.id === 'ending_zhongxing') {
     const extra =
       threads.length > 0
         ? `${threads.join('；')}。`
         : '六部积弊渐除、九边兵制革新，太仓积银逾千万两。'
-    return `【后世三十年 · 崇祯新纪】崇祯十七年至四十七年，大明借甲申大捷彻底革除万历以来三十年沉疴。${decreeNote}${extra}关外满清受阻于山海雄关与火器精兵终未能入主中原，十七世纪的东亚大陆由此踏上了一条截然不同的历史航道！`
+    return `【后世三十年 · 崇祯新纪】崇祯十七年至四十七年，大明借甲申大捷彻底革除万历以来三十年沉疴。${decreeNote}${extra}中原流寇既平、关外满清又遭重创于山海关外终未能入主中原，十七世纪的东亚大陆由此踏上了一条截然不同的历史航道！`
   }
 
   const extra = threads.length > 0 ? `${threads.join('；')}。` : '朝野虽仍暗流涌动、旧弊未绝，但终究守住了喘息改革的珍贵窗口。'
@@ -1033,7 +1063,7 @@ export function evaluateEnding(
   }
 
   const isAlienated = ending.id === 'ending_alienated' || ending.id === 'ending_alienated_unrest'
-  const isZhongxing = ending.id === 'ending_zhongxing'
+  const isZhongxing = ending.id === 'ending_zhongxing' || ending.id === 'ending_zhongxing_total'
   const enactedDecreeNames = state.activeDecrees
     .map((id) => pack.decrees.find((d) => d.id === id)?.name)
     .filter((n): n is string => Boolean(n))
@@ -1042,8 +1072,9 @@ export function evaluateEnding(
   const frontAvg = (state.frontlines.liaodong + state.frontlines.zhongyuan) / 2
   let milScore = (frontAvg / 100) * 14 + (state.resources.military / 10) * 6
   if (f.has('tongguan_victory')) milScore += 2
-  if (f.has('ningwu_victory') || f.has('ningwu_held')) milScore += 2
-  if (f.has('juyong_grand_victory')) milScore += 2
+  if (f.has('li_zicheng_crushed')) milScore += 2
+  if (f.has('ningwu_victory') || f.has('ningwu_held') || f.has('shanhai_victory') || f.has('shanhai_held')) milScore += 2
+  if (f.has('juyong_grand_victory') || f.has('liaoxi_grand_victory')) milScore += 2
   if (f.has('imperial_cannon_foundry')) milScore += 1
   if (f.has('tongguan_disaster')) milScore -= 3
   const militaryDim: DimensionScore = {
@@ -1195,6 +1226,9 @@ export function evaluateEnding(
   if (f.has('sent_li_jiantai')) milestones.push({ label: '书生督师 · 兵败保定', tone: 'negative' })
   if (f.has('shanxi_traitors_purged')) milestones.push({ label: '雷霆拔除晋北内应', tone: 'positive' })
   if (f.has('prince_sent_south')) milestones.push({ label: '密遣东宫南下金陵', tone: 'neutral' })
+  if (f.has('li_zicheng_crushed')) milestones.push({ label: '彻底剿灭李自成主力', tone: 'positive' })
+  if (f.has('shanhai_victory')) milestones.push({ label: '红夷炮驰援 · 山海破清', tone: 'positive' })
+  if (f.has('liaoxi_grand_victory')) milestones.push({ label: '辽西决战大破多尔衮', tone: 'positive' })
   if (f.has('ningwu_victory')) milestones.push({ label: '红夷炮驰援 · 宁武大捷', tone: 'positive' })
   if (f.has('juyong_grand_victory')) milestones.push({ label: '居庸关击溃大顺主力', tone: 'positive' })
   if (f.has('emperor_sailed_south')) milestones.push({ label: '甲申三月 · 衣冠南渡', tone: 'neutral' })
@@ -1218,7 +1252,9 @@ export function evaluateEnding(
     arcLines.push('帝微服雪夜暗查私粮黑账，不听纸面粉饰而直击京师贪墨积弊')
   }
 
-  if (f.has('tongguan_victory')) {
+  if (f.has('li_zicheng_crushed')) {
+    arcLines.push('复能力排众议托付孙传庭秦兵，先捷潼关、再于隆冬合围彻底击溃李自成主力，永绝中原闯患')
+  } else if (f.has('tongguan_victory')) {
     arcLines.push('复能力排众议保住孙传庭秦兵，使潼关一役转败为胜')
   } else if (f.has('tongguan_disaster')) {
     arcLines.push('又轻信言官空谈严旨催战，致使秦兵覆于郏县暴雨，中原门户大开')
@@ -1230,7 +1266,9 @@ export function evaluateEnding(
     arcLines.push('盛夏恶疫初萌即果断封坊施药，保住京师百万军民元气')
   }
 
-  if (f.has('imperial_cannon_foundry') && f.has('ningwu_victory')) {
+  if (f.has('liaoxi_grand_victory') || f.has('shanhai_victory')) {
+    arcLines.push('更于中原底定之后集全国精兵与红夷重炮陈兵关外，一举大破多尔衮八旗主力于山海之外')
+  } else if (f.has('imperial_cannon_foundry') && f.has('ningwu_victory')) {
     arcLines.push('更顶住守旧清议开炉铸造西洋红夷重炮，星夜驰援宁武关保住虎将周遇吉')
   } else if (state.resources.sanity <= 40) {
     arcLines.push('虽屡挫强敌于城下，然连夜燃命、猜忌日深，终耗尽君臣最后一分情义')

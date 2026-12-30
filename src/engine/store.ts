@@ -23,7 +23,7 @@ import {
 } from './sound'
 import { resolveTurn } from './turnResolver'
 
-const STORAGE_KEY = 'empire-rescue-plan:save:v5'
+const STORAGE_KEY = 'empire-rescue-plan:save:v6'
 
 export interface TranscriptEntry {
   kind: 'npc' | 'player' | 'narration'
@@ -139,7 +139,7 @@ function saveToStorage(state: GameState) {
   }
 }
 
-function loadFromStorage(scenarioId: string): GameState | null {
+function loadFromStorage(scenarioId: string, expectedMaxTurns: number): GameState | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return null
@@ -148,7 +148,7 @@ function loadFromStorage(scenarioId: string): GameState | null {
       parsed &&
       parsed.scenarioId === scenarioId &&
       typeof parsed.turn === 'number' &&
-      parsed.maxTurns === 8 &&
+      parsed.maxTurns === expectedMaxTurns &&
       parsed.resolvedMemorialStamps
     ) {
       return parsed
@@ -174,7 +174,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   toast: null,
 
   initScenario: (pack) => {
-    const saved = loadFromStorage(pack.config.id)
+    const saved = loadFromStorage(pack.config.id, pack.config.maxTurns)
     const initial = saved ?? createInitialGameState(pack)
     const hasProgress = Boolean(
       saved && (saved.turn > 1 || saved.completedNodes.length > 0 || saved.resolvedMemorials.length > 0),

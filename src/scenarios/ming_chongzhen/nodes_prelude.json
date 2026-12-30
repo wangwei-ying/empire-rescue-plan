@@ -894,8 +894,35 @@
     "mapPos": { "x": 62, "y": 21 },
     "locationName": "蓟州长城",
     "title": "壬午入塞：清军破关与周延儒请缨",
-    "summary": "崇祯十五年秋，清将阿巴泰绕道墙子岭突破长城大举入塞劫掠京畿！首辅周延儒竟主动请缨出京「督师抗清」。",
+    "summary": "崇祯十五年秋，清将阿巴泰绕道墙子岭突破长城入塞劫掠京畿！首辅周延儒竟主动请缨出京「督师抗清」。",
+    "entrySteps": [
+      {
+        "stepId": "s1_after_songjin_win",
+        "condition": { "requiredFlags": ["songjin_victory"] }
+      }
+    ],
     "steps": [
+      {
+        "stepId": "s1_after_songjin_win",
+        "speaker": "zhou_yanru",
+        "mood": "arrogant",
+        "moodLabel": "慷慨请缨",
+        "text": "陛下，虽赖松锦大捷挫败皇太极主力，然奴酋不甘惨败，竟遣阿巴泰率偏师绕过松锦防线、从蓟州墙子岭薄弱处偷袭入塞劫掠！臣虽一介文臣，愿效当年谢安故事，请陛下拨赐尚方剑与十万犒军银，由臣亲赴通州督师迎敌！",
+        "choices": [
+          {
+            "id": "cp4_sj_ask_yuji",
+            "text": "「周遇吉，文臣督师与清军野战，你觉得有几分胜算？」",
+            "effects": {},
+            "nextStep": "s2_counter"
+          },
+          {
+            "id": "cp4_sj_probe_zhou",
+            "text": "「首辅一开口便要十万犒军银……清军铁骑日行百里，你打算在通州怎么拦？」",
+            "effects": {},
+            "nextStep": "s2_counter"
+          }
+        ]
+      },
       {
         "stepId": "s1",
         "speaker": "zhou_yanru",

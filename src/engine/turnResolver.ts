@@ -106,11 +106,39 @@ export function resolveTurn(
   const corruptionLoss = calculateCorruptionLoss(grossIncome, working.corruption)
   const netBudgetDelta = grossIncome - corruptionLoss - upkeepCost
 
-  // 2. Frontline natural evolution (escalating pressure from 1640 Luoyang/Songjin to 1644 Jiashen)
+  // 2. Frontline natural evolution (dynamically reflects major strategic victories!)
+  const hasSongjinWin = working.flags.includes('songjin_victory')
+  const hasShanhaiWin =
+    working.flags.includes('shanhai_victory') || working.flags.includes('liaoxi_grand_victory')
+  const hasChuangCrushed = working.flags.includes('li_zicheng_crushed')
+  const hasTongguanWin = working.flags.includes('tongguan_victory')
+  const hasLuoyangSaved = working.flags.includes('luoyang_saved')
+
+  // When Chuang is crushed, Dorgon escalates pressure on Liaodong as the primary threat!
   const baseLiaodongDecay =
-    working.turn >= 11 ? -11 : working.turn >= 9 ? -9 : working.turn >= 5 ? -7 : -5
+    working.turn >= 11
+      ? hasChuangCrushed
+        ? -13
+        : -11
+      : working.turn >= 9
+        ? -9
+        : working.turn >= 5
+          ? -7
+          : -5
   let liaodongDelta = baseLiaodongDecay + decreeLiaodong
-  const liaodongReasons = [`清军压境 ${baseLiaodongDecay}%`]
+  const liaodongReasons = [
+    hasChuangCrushed && working.turn >= 11
+      ? `多尔衮孤注一掷压关 ${baseLiaodongDecay}%`
+      : `清军压境 ${baseLiaodongDecay}%`,
+  ]
+  if (hasSongjinWin) {
+    liaodongDelta += 4
+    liaodongReasons.push('松锦大捷威慑 +4%')
+  }
+  if (hasShanhaiWin) {
+    liaodongDelta += 4
+    liaodongReasons.push('山海重创八旗 +4%')
+  }
   if (working.resources.military >= 6) {
     liaodongDelta += 4
     liaodongReasons.push('军备充足 +4%')
@@ -123,10 +151,26 @@ export function resolveTurn(
     liaodongReasons.push(`诏书加成 ${decreeLiaodong > 0 ? '+' : ''}${decreeLiaodong}%`)
   }
 
-  const baseZhongyuanDecay =
-    working.turn >= 11 ? -12 : working.turn >= 9 ? -10 : working.turn >= 5 ? -8 : -6
+  const baseZhongyuanDecay = hasChuangCrushed
+    ? -2
+    : working.turn >= 11
+      ? -12
+      : working.turn >= 9
+        ? -10
+        : working.turn >= 5
+          ? -8
+          : -6
   let zhongyuanDelta = baseZhongyuanDecay + decreeZhongyuan
-  const zhongyuanReasons = [`流寇蔓延 ${baseZhongyuanDecay}%`]
+  const zhongyuanReasons = [
+    hasChuangCrushed ? `豫陕残寇清剿 ${baseZhongyuanDecay}%` : `流寇蔓延 ${baseZhongyuanDecay}%`,
+  ]
+  if (!hasChuangCrushed && hasTongguanWin) {
+    zhongyuanDelta += 4
+    zhongyuanReasons.push('潼关大捷遏贼 +4%')
+  } else if (!hasChuangCrushed && hasLuoyangSaved && working.turn <= 6) {
+    zhongyuanDelta += 2
+    zhongyuanReasons.push('洛阳未失 +2%')
+  }
   if (working.resources.stability < 2) {
     zhongyuanDelta -= 10
     zhongyuanReasons.push('民心崩坏投贼 -10%')

@@ -145,52 +145,89 @@ export function MapStage({
             ))}
 
             {/* Qing Threat Vector */}
-            <g opacity={qingThreatOpacity}>
-              <path
-                d="M 1250 74 Q 1168 108 1052 164"
-                fill="none"
-                stroke="#dc2626"
-                strokeWidth="5"
-                strokeDasharray="12 6"
-                className="threat-arc"
-              />
-              <polygon points="1038,170 1063,169 1055,153" fill="#dc2626" />
-              <text
-                x="1226"
-                y="60"
-                textAnchor="middle"
-                fill="#b91c1c"
-                fontSize="21"
-                fontWeight="900"
-                filter="url(#labelHalo)"
-              >
-                清军八旗
-              </text>
-            </g>
+            {(() => {
+              const qingDefeated = state.flags.includes('liaoxi_grand_victory')
+              const qingChecked = state.flags.includes('songjin_victory') || state.flags.includes('shanhai_victory')
+              const qingColor = qingDefeated ? '#0d9488' : qingChecked ? '#d97706' : '#dc2626'
+              const qingText = qingDefeated
+                ? '八旗败遁盛京'
+                : qingChecked
+                  ? '关外对峙 · 八旗受挫'
+                  : '清军八旗'
+              return (
+                <g opacity={qingDefeated ? 0.85 : qingThreatOpacity}>
+                  <path
+                    d="M 1250 74 Q 1168 108 1052 164"
+                    fill="none"
+                    stroke={qingColor}
+                    strokeWidth="5"
+                    strokeDasharray="12 6"
+                    className="threat-arc"
+                  />
+                  <polygon points="1038,170 1063,169 1055,153" fill={qingColor} />
+                  <text
+                    x="1216"
+                    y="60"
+                    textAnchor="middle"
+                    fill={qingColor}
+                    fontSize="20"
+                    fontWeight="900"
+                    filter="url(#labelHalo)"
+                  >
+                    {qingText}
+                  </text>
+                </g>
+              )
+            })()}
 
-            {/* Chuang Army Threat Vector */}
-            <g opacity={chuangThreatOpacity}>
-              <path
-                d="M 418 574 Q 504 544 620 510"
-                fill="none"
-                stroke="#dc2626"
-                strokeWidth="5"
-                strokeDasharray="12 6"
-                className="threat-arc"
-              />
-              <polygon points="635,506 613,503 619,520" fill="#dc2626" />
-              <text
-                x="412"
-                y="606"
-                textAnchor="middle"
-                fill="#b91c1c"
-                fontSize="21"
-                fontWeight="900"
-                filter="url(#labelHalo)"
-              >
-                闯军主力
-              </text>
-            </g>
+            {/* Chuang Army Vector (dynamically switches when Li Zicheng is crushed!) */}
+            {state.flags.includes('li_zicheng_crushed') ? (
+              <g opacity={0.92}>
+                <path
+                  d="M 620 510 Q 520 544 438 574"
+                  fill="none"
+                  stroke="#0d9488"
+                  strokeWidth="5"
+                  strokeDasharray="12 6"
+                  className="threat-arc"
+                />
+                <polygon points="424,578 448,582 441,564" fill="#0d9488" />
+                <text
+                  x="430"
+                  y="608"
+                  textAnchor="middle"
+                  fill="#0f766e"
+                  fontSize="20"
+                  fontWeight="900"
+                  filter="url(#labelHalo)"
+                >
+                  闯军覆灭 · 中原平定
+                </text>
+              </g>
+            ) : (
+              <g opacity={chuangThreatOpacity}>
+                <path
+                  d="M 418 574 Q 504 544 620 510"
+                  fill="none"
+                  stroke="#dc2626"
+                  strokeWidth="5"
+                  strokeDasharray="12 6"
+                  className="threat-arc"
+                />
+                <polygon points="635,506 613,503 619,520" fill="#dc2626" />
+                <text
+                  x="412"
+                  y="606"
+                  textAnchor="middle"
+                  fill="#b91c1c"
+                  fontSize="21"
+                  fontWeight="900"
+                  filter="url(#labelHalo)"
+                >
+                  闯军主力
+                </text>
+              </g>
+            )}
 
             {/* Historical Cities & Passes */}
             {MING_CITIES.map((c) => (

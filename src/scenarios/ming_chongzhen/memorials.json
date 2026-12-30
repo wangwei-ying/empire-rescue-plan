@@ -932,6 +932,11 @@
         },
         "resultSummary": "狱中老将望穿秋水，战机白白流逝。"
       }
+    },
+    "condition": {
+      "excludedFlags": [
+        "li_zicheng_crushed"
+      ]
     }
   },
   {
@@ -982,6 +987,11 @@
         },
         "resultSummary": "流言愈演愈烈，京城人心浮躁。"
       }
+    },
+    "condition": {
+      "excludedFlags": [
+        "li_zicheng_crushed"
+      ]
     }
   },
   {
@@ -1034,6 +1044,11 @@
         },
         "resultSummary": "守城大计悬而未决，京营上下愈发焦躁。"
       }
+    },
+    "condition": {
+      "excludedFlags": [
+        "li_zicheng_crushed"
+      ]
     }
   },
   {
@@ -1086,6 +1101,11 @@
         },
         "resultSummary": "银船滞留扬州迟迟未动，错失时机。"
       }
+    },
+    "condition": {
+      "excludedFlags": [
+        "li_zicheng_crushed"
+      ]
     }
   },
   {
@@ -1130,6 +1150,11 @@
         },
         "resultSummary": "粮价继续飙升，外城已有饿民闹事。"
       }
+    },
+    "condition": {
+      "excludedFlags": [
+        "li_zicheng_crushed"
+      ]
     }
   },
   {
@@ -1176,6 +1201,330 @@
           "authority": -1
         },
         "resultSummary": "赏格未颁，城头士卒人心浮躁。"
+      }
+    },
+    "condition": {
+      "excludedFlags": [
+        "li_zicheng_crushed"
+      ]
+    }
+  },
+  {
+    "id": "m6_alt_henan_rebuild",
+    "turn": 10,
+    "title": "户部请拨耕牛种子复垦豫陕疏",
+    "sender": "户部尚书",
+    "senderTitle": "度支重臣",
+    "faction": "donglin",
+    "urgency": "urgent",
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "content": "李自成主力既灭，豫陕百废待兴。请拨一笔现银采买耕牛种子分给返乡流民，来秋即可重产粮赋、断绝流寇根源！",
+    "options": {
+      "approve": {
+        "label": "准拨复垦",
+        "stampText": "准奏 · 复耕",
+        "effects": {
+          "budget": -1,
+          "stability": 2,
+          "frontlines": {
+            "zhongyuan": 8
+          },
+          "factions": {
+            "donglin": 10
+          },
+          "compass": {
+            "pragmatic": 2
+          }
+        },
+        "resultSummary": "豫陕荒田重见牛犁，中原百姓感恩涕零、民心大振！"
+      },
+      "reject": {
+        "label": "专供辽东",
+        "stampText": "驳回 · 备清",
+        "effects": {
+          "budget": 1,
+          "frontlines": {
+            "liaodong": 6
+          },
+          "stability": -1
+        },
+        "resultSummary": "省下现银专供山海关火药，豫陕复耕进度暂缓。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "authority": -1
+        },
+        "resultSummary": "春耕在即却未下拨款，地方官只得就地勉力劝农。"
+      }
+    }
+  },
+  {
+    "id": "m6_alt_shift_stipend",
+    "turn": 10,
+    "title": "兵部请改调中原剿饷充作辽东军资疏",
+    "sender": "兵部尚书",
+    "senderTitle": "中枢兵政",
+    "faction": "military",
+    "urgency": "normal",
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "content": "中原闯患已除，原拨豫陕之余粮火药正可全部改运山海关与喜峰口，以备开春迎击多尔衮主力！",
+    "options": {
+      "approve": {
+        "label": "全数北调",
+        "stampText": "准奏 · 援辽",
+        "effects": {
+          "military": 1,
+          "frontlines": {
+            "liaodong": 10
+          },
+          "factions": {
+            "military": 10
+          },
+          "compass": {
+            "pragmatic": 1
+          }
+        },
+        "resultSummary": "源源不断的军粮火药改道北运山海关，关外将士战意沸腾！"
+      },
+      "reject": {
+        "label": "留半守中原",
+        "stampText": "留半防川",
+        "effects": {
+          "frontlines": {
+            "zhongyuan": 6,
+            "liaodong": 4
+          },
+          "stability": 1
+        },
+        "resultSummary": "南北兼顾，既防张献忠蠢动又小幅补强辽东。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "corruption": 2
+        },
+        "resultSummary": "转运令迟缓，大批军粮滞留沿途驿站损耗。"
+      }
+    }
+  },
+  {
+    "id": "m7_alt_shanhai_ammo",
+    "turn": 11,
+    "title": "兵部急调江南硝磺火药驰援山海关疏",
+    "sender": "兵部",
+    "senderTitle": "军务衙门",
+    "faction": "military",
+    "urgency": "urgent",
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "content": "多尔衮倾巢猛攻山海关，关头红夷炮昼夜轰鸣、火药告急！请特旨征调江南民船昼夜抢运硝磺铅子北上！",
+    "options": {
+      "approve": {
+        "label": "重金抢运",
+        "stampText": "急运山海",
+        "effects": {
+          "budget": -1,
+          "military": 2,
+          "frontlines": {
+            "liaodong": 12
+          },
+          "factions": {
+            "military": 10
+          }
+        },
+        "resultSummary": "数十船精制火药及时抵关，山海关炮火昼夜不绝！"
+      },
+      "reject": {
+        "label": "就地配给",
+        "stampText": "驳回",
+        "effects": {
+          "frontlines": {
+            "liaodong": -4
+          },
+          "factions": {
+            "military": -6
+          }
+        },
+        "resultSummary": "省下雇船费，关头火炮被迫减缓齐射频次。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "authority": -1
+        },
+        "resultSummary": "工部兵部推诿误事，前线催药急报连连。"
+      }
+    }
+  },
+  {
+    "id": "m7_alt_southern_tax",
+    "turn": 11,
+    "title": "南京户部呈报江南冬税全额北运疏",
+    "sender": "南京户部",
+    "senderTitle": "留都度支",
+    "faction": "donglin",
+    "urgency": "urgent",
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "content": "闻悉中原平定、商路重通，江南冬税三十万两已全数收齐！请示全额北运充作山海关破清决战军资，还是留存三成兴修江南水利？",
+    "options": {
+      "approve": {
+        "label": "全额北运",
+        "stampText": "急运北伐",
+        "effects": {
+          "budget": 3,
+          "frontlines": {
+            "liaodong": 6
+          },
+          "factions": {
+            "donglin": -4
+          }
+        },
+        "resultSummary": "三十万两雪花纹银顺利入太仓，关外决战再无缺饷之忧！"
+      },
+      "reject": {
+        "label": "留三成兴水利",
+        "stampText": "留惠东南",
+        "effects": {
+          "budget": 1,
+          "stability": 2,
+          "factions": {
+            "donglin": 12,
+            "clan": 6
+          },
+          "compass": {
+            "pragmatic": 1
+          }
+        },
+        "resultSummary": "既补太仓又惠江南民生，东南士林交口称颂仁政。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "authority": -1
+        },
+        "resultSummary": "银船滞泊扬州，错失前线最佳补给窗口。"
+      }
+    }
+  },
+  {
+    "id": "m8_alt_victory_relief",
+    "turn": 12,
+    "title": "顺天府请开官仓平粜庆捷安民疏",
+    "sender": "顺天府尹",
+    "senderTitle": "京畿长官",
+    "faction": "donglin",
+    "urgency": "urgent",
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "content": "中原既定、京畿安稳，然经年战火致市井米价尚高。请开官仓平价粜粮、大赦轻罪，与京师百万百姓共庆中兴！",
+    "options": {
+      "approve": {
+        "label": "开仓安民",
+        "stampText": "开仓庆捷",
+        "effects": {
+          "budget": -1,
+          "stability": 3,
+          "authority": 1,
+          "factions": {
+            "donglin": 8
+          }
+        },
+        "resultSummary": "米价应声回落、满城欢呼万岁，京畿呈现久违盛世气象！"
+      },
+      "reject": {
+        "label": "留粮充北伐",
+        "stampText": "留充边粮",
+        "effects": {
+          "military": 1,
+          "frontlines": {
+            "liaodong": 6
+          },
+          "stability": -1
+        },
+        "resultSummary": "关外大军粮草如山，唯京师市井略感失望。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "stability": -1
+        },
+        "resultSummary": "平粜未行，粮行趁机维持高价。"
+      }
+    }
+  },
+  {
+    "id": "m8_alt_expedition_reward",
+    "turn": 12,
+    "title": "兵部请颁《山海关外破清重赏格》疏",
+    "sender": "兵部",
+    "senderTitle": "中枢军政",
+    "faction": "military",
+    "urgency": "urgent",
+    "condition": {
+      "requiredFlags": [
+        "li_zicheng_crushed"
+      ]
+    },
+    "content": "山海关外终极决战在即！请颁重赏格：破八旗牛录者赏千金、复宁锦城堡者世袭指挥使，激发秦军关宁十倍死战之志！",
+    "options": {
+      "approve": {
+        "label": "准颁重赏",
+        "stampText": "准颁重赏",
+        "effects": {
+          "budget": -1,
+          "military": 2,
+          "frontlines": {
+            "liaodong": 12,
+            "zhongyuan": 4
+          },
+          "factions": {
+            "military": 14
+          }
+        },
+        "resultSummary": "重赏黄榜贴满辽西大营，十五万明军士气飙至顶峰！"
+      },
+      "reject": {
+        "label": "忠义励军",
+        "stampText": "忠义励军",
+        "effects": {
+          "authority": 1,
+          "factions": {
+            "military": -8
+          }
+        },
+        "resultSummary": "省下银两，边军将士热情略有回落。"
+      },
+      "table": {
+        "label": "留中不发",
+        "stampText": "留中",
+        "effects": {
+          "authority": -1
+        },
+        "resultSummary": "赏格迟滞，前线军心颇有议论。"
       }
     }
   }

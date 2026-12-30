@@ -116,7 +116,9 @@ export function getAvailableNodesForTurn(state: GameState, pack: ScenarioPack) {
 }
 
 export function getMemorialsForTurn(state: GameState, pack: ScenarioPack) {
-  return pack.memorials.filter((m) => m.turn === state.turn)
+  return pack.memorials.filter(
+    (m) => m.turn === state.turn && evaluateCondition(state, m.condition),
+  )
 }
 
 export function getPendingMandatoryCount(state: GameState, pack: ScenarioPack) {

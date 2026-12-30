@@ -24,29 +24,31 @@ export const ResourceKeySchema = z.enum([
 ])
 export type ResourceKey = z.infer<typeof ResourceKeySchema>
 
-export const ConditionSchema = z.object({
-  requiredFlags: z.array(z.string()).optional(),
-  excludedFlags: z.array(z.string()).optional(),
-  requiredDecrees: z.array(z.string()).optional(),
-  excludedDecrees: z.array(z.string()).optional(),
-  requiredAudits: z.array(z.string()).optional(),
-  minResources: z.partialRecord(ResourceKeySchema, z.number()).optional(),
-  maxResources: z.partialRecord(ResourceKeySchema, z.number()).optional(),
-  minFactions: z.partialRecord(FactionIdSchema, z.number()).optional(),
-  maxFactions: z.partialRecord(FactionIdSchema, z.number()).optional(),
-  minFrontlines: z
-    .object({
-      liaodong: z.number().optional(),
-      zhongyuan: z.number().optional(),
-    })
-    .optional(),
-  maxFrontlines: z
-    .object({
-      liaodong: z.number().optional(),
-      zhongyuan: z.number().optional(),
-    })
-    .optional(),
-})
+export const ConditionSchema = z
+  .object({
+    requiredFlags: z.array(z.string()).optional(),
+    excludedFlags: z.array(z.string()).optional(),
+    requiredDecrees: z.array(z.string()).optional(),
+    excludedDecrees: z.array(z.string()).optional(),
+    requiredAudits: z.array(z.string()).optional(),
+    minResources: z.partialRecord(ResourceKeySchema, z.number()).optional(),
+    maxResources: z.partialRecord(ResourceKeySchema, z.number()).optional(),
+    minFactions: z.partialRecord(FactionIdSchema, z.number()).optional(),
+    maxFactions: z.partialRecord(FactionIdSchema, z.number()).optional(),
+    minFrontlines: z
+      .object({
+        liaodong: z.number().optional(),
+        zhongyuan: z.number().optional(),
+      })
+      .optional(),
+    maxFrontlines: z
+      .object({
+        liaodong: z.number().optional(),
+        zhongyuan: z.number().optional(),
+      })
+      .optional(),
+  })
+  .strict()
 export type Condition = z.infer<typeof ConditionSchema>
 
 export const EffectPayloadSchema = z.object({
@@ -156,6 +158,7 @@ export const MemorialSchema = z.object({
   senderTitle: z.string(),
   faction: FactionIdSchema,
   urgency: z.enum(['urgent', 'normal']),
+  condition: ConditionSchema.optional(),
   content: z.string(),
   options: z.object({
     approve: MemorialOptionSchema,

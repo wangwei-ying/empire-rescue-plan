@@ -116,28 +116,39 @@ const checkRequiredDecrees = (source: string, ids?: string[]) => {
 
 for (const node of pack.nodes) {
   checkRequiredFlags(`Node ${node.id}`, node.condition?.requiredFlags)
+  checkRequiredFlags(`Node ${node.id} (excluded)`, node.condition?.excludedFlags)
   checkRequiredDecrees(`Node ${node.id}`, node.condition?.requiredDecrees)
   for (const entry of node.entrySteps ?? []) {
     checkRequiredFlags(`EntryStep ${node.id}/${entry.stepId}`, entry.condition.requiredFlags)
+    checkRequiredFlags(`EntryStep ${node.id}/${entry.stepId} (excluded)`, entry.condition.excludedFlags)
   }
   for (const step of node.steps) {
     for (const choice of step.choices) {
       checkRequiredFlags(`Choice ${node.id}/${choice.id}`, choice.condition?.requiredFlags)
+      checkRequiredFlags(`Choice ${node.id}/${choice.id} (excluded)`, choice.condition?.excludedFlags)
       checkRequiredDecrees(`Choice ${node.id}/${choice.id}`, choice.condition?.requiredDecrees)
     }
   }
 }
 
+for (const mem of pack.memorials) {
+  checkRequiredFlags(`Memorial ${mem.id}`, mem.condition?.requiredFlags)
+  checkRequiredFlags(`Memorial ${mem.id} (excluded)`, mem.condition?.excludedFlags)
+}
+
 for (const article of pack.newspapers) {
   checkRequiredFlags(`Newspaper ${article.id}`, article.condition?.requiredFlags)
+  checkRequiredFlags(`Newspaper ${article.id} (excluded)`, article.condition?.excludedFlags)
 }
 
 for (const trig of pack.triggers) {
   checkRequiredFlags(`Trigger ${trig.id}`, trig.condition?.requiredFlags)
+  checkRequiredFlags(`Trigger ${trig.id} (excluded)`, trig.condition?.excludedFlags)
 }
 
 for (const ending of pack.endings) {
   checkRequiredFlags(`Ending ${ending.id}`, ending.condition?.requiredFlags)
+  checkRequiredFlags(`Ending ${ending.id} (excluded)`, ending.condition?.excludedFlags)
 }
 
 // Ensure every turn 1..maxTurns has at least one article per outlet

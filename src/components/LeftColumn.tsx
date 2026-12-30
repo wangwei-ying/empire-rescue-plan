@@ -26,6 +26,11 @@ const INTEL_LABELS: Record<string, string> = {
   wu_tamed: '吴三桂受掣肘',
   prince_sent_south: '东宫密遣南下',
   songjin_victory: '松锦大捷',
+  li_zicheng_crushed: '闯军主力覆灭',
+  chuang_wiped_out: '豫陕残寇荡平',
+  sun_shifted_north: '秦军精锐北调山海',
+  shanhai_victory: '山海关重炮破清',
+  liaoxi_grand_victory: '辽西决战大破八旗',
   ningwu_victory: '宁武关大捷',
   juyong_grand_victory: '居庸关大捷',
 }

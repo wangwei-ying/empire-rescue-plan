@@ -4,6 +4,8 @@ import { applyEffects, formatQualitativeImpacts } from '../effects'
 import { getDisplayedBudget, getFactionAttitude } from '../fogOfWar'
 import {
   createInitialGameState,
+  getAvailableNodesForTurn,
+  getMemorialsForTurn,
   getTurnNewspapers,
   resolveNodeEntryStepId,
 } from '../scenarioLoader'
@@ -61,9 +63,9 @@ describe('Empire Rescue Plan Complete 12-Turn Campaign Engine', () => {
   it('validates all 12 turns have 0-AP mandatory nodes, memorials, and 3 newspapers', () => {
     expect(mingChongzhenPack.config.maxTurns).toBe(12)
     expect(mingChongzhenPack.characters.length).toBe(12)
-    expect(mingChongzhenPack.nodes.length).toBe(48)
+    expect(mingChongzhenPack.nodes.length).toBe(58)
     expect(mingChongzhenPack.decrees.length).toBe(20)
-    expect(mingChongzhenPack.memorials.length).toBe(24)
+    expect(mingChongzhenPack.memorials.length).toBe(30)
 
     for (let t = 1; t <= 12; t++) {
       const turnNodes = mingChongzhenPack.nodes.filter((n) => n.turn === t)
@@ -378,7 +380,144 @@ describe('Empire Rescue Plan Complete 12-Turn Campaign Engine', () => {
     expect(weakEval.grade).toBe('D')
     expect(weakEval.historianVerdict).toContain('太史公赞曰')
   })
+
+  it('Route 3 (Alternate History): crushing Li Zicheng eliminates historical resurrection across Turns 10-12', () => {
+    let s = createInitialGameState(mingChongzhenPack)
+
+    // Verify excludedFlags hides bluff option once intel_zhou_ready is obtained
+    const courtNode = mingChongzhenPack.nodes.find((n) => n.id === 't1_court_zhou')!
+    const bluffChoice = courtNode.steps[0].choices.find((c) => c.id === 'c1_court_bluff')!
+    expect(evaluateCondition(s, bluffChoice.condition)).toBe(true)
+
+    // T1: Save Luoyang
+    s = applyEffects(s, findChoice('p1_henan_spy', 'cp1_spy_verify').effects)
+    s = applyEffects(s, findChoice('p1_luoyang_fawang', 'cp1_fw_show_proof').effects)
+    s = applyEffects(s, findChoice('p1_yang_sichang', 'cp1_yang_reinforce').effects)
+    s = applyMemorial(s, 'mp1_fawang_relief', 'approve')
+    s = applyMemorial(s, 'mp1_yang_bonus', 'approve')
+    s = advanceTurn(s)
+
+    // T2-T4: Songjin victory + Kaifeng saved + Repel Renwu
+    s = applyEffects(s, findChoice('p2_songjin_intel', 'cp2_probe_bijiashan').effects)
+    s = applyEffects(s, findChoice('p2_hong_strategy', 'cp2_hong_guard_grain').effects)
+    s = applyEffects(s, findChoice('p2_kaifeng_warn', 'cp2_recall_sun').effects)
+    s = applyMemorial(s, 'mp2_liao_grain', 'approve')
+    s = applyMemorial(s, 'mp2_prison_sun', 'approve')
+    s = advanceTurn(s)
+
+    s = applyEffects(s, findChoice('p3_songjin_verdict', 'cp3_sj_consolidate').effects)
+    s = applyEffects(s, findChoice('p3_peace_leak', 'cp3_audit_army').effects)
+    s = applyEffects(s, findChoice('p3_kaifeng_siege', 'cp3_kf_save_city').effects)
+    s = applyMemorial(s, 'mp3_border_reward', 'approve')
+    s = applyMemorial(s, 'mp3_kaifeng_grain', 'approve')
+    s = advanceTurn(s)
+
+    s = applyEffects(s, findChoice('p4_renwu_invasion', 'cp4_repel_real').effects)
+    s = applyEffects(s, findChoice('p4_tongzhou_audit', 'cp4_keep_quiet_trap').effects)
+    s = applyEffects(s, findChoice('p4_winter_reshuffle', 'cp4_focus_treasury').effects)
+    s = applyMemorial(s, 'mp4_city_defense', 'approve')
+    s = applyMemorial(s, 'mp4_salt_arrears', 'reject')
+    s = advanceTurn(s)
+
+    // T5-T8: Audit, Sun ready, Tongguan victory, Macau foundry
+    s = applyEffects(s, findChoice('t1_wang_briefing', 'c1_wang_strip_pages').effects)
+    expect(evaluateCondition(s, bluffChoice.condition)).toBe(false) // excludedFlags works!
+    s = applyEffects(s, findChoice('t1_court_zhou', 'c1_raid_zhou').effects)
+    s = applyEffects(s, findChoice('t1_liaodong_council', 'c1_full_pay').effects)
+    s = applyMemorial(s, 'm1_henan_relief', 'approve')
+    s = applyMemorial(s, 'm1_eunuch_supervise', 'approve')
+    s = enactDecreeHelper(s, 'decree_sea_trade')
+    s = advanceTurn(s)
+
+    s = applyEffects(s, findChoice('t2_eunuch_secret', 'c2_verify_wu_intel').effects)
+    s = applyEffects(s, findChoice('t2_sun_campaign', 'c2_sun_wait_fund').effects)
+    s = applyEffects(s, findChoice('t2_jiangnan_delegation', 'c2_jn_salt_deal').effects)
+    s = applyMemorial(s, 'm2_sea_ban', 'approve')
+    s = applyMemorial(s, 'm2_mint_coin', 'reject')
+    s = advanceTurn(s)
+
+    s = applyEffects(s, findChoice('t3_wu_ultimatum', 'c3_wu_blackmail').effects)
+    s = applyEffects(s, findChoice('t3_tongguan_crisis', 'c3_sun_triumph').effects)
+    s = applyEffects(s, findChoice('t3_capital_plague', 'c3_plague_full_lockdown').effects)
+    s = applyMemorial(s, 'm3_purge_corrupt', 'approve')
+    s = applyMemorial(s, 'm3_medical_relief', 'approve')
+    s = advanceTurn(s)
+
+    s = applyEffects(s, findChoice('t4_macau_envoy', 'c4_macau_fund').effects)
+    s = applyEffects(s, findChoice('t4_cabinet_shakeup', 'c4_pick_ni').effects)
+    s = applyEffects(s, findChoice('t4_zuo_liangyu', 'c4_zuo_pincer').effects)
+    s = applyMemorial(s, 'm4_sell_titles', 'reject')
+    s = applyMemorial(s, 'm4_south_grain_escort', 'approve')
+    s = advanceTurn(s)
+
+    // T9: Luoyang held + Tongguan victory -> Crush Li Zicheng completely!
+    const t9Shaanxi = mingChongzhenPack.nodes.find((n) => n.id === 't5_shaanxi_turning')!
+    expect(resolveNodeEntryStepId(s, t9Shaanxi)).toBe('s1_victory_luoyang_held')
+    s = applyEffects(s, findChoice('t5_shaanxi_turning', 'c5_sx_crush_chuang').effects)
+    expect(s.flags).toContain('li_zicheng_crushed')
+    s = applyEffects(s, findChoice('t5_li_jiantai_offer', 'c5_jt_pick_zhou').effects)
+    s = applyMemorial(s, 'm5_mine_silver', 'approve')
+    s = applyMemorial(s, 'm5_burn_palace_gold', 'approve')
+    s = advanceTurn(s)
+
+    // T10: Verify ZERO Li Zicheng resurrection nodes / newspapers / memorials!
+    expect(s.turn).toBe(10)
+    const t10Nodes = getAvailableNodesForTurn(s, mingChongzhenPack).map((n) => n.id)
+    expect(t10Nodes).toContain('t6_alt_chuang_mopup')
+    expect(t10Nodes).toContain('t6_alt_postwar_reform')
+    expect(t10Nodes).not.toContain('t6_chuang_crosses_yellow')
+    expect(t10Nodes).not.toContain('t6_secret_envoy_li')
+    expect(t10Nodes.length).toBe(4)
+
+    const t10News = getTurnNewspapers(s, mingChongzhenPack)
+    expect(t10News.every((a) => !a.headline.includes('建国大顺'))).toBe(true)
+    expect(t10News.find((a) => a.outlet === 'official')?.id).toBe('news_t6_official_chuang_crushed')
+
+    const t10Mems = getMemorialsForTurn(s, mingChongzhenPack).map((m) => m.id)
+    expect(t10Mems).toEqual(['m6_alt_henan_rebuild', 'm6_alt_shift_stipend'])
+
+    s = applyEffects(s, findChoice('t6_alt_chuang_mopup', 'c6_alt_shift_north').effects)
+    s = applyEffects(s, findChoice('t6_alt_postwar_reform', 'c6_alt_focus_qing_war').effects)
+    s = applyEffects(s, findChoice('t6_alt_qing_envoy', 'c6_alt_qing_raid_supply').effects)
+    s = applyMemorial(s, 'm6_alt_henan_rebuild', 'approve')
+    s = applyMemorial(s, 'm6_alt_shift_stipend', 'approve')
+    s = advanceTurn(s)
+
+    // T11: Verify Shanhai Pass showdown with Dorgon instead of Ningwu Pass with Li Zicheng!
+    expect(s.turn).toBe(11)
+    const t11Nodes = getAvailableNodesForTurn(s, mingChongzhenPack).map((n) => n.id)
+    expect(t11Nodes).toContain('t7_alt_qing_onslaught')
+    expect(t11Nodes).toContain('t7_alt_northern_command')
+    expect(t11Nodes).not.toContain('t7_ningwu_stand')
+    expect(t11Nodes.length).toBe(4)
+    expect(s.lastResolution?.frontlineChanges.zhongyuanReason).toContain('豫陕残寇清剿 -2%')
+
+    s = applyEffects(s, findChoice('t7_alt_qing_onslaught', 'c7_alt_cannon_shanhai').effects)
+    s = applyEffects(s, findChoice('t7_alt_northern_command', 'c7_alt_cmd_dual_smart').effects)
+    s = applyMemorial(s, 'm7_alt_shanhai_ammo', 'approve')
+    s = applyMemorial(s, 'm7_alt_southern_tax', 'approve')
+    s = advanceTurn(s)
+
+    // T12: Verify Liaoxi Decisive Battle & Forbidden City Triumph Parade instead of Juyongguan / Nine Gates Siege!
+    expect(s.turn).toBe(12)
+    const t12Nodes = getAvailableNodesForTurn(s, mingChongzhenPack).map((n) => n.id)
+    expect(t12Nodes).toContain('t8_alt_liaoxi_decisive')
+    expect(t12Nodes).toContain('t8_alt_victory_parade')
+    expect(t12Nodes).not.toContain('t8_juyong_decisive')
+    expect(t12Nodes).not.toContain('t8_nine_gates_stand')
+    expect(t12Nodes.length).toBe(4)
+
+    s = applyEffects(s, findChoice('t8_alt_liaoxi_decisive', 'c8_alt_lx_grand_crush').effects)
+    s = applyEffects(s, findChoice('t8_alt_victory_parade', 'c8_alt_parade_central').effects)
+    s = applyEffects(s, findChoice('t8_court_final_oath', 'c8_oath_reform').effects)
+    s = applyMemorial(s, 'm8_alt_victory_relief', 'approve')
+    s = applyMemorial(s, 'm8_alt_expedition_reward', 'approve')
+
+    const finalState = resolveTurn(s, mingChongzhenPack)
+    expect(finalState.endingId).toBe('ending_zhongxing_total')
+  })
 })
+
 
 
 

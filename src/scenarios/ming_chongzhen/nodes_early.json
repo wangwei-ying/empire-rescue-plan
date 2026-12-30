@@ -233,7 +233,7 @@
             "id": "c1_court_bluff",
             "text": "「淮安钞关冬月商船反增二成，太仓偏偏空了？周首辅别院的樟木箱，莫非比太仓还满？」",
             "condition": {
-              "forbiddenFlags": [
+              "excludedFlags": [
                 "intel_zhou_ready"
               ]
             },
@@ -472,7 +472,44 @@
     "locationName": "山海关 · 兵部急递",
     "title": "兵部军机：关宁铁骑三月缺饷",
     "summary": "吴三桂八百里加急入京，称关宁前线冰天雪地、士卒断粮，索要足额辽饷与便宜行事之权。",
+    "entrySteps": [
+      {
+        "stepId": "s1_after_songjin_win",
+        "condition": {
+          "requiredFlags": [
+            "songjin_victory"
+          ]
+        }
+      }
+    ],
     "steps": [
+      {
+        "stepId": "s1_after_songjin_win",
+        "speaker": "wu_sangui",
+        "mood": "stern",
+        "moodLabel": "按剑请命",
+        "text": "（兵部宣读吴三桂密折）陛下！虽赖松锦大捷挡住八旗主力，然十三万大军顶雪戍守宁锦，朝廷已欠饷三月、营中战马冻饿！伏乞速发足额辽饷并予便宜行事之权，否则胜军一旦哗变，松锦前功尽弃！",
+        "choices": [
+          {
+            "id": "c1_wu_sj_ask_eunuch",
+            "text": "「王承恩，关宁兵册实有几成？吴三桂是真断粮，还是挟功要价？」",
+            "effects": {},
+            "nextStep": "s2_eunuch_doubt"
+          },
+          {
+            "id": "c1_wu_sj_ask_ni",
+            "text": "「内阁天天喊着没银子，倪元璐，松锦好不容易守住，若关宁断饷谁来担责？」",
+            "effects": {},
+            "nextStep": "s2_ni_military"
+          },
+          {
+            "id": "c1_wu_sj_direct",
+            "text": "「不必多议，辽东乃京师北门，朕即刻批复！」",
+            "effects": {},
+            "nextStep": "s2_decide_wu"
+          }
+        ]
+      },
       {
         "stepId": "s1",
         "speaker": "wu_sangui",
@@ -915,7 +952,7 @@
             "id": "c2_sun_bluff_censors",
             "text": "【无证强压言官】朕早派密使查过河南惨状，你们少拿官报糊弄朕！只发薄饷，命孙传庭固守待机。",
             "condition": {
-              "forbiddenFlags": [
+              "excludedFlags": [
                 "intel_henan_famine"
               ]
             },
@@ -1415,6 +1452,15 @@
         }
       },
       {
+        "stepId": "s1_sun_ready_luoyang",
+        "condition": {
+          "requiredFlags": [
+            "sun_ready",
+            "luoyang_saved"
+          ]
+        }
+      },
+      {
         "stepId": "s1_sun_ready",
         "condition": {
           "requiredFlags": [
@@ -1449,6 +1495,21 @@
           {
             "id": "c3_defeat_to_order",
             "text": "（满殿先前催战的言官低头不敢发声）「责怪无益，传朕决断！」",
+            "effects": {},
+            "nextStep": "s2_final_battle"
+          }
+        ]
+      },
+      {
+        "stepId": "s1_sun_ready_luoyang",
+        "speaker": "sun_chuanting",
+        "mood": "triumphant",
+        "moodLabel": "意气风发",
+        "text": "陛下！当年您果断保住洛阳断了闯贼财路，今春又力排众议准臣稳步练兵备饷！如今秦军火器齐整、士气如虹，李自成孤注一掷来扑潼关，正中臣诱敌聚歼之计！",
+        "choices": [
+          {
+            "id": "c3_ready_ly_to_order",
+            "text": "「好！大明等这一战太久了，传朕圣旨！」",
             "effects": {},
             "nextStep": "s2_final_battle"
           }
@@ -1756,7 +1817,7 @@
             "id": "c3_wu_bluff",
             "text": "「关外八旗近日静得出奇——吴总兵莫非收了盛京什么体面信物，才这么有底气向朕要价？」",
             "condition": {
-              "forbiddenFlags": [
+              "excludedFlags": [
                 "intel_wu_contact"
               ]
             },
@@ -2285,9 +2346,40 @@
       "y": 75
     },
     "locationName": "武昌行营",
-    "title": "襄阳称王与武昌悍将：左良玉坐大",
-    "summary": "李自成在襄阳称「新顺王」建制，坐拥湖广重兵的左良玉却按兵不动、狮子大开口。",
+    "title": "湖广暗涌：武昌悍将左良玉坐大",
+    "summary": "湖广风声鹤唳，坐拥二十万重兵的武昌悍将左良玉按兵观望，竟向紫禁城狮子大开口。",
+    "entrySteps": [
+      {
+        "stepId": "s1_after_tongguan",
+        "condition": {
+          "requiredFlags": [
+            "tongguan_victory"
+          ]
+        }
+      }
+    ],
     "steps": [
+      {
+        "stepId": "s1_after_tongguan",
+        "speaker": "zuo_liangyu",
+        "mood": "arrogant",
+        "moodLabel": "夸大贼势",
+        "text": "（左良玉亲兵递上傲慢军报）陛下！李自成虽在潼关遭孙传庭挫败，却南遁襄阳收拢残部号称「新顺王」，声势仍不容小觑！臣麾下二十万大军屏障江南，请晋臣宁南侯、许臣就地征调湖广钱粮，否则兵马哗变东下南京，臣可拦不住！",
+        "choices": [
+          {
+            "id": "c4_zuo_tg_ask",
+            "text": "「李自成刚在潼关被打残，左良玉倒拿残寇向朕要侯爵！倪元璐，你来说说这军阀敢不敢反？」",
+            "effects": {},
+            "nextStep": "s2_zuo_analysis"
+          },
+          {
+            "id": "c4_zuo_tg_direct",
+            "text": "「长江中游不容有失，朕即刻批复左良玉！」",
+            "effects": {},
+            "nextStep": "s2_zuo_verdict"
+          }
+        ]
+      },
       {
         "stepId": "s1",
         "speaker": "zuo_liangyu",
@@ -2331,6 +2423,36 @@
         "moodLabel": "待价而沽",
         "text": "长江水阔，武昌大营旌旗十里，左良玉正等着看紫禁城能给他多大甜头。",
         "choices": [
+          {
+            "id": "c4_zuo_pincer",
+            "text": "【趁潼关大捷之威，传旨南北合围襄阳！】拨发军饷，严令左良玉配合孙传庭封锁汉水渡口，有功再议封赏！",
+            "condition": {
+              "requiredFlags": [
+                "tongguan_victory"
+              ]
+            },
+            "lockedBehavior": "hide",
+            "effects": {
+              "budget": -1,
+              "authority": 1,
+              "frontlines": {
+                "zhongyuan": 14
+              },
+              "factions": {
+                "military": 8,
+                "donglin": 6
+              },
+              "compass": {
+                "pragmatic": 2
+              },
+              "addFlags": [
+                "zuo_checked",
+                "xiangyang_encircled"
+              ]
+            },
+            "outcomeText": "慑于潼关大捷后秦军威势，左良玉不敢公然抗旨，领饷出兵封锁汉水南岸，彻底断绝了李自成南遁湖广的后路！",
+            "nextStep": "END"
+          },
           {
             "id": "c4_zuo_appease",
             "text": "【封宁南侯，许其就地筹粮】先稳住长江中游，莫逼反了这头猛虎！",
