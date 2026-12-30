@@ -13,7 +13,11 @@ import { ResolutionModal } from './components/ResolutionModal'
 import { RightColumn } from './components/RightColumn'
 import { TitleScreen } from './components/TitleScreen'
 import { TopBar } from './components/TopBar'
-import { getPendingMandatoryCount } from './engine/scenarioLoader'
+import {
+  getAvailableNodesForTurn,
+  getMemorialsForTurn,
+  getPendingMandatoryCount,
+} from './engine/scenarioLoader'
 import { useGameStore } from './engine/store'
 import { mingChongzhenPack } from './scenarios/ming_chongzhen'
 
@@ -25,6 +29,8 @@ export function App() {
   const pack = useGameStore((s) => s.pack)
   const state = useGameStore((s) => s.state)
   const showTitleScreen = useGameStore((s) => s.showTitleScreen)
+  const startDialogueNode = useGameStore((s) => s.startDialogueNode)
+  const openMemorial = useGameStore((s) => s.openMemorial)
   const toast = useGameStore((s) => s.toast)
   const clearToast = useGameStore((s) => s.clearToast)
   const [mobileTab, setMobileTab] = useState<MobileTab>('map')
@@ -54,22 +60,37 @@ export function App() {
     setDesktopDrawer((cur) => (cur === target ? 'none' : target))
   }
 
+  // Smart one-click guidance: jump straight into the next pending mandatory event or memorial!
+  const handleNextMandatoryAction = () => {
+    if (!pack || !state) return
+    const nextNode = getAvailableNodesForTurn(state, pack).find(
+      (n) => n.mandatory && !state.completedNodes.includes(n.id),
+    )
+    if (nextNode) {
+      setDesktopDrawer('none')
+      setMobileTab('map')
+      startDialogueNode(nextNode.id)
+      return
+    }
+    const nextMemorial = getMemorialsForTurn(state, pack).find(
+      (m) => !state.resolvedMemorials.includes(m.id),
+    )
+    if (nextMemorial) {
+      openMemorial(nextMemorial.id)
+    }
+  }
+
   return (
     <div className={`app-shell ${isParanoid ? 'paranoia-mode' : ''}`}>
-      <TopBar
-        desktopDrawer={desktopDrawer}
-        onToggleDrawer={toggleDesktopDrawer}
-        pendingMemorials={pending.pendingMemorials}
-      />
+      <TopBar />
 
       <div className={`suzerain-stage mobile-tab-${mobileTab}`}>
-        {/* Full-Bleed Ming Empire Map Hero */}
+        {/* Full-Bleed Ming Empire Map Hero + Bottom Command Bar */}
         <div className={`pane-slot pane-center ${mobileTab === 'map' ? 'mobile-active' : ''}`}>
           <MapStage
-            onOpenMemorials={() => {
-              setDesktopDrawer('memorials')
-              setMobileTab('memorials')
-            }}
+            desktopDrawer={desktopDrawer}
+            onToggleDrawer={toggleDesktopDrawer}
+            onNextMandatory={handleNextMandatoryAction}
           />
         </div>
 
@@ -123,7 +144,7 @@ export function App() {
           onClick={() => setMobileTab('map')}
         >
           <span className="mobile-nav-icon">
-            <Compass size={18} />
+            <Compass size={20} />
             {pending.pendingNodes > 0 && (
               <span className="nav-badge">{pending.pendingNodes}</span>
             )}
@@ -138,7 +159,7 @@ export function App() {
           onClick={() => setMobileTab('memorials')}
         >
           <span className="mobile-nav-icon">
-            <ScrollText size={18} />
+            <ScrollText size={20} />
             {pending.pendingMemorials > 0 && (
               <span className="nav-badge">{pending.pendingMemorials}</span>
             )}
@@ -153,7 +174,7 @@ export function App() {
           onClick={() => setMobileTab('decrees')}
         >
           <span className="mobile-nav-icon">
-            <Scroll size={18} />
+            <Scroll size={20} />
           </span>
           <span>诏书</span>
         </button>
@@ -165,7 +186,7 @@ export function App() {
           onClick={() => setMobileTab('court')}
         >
           <span className="mobile-nav-icon">
-            <Users size={18} />
+            <Users size={20} />
           </span>
           <span>朝局</span>
         </button>
@@ -195,11 +216,11 @@ export function App() {
           <button
             type="button"
             className="icon-btn"
-            style={{ padding: '4px 6px' }}
+            style={{ padding: '6px 8px' }}
             onClick={clearToast}
             aria-label="关闭提示"
           >
-            <X size={13} />
+            <X size={15} />
           </button>
         </div>
       )}

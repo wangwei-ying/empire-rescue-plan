@@ -1,14 +1,11 @@
 import {
   Archive,
   BookOpen,
-  Bug,
   Coins,
   Crown,
   Flame,
   Newspaper,
   RotateCcw,
-  Scroll,
-  ScrollText,
   Shield,
   Users,
   Volume2,
@@ -16,26 +13,13 @@ import {
 } from 'lucide-react'
 import { getDisplayedBudget, getSanityLabel } from '../engine/fogOfWar'
 import { useGameStore } from '../engine/store'
-import type { DesktopDrawer } from '../App'
 
-interface TopBarProps {
-  desktopDrawer: DesktopDrawer
-  onToggleDrawer: (target: Exclude<DesktopDrawer, 'none'>) => void
-  pendingMemorials: number
-}
-
-export function TopBar({
-  desktopDrawer,
-  onToggleDrawer,
-  pendingMemorials,
-}: TopBarProps) {
+export function TopBar() {
   const pack = useGameStore((s) => s.pack)
   const state = useGameStore((s) => s.state)
   const openNewspaper = useGameStore((s) => s.openNewspaper)
   const openChronicle = useGameStore((s) => s.openChronicle)
   const openDossier = useGameStore((s) => s.openDossier)
-  const toggleDevPanel = useGameStore((s) => s.toggleDevPanel)
-  const devPanelOpen = useGameStore((s) => s.devPanelOpen)
   const soundEnabled = useGameStore((s) => s.soundEnabled)
   const toggleSound = useGameStore((s) => s.toggleSound)
   const burnSanityForAP = useGameStore((s) => s.burnSanityForAP)
@@ -57,17 +41,15 @@ export function TopBar({
 
   return (
     <header className="topbar suzerain-topbar">
-      {/* Left: Imperial Seal + Date + 12-pip micro timeline */}
+      {/* Left: Imperial Seal + Clear Large Date + 12-pip Season Progress */}
       <div className="topbar-left">
         <button
           type="button"
           className="brand-cluster brand-home-btn"
           onClick={returnToTitle}
-          title="返回主界面（已自动存档）"
+          title="返回主界面"
         >
-          <div className="imperial-seal compact" title="大明受命之宝">
-            明
-          </div>
+          <div className="imperial-seal compact">明</div>
           <div className="brand-meta">
             <div className="brand-season-line">
               <strong>{turnDate}</strong>
@@ -86,14 +68,14 @@ export function TopBar({
                 )
               })}
               <span className="season-pip-num">
-                {state.turn}/{state.maxTurns}
+                第 {state.turn}/{state.maxTurns} 季
               </span>
             </div>
           </div>
         </button>
       </div>
 
-      {/* Center: 4 Ultra-Clean Suzerain Resource Meters */}
+      {/* Center: 4 Large, High-Contrast Crisp Resource Meters */}
       <div className="resource-strip compact" aria-label="帝国核心资源">
         <div
           className={`resource-pill compact ${!budgetView.isAudited ? 'fog' : ''} ${budgetView.isDanger ? 'danger' : ''}`}
@@ -101,7 +83,7 @@ export function TopBar({
         >
           <div className="res-inline">
             <span className="resource-name">
-              <Coins size={12} /> 国库
+              <Coins size={15} /> 国库
             </span>
             <span className="resource-value">{budgetView.displayValue.replace(/\s+/g, '')}</span>
           </div>
@@ -109,7 +91,7 @@ export function TopBar({
             <div
               className={`mini-bar-fill ${budgetView.isDanger ? 'danger' : budgetView.isAudited ? 'jade' : ''}`}
               style={{
-                width: budgetView.isAudited ? pct(budgetView.trueValue + 10, 25) : '32%',
+                width: budgetView.isAudited ? pct(budgetView.trueValue + 10, 25) : '36%',
               }}
             />
           </div>
@@ -121,7 +103,7 @@ export function TopBar({
         >
           <div className="res-inline">
             <span className="resource-name">
-              <Crown size={12} /> 权威
+              <Crown size={15} /> 权威
             </span>
             <span className="resource-value">{state.resources.authority}</span>
           </div>
@@ -139,7 +121,7 @@ export function TopBar({
         >
           <div className="res-inline">
             <span className="resource-name">
-              <Users size={12} /> 民心
+              <Users size={15} /> 民心
             </span>
             <span className="resource-value">{state.resources.stability}</span>
           </div>
@@ -157,7 +139,7 @@ export function TopBar({
         >
           <div className="res-inline">
             <span className="resource-name">
-              <Shield size={12} /> 军备
+              <Shield size={15} /> 军备
             </span>
             <span className="resource-value">{state.resources.military}</span>
           </div>
@@ -170,27 +152,20 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Right: Vital/AP + Suzerain Drawer Buttons + Quick Tools */}
+      {/* Right: Large Readable Vital + Quick Archive Buttons */}
       <div className="topbar-actions">
         <div
           className="vital-cluster compact"
-          title={`额外精力用于地图青标密查（必议与奏折不耗精力）。心神 ${state.resources.sanity}/100（${sanityInfo.label}）`}
+          title={`额外精力用于地图青色密查（必议与奏折不耗精力）。心神 ${state.resources.sanity}/100（${sanityInfo.label}）`}
         >
           <span className="ap-compact">
-            精力<strong>{state.resources.actionPoints}</strong>
-            <span className="ap-beads">
-              {Array.from({
-                length: Math.max(state.resources.maxActionPoints, state.resources.actionPoints),
-              }).map((_, idx) => (
-                <span
-                  key={idx}
-                  className={`ap-bead ${idx < state.resources.actionPoints ? 'filled' : ''}`}
-                />
-              ))}
-            </span>
+            精力 <strong>{state.resources.actionPoints}</strong>
           </span>
-          <span className="sanity-compact" style={{ color: state.resources.sanity <= 40 ? '#ff8e85' : 'var(--ink-light-muted)' }}>
-            神{state.resources.sanity}
+          <span
+            className="sanity-compact"
+            style={{ color: state.resources.sanity <= 40 ? '#fda4af' : '#cbd5e1' }}
+          >
+            心神 <strong>{state.resources.sanity}</strong>
           </span>
           <button
             id="btn-burn-sanity"
@@ -198,43 +173,9 @@ export function TopBar({
             className="burn-btn compact"
             disabled={!canBurn}
             onClick={burnSanityForAP}
-            title="透支 20 心神换 +1 额外精力（≤40 触发多疑）"
+            title="透支 20 心神换 +1 额外精力"
           >
-            <Flame size={12} /> 燃命
-          </button>
-        </div>
-
-        {/* Desktop Suzerain Drawer Toggles */}
-        <div className="desktop-drawer-group">
-          <button
-            id="btn-drawer-memorials"
-            type="button"
-            className={`icon-btn drawer-trigger ${desktopDrawer === 'memorials' ? 'active' : ''}`}
-            onClick={() => onToggleDrawer('memorials')}
-            title="御案奏折与密档"
-          >
-            <ScrollText size={14} /> 奏折
-            {pendingMemorials > 0 && <span className="inline-badge">{pendingMemorials}</span>}
-          </button>
-
-          <button
-            id="btn-drawer-decrees"
-            type="button"
-            className={`icon-btn drawer-trigger ${desktopDrawer === 'decrees' ? 'active' : ''}`}
-            onClick={() => onToggleDrawer('decrees')}
-            title="皇家诏书"
-          >
-            <Scroll size={14} /> 诏书
-          </button>
-
-          <button
-            id="btn-drawer-court"
-            type="button"
-            className={`icon-btn drawer-trigger ${desktopDrawer === 'court' ? 'active' : ''}`}
-            onClick={() => onToggleDrawer('court')}
-            title="四方派系与政治光谱"
-          >
-            <Users size={14} /> 朝局
+            <Flame size={14} /> 燃命+1
           </button>
         </div>
 
@@ -243,9 +184,9 @@ export function TopBar({
           type="button"
           className="icon-btn"
           onClick={openNewspaper}
-          title="本季《京师邸报》"
+          title="阅读本季《大明邸报》"
         >
-          <Newspaper size={14} /> <span className="btn-txt-hide-sm">邸报</span>
+          <Newspaper size={16} /> <span className="btn-txt-hide-sm">邸报</span>
         </button>
 
         <button
@@ -255,7 +196,7 @@ export function TopBar({
           onClick={openDossier}
           title="人物档案与历期邸报"
         >
-          <Archive size={14} /> <span className="btn-txt-hide-sm">档案</span>
+          <Archive size={16} /> <span className="btn-txt-hide-sm">档案</span>
         </button>
 
         <button
@@ -265,7 +206,7 @@ export function TopBar({
           onClick={openChronicle}
           title="《崇祯实录》"
         >
-          <BookOpen size={14} />
+          <BookOpen size={16} />
         </button>
 
         <button
@@ -275,17 +216,7 @@ export function TopBar({
           onClick={toggleSound}
           title={soundEnabled ? '关闭音效' : '开启音效'}
         >
-          {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
-        </button>
-
-        <button
-          id="btn-toggle-dev"
-          type="button"
-          className={`icon-btn ${devPanelOpen ? 'active' : ''}`}
-          onClick={toggleDevPanel}
-          title="调试"
-        >
-          <Bug size={14} />
+          {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
         </button>
 
         <button
@@ -295,7 +226,7 @@ export function TopBar({
           onClick={resetGame}
           title="重开新局"
         >
-          <RotateCcw size={14} />
+          <RotateCcw size={16} />
         </button>
       </div>
     </header>
